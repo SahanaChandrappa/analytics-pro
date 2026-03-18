@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { ArrowRight } from 'lucide-react';
@@ -15,8 +16,8 @@ export const CaseStudies = () => {
               Case Studies
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Explore our successful projects in IVF research, clinical analytics, 
-              and academic research support
+              Explore detailed analyses from fertility research projects demonstrating 
+              rigorous statistical methods and actionable insights
             </p>
           </div>
         </div>
@@ -29,7 +30,7 @@ export const CaseStudies = () => {
             {caseStudies.map((study) => (
               <Card
                 key={study.id}
-                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group cursor-pointer"
+                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group"
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
@@ -50,27 +51,40 @@ export const CaseStudies = () => {
                   <p className="text-gray-600 mb-4">
                     {study.description}
                   </p>
-                  <button className="flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-300">
-                    <span>Learn More</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                  </button>
+                  <Link to={`/case-studies/${study.slug}`}>
+                    <button className="flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-300">
+                      <span>View Details</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                    </button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          {/* Coming Soon Message */}
-          <div className="mt-16 text-center">
-            <div className="bg-gray-50 rounded-lg p-12 max-w-2xl mx-auto">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                More Case Studies Coming Soon
-              </h3>
-              <p className="text-gray-600">
-                We're currently working on detailed case studies that showcase our work 
-                in IVF research optimization, clinical trial analysis, and healthcare 
-                outcome studies. Check back soon for more insights into our projects.
-              </p>
-            </div>
+          {/* Placeholder Info */}
+          <div className="mt-16">
+            <Card className="border-2 border-dashed border-blue-300 bg-blue-50">
+              <CardContent className="p-8 text-center">
+                <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                  Add Your Research Studies
+                </h3>
+                <p className="text-gray-700 max-w-2xl mx-auto mb-4">
+                  These are placeholder case studies with structured templates. Click "View Details" 
+                  to see the comprehensive layout where you can add:
+                </p>
+                <ul className="text-left max-w-xl mx-auto space-y-2 text-gray-700 mb-6">
+                  <li>• Detailed methodology and study design</li>
+                  <li>• Statistical tests and analysis procedures</li>
+                  <li>• Results tables with descriptive and inferential statistics</li>
+                  <li>• Data visualizations (charts, graphs, plots)</li>
+                  <li>• Key findings and clinical implications</li>
+                </ul>
+                <p className="text-sm text-gray-600 italic">
+                  Each case study page has designated placeholder sections ready for your content
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -83,19 +97,19 @@ export const CaseStudies = () => {
               Research Areas
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Our expertise spans multiple domains in healthcare and academic research
+              Specialized expertise across multiple domains in fertility and healthcare research
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               'IVF Success Rate Analysis',
-              'Clinical Trial Optimization',
+              'Embryo Quality Assessment',
               'Treatment Outcome Studies',
-              'Predictive Modeling for Healthcare',
-              'Reproductive Medicine Research',
-              'Healthcare Quality Improvement',
-              'Academic Research Support',
+              'Predictive Modeling for Fertility',
+              'Ovarian Stimulation Protocols',
+              'Clinical Trial Design & Analysis',
+              'Quality Improvement Studies',
               'Data Quality Audits',
               'Performance Benchmarking'
             ].map((area, index) => (
@@ -114,17 +128,16 @@ export const CaseStudies = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Start Your Success Story
+            Start Your Research Project
           </h2>
           <p className="text-lg text-blue-100 mb-8">
-            Ready to transform your research data into actionable insights?
+            Ready to apply rigorous statistical methods to your fertility research?
           </p>
-          <a
-            href="/contact"
-            className="inline-block bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300"
-          >
-            Get Started Today
-          </a>
+          <Link to="/contact">
+            <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300">
+              Get Started Today
+            </button>
+          </Link>
         </div>
       </section>
     </div>

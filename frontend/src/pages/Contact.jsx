@@ -71,8 +71,8 @@ export const Contact = () => {
                 Contact Information
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Reach out to us through any of the following channels. 
-                We're here to answer your questions and discuss your project needs.
+                Reach out to discuss your statistical consulting needs. 
+                I'm available for remote consultations and project collaborations.
               </p>
 
               <div className="space-y-6">
@@ -85,7 +85,9 @@ export const Contact = () => {
                       <div>
                         <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                         <p className="text-gray-600">info@statconsult.com</p>
-                        <p className="text-gray-600">support@statconsult.com</p>
+                        <p className="text-sm text-gray-500 mt-1">
+                          Response time: Within 24 hours
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -108,17 +110,18 @@ export const Contact = () => {
                   </CardContent>
                 </Card>
 
-                <Card className="border-gray-200">
+                <Card className="border-gray-200 bg-blue-50">
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                         <MapPin className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Office</h3>
-                        <p className="text-gray-600">123 Research Avenue</p>
-                        <p className="text-gray-600">Suite 100</p>
-                        <p className="text-gray-600">Boston, MA 02101</p>
+                        <h3 className="font-semibold text-gray-900 mb-1">Work Location</h3>
+                        <p className="text-gray-700">Remote Consultations</p>
+                        <p className="text-sm text-gray-600 mt-1">
+                          Available for online meetings and collaborations worldwide
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -126,11 +129,13 @@ export const Contact = () => {
               </div>
 
               <div className="mt-8">
-                <h3 className="font-semibold text-gray-900 mb-4">Office Hours</h3>
+                <h3 className="font-semibold text-gray-900 mb-4">Availability</h3>
                 <div className="space-y-2 text-gray-600">
-                  <p><span className="font-medium">Monday - Friday:</span> 9:00 AM - 6:00 PM</p>
-                  <p><span className="font-medium">Saturday:</span> 10:00 AM - 2:00 PM</p>
-                  <p><span className="font-medium">Sunday:</span> Closed</p>
+                  <p><span className="font-medium">Monday - Friday:</span> 9:00 AM - 6:00 PM EST</p>
+                  <p><span className="font-medium">Weekend:</span> By appointment</p>
+                  <p className="text-sm text-gray-500 mt-3">
+                    Flexible scheduling available for international clients
+                  </p>
                 </div>
               </div>
             </div>
@@ -238,9 +243,9 @@ export const Contact = () => {
               Ready to Start Your Project?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Whether you're planning a new research study, need support with ongoing analysis, 
-              or have questions about our services, we're here to help. Get in touch today to 
-              discuss how we can support your statistical consulting needs.
+              Whether you're planning a fertility research study, need support with IVF outcome analysis, 
+              or have questions about statistical methods, I'm here to help. Get in touch to discuss 
+              how specialized biostatistical consulting can support your project.
             </p>
           </div>
         </div>

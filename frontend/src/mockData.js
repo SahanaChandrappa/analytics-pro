@@ -66,42 +66,92 @@ export const services = [
 export const caseStudies = [
   {
     id: 1,
-    title: "IVF Success Rate Analysis",
+    slug: "ivf-success-predictors",
+    title: "IVF Success Rate Predictors Analysis",
     category: "Fertility Research",
-    description: "Comprehensive statistical analysis of factors affecting IVF success rates across multiple clinics.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80"
+    description: "Statistical analysis identifying key factors influencing IVF treatment success rates.",
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
+    overview: "This study examines multiple variables affecting IVF success rates including age, BMI, hormone levels, and treatment protocols.",
+    methodology: "Retrospective cohort study using logistic regression and survival analysis.",
+    sampleSize: "500 treatment cycles",
+    duration: "24 months",
+    statisticalTests: [
+      "Logistic Regression Analysis",
+      "Chi-square Tests",
+      "ROC Curve Analysis",
+      "Multivariate Analysis"
+    ],
+    keyFindings: [
+      "Maternal age showed strongest correlation with success rates (p<0.001)",
+      "AMH levels significantly predicted ovarian response (p<0.01)",
+      "Protocol optimization improved success rates by 15%"
+    ]
   },
   {
     id: 2,
-    title: "Healthcare Outcome Study",
+    slug: "embryo-quality-assessment",
+    title: "Embryo Quality Scoring System Validation",
     category: "Clinical Research",
-    description: "Multi-year study analyzing patient outcomes and treatment effectiveness in clinical settings.",
-    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80"
+    description: "Validation study for standardized embryo grading system and pregnancy outcomes.",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
+    overview: "Validation of a comprehensive embryo quality scoring system and its predictive value for clinical pregnancy rates.",
+    methodology: "Prospective observational study with inter-rater reliability analysis.",
+    sampleSize: "350 embryo transfers",
+    duration: "18 months",
+    statisticalTests: [
+      "Inter-rater Reliability (Kappa Statistics)",
+      "Multiple Linear Regression",
+      "Sensitivity and Specificity Analysis",
+      "Predictive Modeling"
+    ],
+    keyFindings: [
+      "Scoring system showed excellent inter-rater reliability (κ=0.85)",
+      "High-grade embryos had 2.3x higher pregnancy rates",
+      "System successfully predicted 78% of successful pregnancies"
+    ]
   },
   {
     id: 3,
-    title: "Academic Research Support",
-    category: "Academic",
-    description: "Statistical consultation and analysis support for peer-reviewed academic publications.",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80"
+    slug: "hormonal-stimulation-protocols",
+    title: "Comparative Analysis of Stimulation Protocols",
+    category: "Treatment Optimization",
+    description: "Comparison of different ovarian stimulation protocols and their outcomes.",
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
+    overview: "Comparative effectiveness study of three ovarian stimulation protocols in different patient populations.",
+    methodology: "Randomized controlled trial with stratified analysis by patient characteristics.",
+    sampleSize: "420 patients across 3 protocol groups",
+    duration: "30 months",
+    statisticalTests: [
+      "ANOVA (Analysis of Variance)",
+      "Post-hoc Tukey Tests",
+      "Stratified Analysis",
+      "Cost-effectiveness Analysis"
+    ],
+    keyFindings: [
+      "Protocol A showed superior outcomes in PCOS patients (p<0.05)",
+      "Protocol B more cost-effective for poor responders",
+      "Patient stratification improved overall success rates by 18%"
+    ]
   }
 ];
 
-export const teamInfo = {
-  mission: "To provide world-class statistical consulting services that empower healthcare professionals and researchers to make data-driven decisions, with a special focus on IVF research and clinical excellence.",
+export const consultantInfo = {
+  mission: "To provide expert statistical consulting services that empower healthcare professionals and researchers to make data-driven decisions, with specialized focus on IVF research and fertility outcomes.",
+  experience: "3+ years of hands-on experience as a biostatistician in leading fertility hospitals",
   expertise: [
-    "Over 15 years of experience in biostatistics",
-    "Specialized expertise in reproductive medicine and IVF research",
-    "Published in peer-reviewed journals",
-    "Regulatory compliance and data quality assurance",
-    "Advanced predictive modeling and machine learning"
+    "Biostatistics in reproductive medicine and fertility research",
+    "IVF treatment outcome analysis and optimization",
+    "Clinical trial design and analysis",
+    "Data quality assurance and regulatory compliance",
+    "Advanced statistical modeling and predictive analytics"
   ],
-  approach: "We combine rigorous statistical methodology with practical healthcare insights to deliver actionable results. Our team works closely with clinicians and researchers to ensure that complex data transforms into meaningful improvements in patient care."
+  approach: "I combine rigorous statistical methodology with practical insights from working directly in fertility hospital settings. My goal is to help clinicians and researchers transform complex data into clear, actionable insights that improve patient outcomes.",
+  background: "Having worked extensively with fertility clinics, I understand the unique challenges of reproductive medicine research. My experience spans treatment optimization, outcome prediction, and quality improvement initiatives."
 };
 
 export const stats = [
-  { number: "500+", label: "Projects Completed" },
-  { number: "50+", label: "Publications Supported" },
-  { number: "15+", label: "Years of Experience" },
-  { number: "98%", label: "Client Satisfaction" }
+  { number: "3+", label: "Years Experience" },
+  { number: "Multiple", label: "Hospital Projects" },
+  { number: "Fertility", label: "Specialization" },
+  { number: "Expert", label: "IVF Analytics" }
 ];

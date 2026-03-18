@@ -29,12 +29,12 @@ export const Home = () => {
             }`}
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Expert Statistical Consulting
-              <span className="block text-blue-600 mt-2">for Healthcare Research</span>
+              Expert Biostatistical Consulting
+              <span className="block text-blue-600 mt-2">for Fertility Research</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-              Specialized in IVF research analysis and clinical data optimization. 
-              Transform your data into actionable insights with our proven expertise.
+              Specialized biostatistics consulting with 3+ years of hands-on experience in fertility hospitals. 
+              Transform your IVF research data into actionable clinical insights.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/services">
@@ -142,16 +142,16 @@ export const Home = () => {
                 Why Choose StatConsult?
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                We combine deep statistical expertise with specialized knowledge in 
-                reproductive medicine and healthcare research to deliver exceptional results.
+                With hands-on experience working in fertility hospital settings, I combine deep statistical expertise 
+                with practical understanding of reproductive medicine challenges to deliver exceptional results.
               </p>
               <ul className="space-y-4">
                 {[
-                  'Specialized expertise in IVF research and reproductive medicine',
-                  'Rigorous statistical methodology and advanced analytics',
-                  'Published in leading peer-reviewed journals',
-                  'Regulatory compliance and quality assurance',
-                  'Personalized approach tailored to your research needs'
+                  '3+ years as biostatistician in leading fertility hospitals',
+                  'Specialized expertise in IVF outcome analysis and optimization',
+                  'Advanced statistical methods tailored for fertility research',
+                  'Regulatory compliance and quality assurance experience',
+                  'Personalized approach understanding clinical workflows'
                 ].map((item, index) => (
                   <li key={index} className="flex items-start space-x-3">
                     <CheckCircle2 className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" />
@@ -162,8 +162,8 @@ export const Home = () => {
             </div>
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1551076805-e1869033e561?w=800&q=80"
-                alt="Statistical Analysis"
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+                alt="Data Analytics Dashboard"
                 className="rounded-lg shadow-xl"
               />
             </div>
@@ -175,10 +175,10 @@ export const Home = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Transform Your Research Data?
+            Ready to Elevate Your Fertility Research?
           </h2>
           <p className="text-lg text-blue-100 mb-8">
-            Let's discuss how our statistical expertise can help you achieve your research goals
+            Let's discuss how specialized biostatistical expertise can help you achieve your research goals
           </p>
           <Link to="/contact">
             <Button

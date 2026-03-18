@@ -1,7 +1,7 @@
 import React from 'react';
-import { CheckCircle2, Award, Users, Target } from 'lucide-react';
+import { CheckCircle2, Award, Users, Target, Briefcase } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
-import { teamInfo, stats } from '../mockData';
+import { consultantInfo, stats } from '../mockData';
 
 export const About = () => {
   const values = [
@@ -11,9 +11,9 @@ export const About = () => {
       description: 'Rigorous statistical methods ensuring accuracy and reliability in every analysis'
     },
     {
-      icon: Users,
-      title: 'Collaboration',
-      description: 'Working closely with researchers to understand needs and deliver tailored solutions'
+      icon: Briefcase,
+      title: 'Experience',
+      description: 'Hands-on biostatistics experience in fertility hospital clinical settings'
     },
     {
       icon: Award,
@@ -29,11 +29,11 @@ export const About = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              About StatConsult
+              About Me
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Leading statistical consulting firm specializing in IVF research, 
-              healthcare analytics, and academic research support
+              Biostatistician specializing in IVF research and fertility outcomes analysis, 
+              with 3+ years of experience in leading fertility hospitals
             </p>
           </div>
 
@@ -57,19 +57,25 @@ export const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Our Mission
+                My Mission
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                {teamInfo.mission}
+                {consultantInfo.mission}
               </p>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                {teamInfo.approach}
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                {consultantInfo.approach}
               </p>
+              <div className="bg-blue-50 p-6 rounded-lg">
+                <h3 className="font-semibold text-gray-900 mb-3">Background</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  {consultantInfo.background}
+                </p>
+              </div>
             </div>
             <div className="relative">
               <img
-                src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80"
-                alt="Research Team"
+                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+                alt="Data Analytics and Statistics"
                 className="rounded-lg shadow-xl"
               />
             </div>
@@ -82,15 +88,15 @@ export const About = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Our Expertise
+              Areas of Expertise
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Years of experience and specialized knowledge in biostatistics and healthcare research
+              {consultantInfo.experience}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {teamInfo.expertise.map((item, index) => (
+            {consultantInfo.expertise.map((item, index) => (
               <div
                 key={index}
                 className="flex items-start space-x-4 bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow duration-300"
@@ -108,10 +114,10 @@ export const About = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Our Values
+              My Approach
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              The principles that guide our work and relationships with clients
+              The principles that guide my work and relationships with clients
             </p>
           </div>
 
@@ -139,14 +145,15 @@ export const About = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Specialized in IVF Research
+            Specialized in Fertility Biostatistics
           </h2>
           <p className="text-lg text-blue-100 leading-relaxed">
-            Our team has extensive experience in reproductive medicine and fertility research. 
-            We understand the unique challenges and regulatory requirements of IVF clinical trials, 
-            outcome analysis, and performance optimization. This specialized knowledge, combined with 
-            our broader expertise in healthcare and academic research, allows us to provide 
-            exceptional value to our clients.
+            My experience working directly in fertility hospital settings provides unique insights into 
+            the challenges of IVF research and clinical outcome analysis. I understand the nuances of 
+            reproductive medicine data, regulatory requirements, and the importance of translating 
+            statistical findings into practical clinical applications. This specialized knowledge, 
+            combined with rigorous analytical methods, allows me to provide exceptional value to 
+            fertility clinics and researchers.
           </p>
         </div>
       </section>
