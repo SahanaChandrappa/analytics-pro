@@ -238,17 +238,103 @@ export const About = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Tools & Technologies
             </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Proficient in industry-standard tools for statistical analysis, data management, and visualization
+            </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
-            {tools.map((tool, index) => (
-              <div
-                key={index}
-                className="bg-blue-50 px-6 py-3 rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors duration-300"
-              >
-                <span className="text-gray-900 font-medium">{tool}</span>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            {/* Statistical Software */}
+            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-2xl">📊</span>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-4">Statistical Software</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-blue-600" />
+                    <span className="text-gray-700">R</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-blue-600" />
+                    <span className="text-gray-700">SPSS</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-blue-600" />
+                    <span className="text-gray-700">SAS</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Programming */}
+            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-2xl">💻</span>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-4">Programming</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-green-600" />
+                    <span className="text-gray-700">Python</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-green-600" />
+                    <span className="text-gray-700">SQL</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Business Intelligence */}
+            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-2xl">📈</span>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-4">BI & Visualization</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-purple-600" />
+                    <span className="text-gray-700">Qlik Sense</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-purple-600" />
+                    <span className="text-gray-700">BI Tools</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Data Management */}
+            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-2xl">📋</span>
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-4">Data Management</h3>
+                <ul className="space-y-2">
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-orange-600" />
+                    <span className="text-gray-700">Excel</span>
+                  </li>
+                  <li className="flex items-center space-x-2">
+                    <div className="w-2 h-2 rounded-full bg-orange-600" />
+                    <span className="text-gray-700">Databases</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Additional Info */}
+          <div className="mt-12 text-center">
+            <p className="text-gray-600 max-w-3xl mx-auto">
+              Experience with comprehensive data workflows from collection and cleaning to advanced statistical 
+              modeling, visualization, and reporting for healthcare and clinical research environments
+            </p>
           </div>
         </div>
       </section>
