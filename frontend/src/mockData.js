@@ -4,8 +4,13 @@ export const services = [
   {
     id: 1,
     title: "Clinical Data Audit",
-    description: "Comprehensive audit services ensuring data quality, integrity, and compliance with regulatory standards for clinical research.",
+    description: "Ensure your clinical data is accurate, consistent, and compliant with research and regulatory standards.",
     icon: "ClipboardCheck",
+    helpsWidth: [
+      "Identifying data inconsistencies and gaps",
+      "Improving data reliability for analysis",
+      "Supporting regulatory and reporting requirements"
+    ],
     features: [
       "Data quality assessment",
       "Regulatory compliance verification",
@@ -16,8 +21,13 @@ export const services = [
   {
     id: 2,
     title: "Outcome Optimisation",
-    description: "Evidence-based strategies to improve clinical outcomes through advanced statistical analysis and data-driven insights.",
+    description: "Improve clinical outcomes through evidence-based analysis and performance evaluation.",
     icon: "TrendingUp",
+    helpsWidth: [
+      "Understanding key factors affecting treatment success",
+      "Identifying areas for improvement",
+      "Supporting data-driven clinical decisions"
+    ],
     features: [
       "Outcome measure analysis",
       "Performance benchmarking",
@@ -28,8 +38,13 @@ export const services = [
   {
     id: 3,
     title: "Performance Monitoring",
-    description: "Real-time tracking and analysis of key performance indicators to maintain excellence in clinical operations.",
+    description: "Track and evaluate key performance indicators to maintain and improve clinical operations.",
     icon: "Activity",
+    helpsWidth: [
+      "Monitoring clinic performance over time",
+      "Identifying trends and operational gaps",
+      "Supporting continuous improvement"
+    ],
     features: [
       "KPI dashboard development",
       "Continuous monitoring systems",
@@ -39,21 +54,31 @@ export const services = [
   },
   {
     id: 4,
-    title: "Advanced Statistics - Predictive Modelling",
-    description: "Sophisticated statistical modeling and machine learning techniques to forecast outcomes and identify patterns.",
+    title: "Predictive Modelling & Advanced Statistics",
+    description: "Leverage advanced statistical techniques and machine learning to predict outcomes and uncover patterns in clinical data.",
     icon: "Brain",
+    helpsWidth: [
+      "Forecasting treatment success probabilities",
+      "Identifying high-risk or high-impact factors",
+      "Supporting proactive decision-making"
+    ],
     features: [
       "Predictive model development",
-      "Machine learning algorithms",
+      "Machine learning applications",
       "Risk stratification",
       "Data-driven forecasting"
     ]
   },
   {
     id: 5,
-    title: "Publications",
-    description: "Expert support for research publications including statistical analysis, methodology design, and manuscript preparation.",
+    title: "Publications & Research Support",
+    description: "End-to-end statistical support for academic and clinical research projects.",
     icon: "FileText",
+    helpsWidth: [
+      "Designing robust research methodologies",
+      "Ensuring accurate and reliable analysis",
+      "Preparing results for publication"
+    ],
     features: [
       "Statistical methodology design",
       "Data analysis for publications",

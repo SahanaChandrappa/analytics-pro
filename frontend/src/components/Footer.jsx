@@ -89,7 +89,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm">123 Research Ave, Suite 100</span>
+                <span className="text-sm">Remote Consultations Available Worldwide</span>
               </li>
             </ul>
 
