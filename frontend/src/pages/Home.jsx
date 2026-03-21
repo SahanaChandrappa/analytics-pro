@@ -34,7 +34,7 @@ export const Home = () => {
             </h1>
             <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Specialized biostatistics consulting with 3+ years of hands-on experience in fertility hospitals. 
-              Transform your IVF research data into actionable clinical insights.
+              Helping to transform your IVF research data into actionable clinical insights.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/services">
@@ -142,16 +142,16 @@ export const Home = () => {
                 Why Choose StatConsult?
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                With hands-on experience working in fertility hospital settings, I combine deep statistical expertise 
-                with practical understanding of reproductive medicine challenges to deliver exceptional results.
+                With hands-on experience in fertility hospital settings, I combine statistical expertise 
+                with real-world clinical understanding to deliver practical and reliable insights.
               </p>
               <ul className="space-y-4">
                 {[
-                  '3+ years as biostatistician in leading fertility hospitals',
-                  'Specialized expertise in IVF outcome analysis and optimization',
-                  'Advanced statistical methods tailored for fertility research',
-                  'Regulatory compliance and quality assurance experience',
-                  'Personalized approach understanding clinical workflows'
+                  '3+ years of experience as a biostatistician in fertility hospitals',
+                  'Specialized focus on IVF outcome analysis and optimization',
+                  'Strong foundation in statistical modeling and healthcare analytics',
+                  'Experience with regulatory compliance and data quality standards',
+                  'Deep understanding of clinical workflows and reporting needs'
                 ].map((item, index) => (
                   <li key={index} className="flex items-start space-x-3">
                     <CheckCircle2 className="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" />

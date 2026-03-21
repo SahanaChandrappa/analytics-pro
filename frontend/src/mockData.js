@@ -150,8 +150,8 @@ export const consultantInfo = {
 };
 
 export const stats = [
-  { number: "3+", label: "Years Experience" },
-  { number: "Multiple", label: "Hospital Projects" },
-  { number: "Fertility", label: "Specialization" },
-  { number: "Expert", label: "IVF Analytics" }
+  { number: "3+", label: "Years Experience in Fertility Hospital Analytics" },
+  { number: "Multiple", label: "Clinical Projects across IVF and patient data analysis" },
+  { number: "Specialized", label: "Expertise in reproductive health data" },
+  { number: "Advanced", label: "Analytics for IVF outcomes and reporting" }
 ];
