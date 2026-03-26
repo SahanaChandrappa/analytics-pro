@@ -1,62 +1,90 @@
 import React from 'react';
-import { CheckCircle2, Award, Target, Briefcase, Eye, Code } from 'lucide-react';
+import { CheckCircle2, Award, Target, Briefcase, Eye, Code, User } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 
 export const About = () => {
   const stats = [
-    { number: "3+", label: "Years Experience in fertility hospital analytics and clinical data analysis" },
-    { number: "Clinical", label: "Project Experience across IVF treatments and patient-level data" },
-    { number: "Specialized", label: "Expertise in reproductive health and fertility research" },
-    { number: "Advanced", label: "Analytics for outcome analysis, reporting, and optimization" }
+    { number: "3+", label: "Years Experience in fertility hospital analytics, clinical data analysis, and healthcare research" },
+    { number: "Clinical", label: "Project Experience across IVF treatments, hospital data, oncology datasets, and patient-level analysis" },
+    { number: "Specialized", label: "Expertise in reproductive health, clinical analytics, and research methodology" },
+    { number: "Advanced", label: "Analytics for outcome analysis, predictive modeling, reporting, and optimization" }
   ];
 
   const expertise = [
     'Biostatistics in reproductive medicine and fertility research',
     'IVF outcome analysis and performance evaluation',
-    'Clinical and observational data analysis',
+    'Clinical, hospital, and observational data analysis',
+    'Questionnaire and survey data analysis',
+    'Oncology data analysis (including survival analysis)',
     'Data quality assurance and regulatory compliance',
     'Advanced statistical modeling and predictive analytics',
-    'Dashboard and reporting support for healthcare data'
+    'Dashboard development and healthcare reporting'
   ];
 
   const backgroundPoints = [
-    'analyzing treatment outcomes',
-    'supporting clinical decision-making',
-    'improving reporting systems',
-    'contributing to quality improvement initiatives'
+    'Analyzing treatment outcomes and patient-level data',
+    'Supporting clinical and operational decision-making',
+    'Conducting survey and questionnaire data analysis',
+    'Working with oncology and clinical datasets',
+    'Improving reporting systems and dashboards',
+    'Contributing to research studies and quality improvement initiatives'
   ];
 
   const values = [
     {
       icon: Target,
       title: 'Precision',
-      description: 'Applying rigorous statistical methods to ensure accuracy, reliability, and clarity in results'
+      description: 'Applying rigorous statistical methods to ensure accuracy, reliability, and clarity'
     },
     {
       icon: Briefcase,
       title: 'Clinical Understanding',
-      description: 'Leveraging real-world experience in fertility hospital settings to align analysis with practical needs'
+      description: 'Leveraging real-world experience in fertility clinics and healthcare settings'
     },
     {
       icon: Eye,
       title: 'Clarity',
-      description: 'Presenting insights in a simple and actionable way for clinicians and stakeholders'
+      description: 'Presenting insights in a simple, actionable format for clinicians and stakeholders'
     },
     {
       icon: Award,
       title: 'Excellence',
-      description: 'Maintaining high standards in every stage of analysis and consulting'
+      description: 'Maintaining high standards across all stages of analysis and consulting'
+    }
+  ];
+
+  const teamMembers = [
+    {
+      name: "Sahana Chandrappa",
+      title: "Biostatistician – Reproductive & IVF Analytics",
+      description: "Specializing in reproductive health and fertility research, with hands-on experience in fertility hospital settings.",
+      focus: [
+        "IVF outcome analysis and prediction",
+        "Treatment effectiveness evaluation",
+        "Clinical data interpretation",
+        "Performance optimization for fertility clinics"
+      ],
+      bio: "With a strong understanding of IVF workflows and patient-level data, she translates complex statistical findings into actionable insights that support clinicians in improving success rates and patient outcomes."
+    },
+    {
+      name: "Naveen Kumar",
+      title: "Biostatistician – Clinical & Research Analytics",
+      description: "Experienced in healthcare data analysis across hospitals, oncology datasets, and academic research.",
+      focus: [
+        "Questionnaire and survey data analysis",
+        "Oncology and clinical data analysis",
+        "Thesis and research methodology support",
+        "Statistical modeling and interpretation"
+      ],
+      bio: "She works closely with healthcare professionals and researchers to ensure data is analyzed accurately and insights are presented clearly for decision-making and publication."
     }
   ];
 
   const tools = [
-    'R',
-    'Python',
-    'SQL',
-    'Excel',
-    'SPSS',
-    'Qlik Sense / BI tools',
-    'SAS'
+    { category: "Statistical Software", icon: "📊", items: ["R", "SPSS", "SAS"] },
+    { category: "Programming", icon: "💻", items: ["Python", "SQL"] },
+    { category: "BI & Visualization", icon: "📈", items: ["Qlik Sense", "Other BI Tools"] },
+    { category: "Data Management", icon: "📋", items: ["Excel", "Databases"] }
   ];
 
   return (
@@ -66,14 +94,15 @@ export const About = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              About Me
+              About Us
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-4">
-              Biostatistician specializing in IVF research and fertility outcomes analysis, 
-              with over 3 years of hands-on experience working in fertility hospital settings.
+              We are biostatisticians specializing in healthcare analytics, with expertise spanning 
+              reproductive medicine, clinical data analysis, and research methodology.
             </p>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              I support healthcare professionals and research teams in transforming complex clinical 
+              With hands-on experience in fertility hospitals, clinical research, and healthcare data 
+              projects, we support healthcare professionals and research teams in transforming complex 
               data into meaningful insights that drive better decision-making and improved patient outcomes.
             </p>
           </div>
@@ -101,16 +130,16 @@ export const About = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                My Mission
+                Our Mission
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                To provide reliable and high-quality statistical consulting that enables healthcare 
+                To provide reliable and high-quality biostatistical consulting that enables healthcare 
                 professionals and researchers to make confident, data-driven decisions.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                I aim to bridge the gap between complex statistical analysis and practical clinical 
-                application, ensuring that insights are both scientifically sound and actionable in 
-                real-world settings.
+                We aim to bridge the gap between complex statistical analysis and practical clinical 
+                application, ensuring that insights are scientifically sound, actionable, and aligned 
+                with real-world healthcare needs.
               </p>
             </div>
             <div className="relative">
@@ -128,14 +157,15 @@ export const About = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">
-            Background
+            Our Background
           </h2>
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              Through my experience working in fertility clinics, I have developed a strong 
-              understanding of the unique challenges in reproductive medicine.
+              Through our experience working in fertility clinics, hospitals, and research environments, 
+              we have developed a strong understanding of the challenges across reproductive medicine 
+              and broader healthcare analytics.
             </p>
-            <p className="text-lg text-gray-700 mb-4">My work has involved:</p>
+            <p className="text-lg text-gray-700 mb-4">Our work has involved:</p>
             <ul className="space-y-3 mb-6">
               {backgroundPoints.map((point, index) => (
                 <li key={index} className="flex items-start space-x-3">
@@ -145,8 +175,8 @@ export const About = () => {
               ))}
             </ul>
             <p className="text-lg text-gray-700 leading-relaxed">
-              This experience allows me to approach each project with both statistical expertise 
-              and practical clinical awareness.
+              This combined experience allows us to approach each project with both statistical 
+              expertise and practical clinical awareness.
             </p>
           </div>
         </div>
@@ -175,15 +205,15 @@ export const About = () => {
         </div>
       </section>
 
-      {/* My Approach Section */}
+      {/* Our Approach Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              My Approach
+              Our Approach
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              I follow a structured and practical approach to every project
+              We follow a structured and practical approach to every project
             </p>
           </div>
 
@@ -211,20 +241,101 @@ export const About = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Specialized in Fertility Biostatistics
+            Our Expertise in Healthcare & Reproductive Analytics
           </h2>
           <p className="text-lg text-blue-100 leading-relaxed mb-4">
-            My experience working directly in fertility hospital environments gives me a strong 
-            understanding of IVF data, clinical workflows, and research challenges.
+            Our experience working directly with fertility clinics, hospitals, and research teams 
+            gives us a strong understanding of:
           </p>
+          <ul className="text-lg text-blue-100 space-y-2 mb-6">
+            <li>• IVF data and clinical workflows</li>
+            <li>• Patient-centered and hospital datasets</li>
+            <li>• Research design and statistical challenges</li>
+          </ul>
           <p className="text-lg text-blue-100 leading-relaxed mb-4">
-            I focus on translating complex statistical findings into insights that are meaningful 
+            We focus on translating complex statistical findings into insights that are meaningful 
             and useful for clinicians, researchers, and decision-makers.
           </p>
           <p className="text-lg text-blue-100 leading-relaxed">
-            This combination of domain expertise and analytical skills allows me to deliver practical, 
-            high-impact solutions tailored to fertility and healthcare analytics.
+            This combination of domain expertise and analytical skills allows us to deliver practical, 
+            high-impact solutions tailored to healthcare and research needs.
           </p>
+        </div>
+      </section>
+
+      {/* Meet the Team */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <User className="w-8 h-8 text-blue-600" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Meet the Team
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              A collaborative team of biostatisticians bringing together expertise in reproductive 
+              health, clinical data analytics, and research methodology
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {teamMembers.map((member, index) => (
+              <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-8">
+                  <div className="text-center mb-6">
+                    <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <User className="w-10 h-10 text-blue-600" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                      {member.name}
+                    </h3>
+                    <p className="text-blue-600 font-semibold mb-4">
+                      {member.title}
+                    </p>
+                    <p className="text-gray-600 leading-relaxed">
+                      {member.description}
+                    </p>
+                  </div>
+
+                  <div className="bg-blue-50 p-6 rounded-lg mb-6">
+                    <h4 className="font-semibold text-gray-900 mb-3">Focused on:</h4>
+                    <ul className="space-y-2">
+                      {member.focus.map((item, idx) => (
+                        <li key={idx} className="flex items-start space-x-2">
+                          <div className="w-1.5 h-1.5 rounded-full bg-blue-600 flex-shrink-0 mt-2" />
+                          <span className="text-gray-700 text-sm">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p className="text-gray-600 leading-relaxed italic">
+                    {member.bio}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Combined Strength */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">
+            Our Combined Strength
+          </h2>
+          <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
+            <p className="text-lg text-gray-700 leading-relaxed text-center">
+              By combining expertise in reproductive analytics and broader healthcare data analysis, 
+              we offer both specialized domain knowledge and versatile analytical capabilities.
+              <br/><br/>
+              This allows us to support a wide range of clients — from fertility clinics to hospitals 
+              and academic researchers — while maintaining depth, accuracy, and practical relevance 
+              in every project.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -244,96 +355,32 @@ export const About = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            {/* Statistical Software */}
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">📊</span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-4">Statistical Software</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-blue-600" />
-                    <span className="text-gray-700">R</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-blue-600" />
-                    <span className="text-gray-700">SPSS</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-blue-600" />
-                    <span className="text-gray-700">SAS</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* Programming */}
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">💻</span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-4">Programming</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-green-600" />
-                    <span className="text-gray-700">Python</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-green-600" />
-                    <span className="text-gray-700">SQL</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* Business Intelligence */}
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">📈</span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-4">BI & Visualization</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-purple-600" />
-                    <span className="text-gray-700">Qlik Sense</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-purple-600" />
-                    <span className="text-gray-700">BI Tools</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-
-            {/* Data Management */}
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
-              <CardContent className="p-6">
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-2xl">📋</span>
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-4">Data Management</h3>
-                <ul className="space-y-2">
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-orange-600" />
-                    <span className="text-gray-700">Excel</span>
-                  </li>
-                  <li className="flex items-center space-x-2">
-                    <div className="w-2 h-2 rounded-full bg-orange-600" />
-                    <span className="text-gray-700">Databases</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
+            {tools.map((toolGroup, index) => (
+              <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <span className="text-2xl">{toolGroup.icon}</span>
+                  </div>
+                  <h3 className="font-semibold text-gray-900 mb-4">{toolGroup.category}</h3>
+                  <ul className="space-y-2">
+                    {toolGroup.items.map((item, idx) => (
+                      <li key={idx} className="flex items-center space-x-2">
+                        <div className="w-2 h-2 rounded-full bg-blue-600" />
+                        <span className="text-gray-700">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
           </div>
 
           {/* Additional Info */}
           <div className="mt-12 text-center">
             <p className="text-gray-600 max-w-3xl mx-auto">
-              Experience with comprehensive data workflows from collection and cleaning to advanced statistical 
-              modeling, visualization, and reporting for healthcare and clinical research environments
+              We have experience across complete data workflows — from data collection and cleaning 
+              to advanced statistical modeling, visualization, and reporting in healthcare and clinical 
+              research environments.
             </p>
           </div>
         </div>
