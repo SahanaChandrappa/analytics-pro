@@ -4,12 +4,12 @@ export const services = [
   {
     id: 1,
     title: "Clinical Data Audit",
-    description: "Ensure your clinical data is accurate, consistent, and compliant with research and regulatory standards.",
+    description: "Ensure your clinical and research data is accurate, consistent, and compliant with healthcare and regulatory standards.",
     icon: "ClipboardCheck",
     helpsWidth: [
-      "Identifying data inconsistencies and gaps",
-      "Improving data reliability for analysis",
-      "Supporting regulatory and reporting requirements"
+      "Identifying inconsistencies and gaps in clinical, hospital, or research datasets",
+      "Improving data reliability for analysis and reporting",
+      "Supporting regulatory, audit, and publication requirements"
     ],
     features: [
       "Data quality assessment",
@@ -21,12 +21,12 @@ export const services = [
   {
     id: 2,
     title: "Outcome Optimisation",
-    description: "Improve clinical outcomes through evidence-based analysis and performance evaluation.",
+    description: "Improve patient and treatment outcomes through evidence-based analysis across fertility, clinical care, and healthcare research.",
     icon: "TrendingUp",
     helpsWidth: [
-      "Understanding key factors affecting treatment success",
-      "Identifying areas for improvement",
-      "Supporting data-driven clinical decisions"
+      "Understanding key factors affecting treatment success and patient outcomes",
+      "Identifying areas for clinical and operational improvement",
+      "Supporting data-driven decision-making"
     ],
     features: [
       "Outcome measure analysis",
@@ -38,10 +38,10 @@ export const services = [
   {
     id: 3,
     title: "Performance Monitoring",
-    description: "Track and evaluate key performance indicators to maintain and improve clinical operations.",
+    description: "Track and evaluate key performance indicators across fertility clinics, hospitals, and healthcare operations.",
     icon: "Activity",
     helpsWidth: [
-      "Monitoring clinic performance over time",
+      "Monitoring performance over time",
       "Identifying trends and operational gaps",
       "Supporting continuous improvement"
     ],
@@ -55,7 +55,7 @@ export const services = [
   {
     id: 4,
     title: "Predictive Modelling & Advanced Statistics",
-    description: "Leverage advanced statistical techniques and machine learning to predict outcomes and uncover patterns in clinical data.",
+    description: "Apply advanced statistical techniques and machine learning to predict outcomes and uncover patterns in fertility, clinical, and research data.",
     icon: "Brain",
     helpsWidth: [
       "Forecasting treatment success probabilities",
@@ -71,8 +71,25 @@ export const services = [
   },
   {
     id: 5,
+    title: "Survey, Questionnaire & Oncology Data Analysis",
+    description: "Specialized analysis of patient-reported data and clinical datasets to extract meaningful insights.",
+    icon: "ClipboardList",
+    helpsWidth: [
+      "Understanding patient experiences and satisfaction",
+      "Analyzing questionnaire and survey data",
+      "Evaluating oncology and treatment-related datasets"
+    ],
+    features: [
+      "Survey design and statistical analysis",
+      "Questionnaire data interpretation",
+      "Oncology data analysis (survival and trends)",
+      "Reporting and visualization"
+    ]
+  },
+  {
+    id: 6,
     title: "Publications & Research Support",
-    description: "End-to-end statistical support for academic and clinical research projects.",
+    description: "End-to-end statistical support for academic, clinical, and healthcare research projects.",
     icon: "FileText",
     helpsWidth: [
       "Designing robust research methodologies",

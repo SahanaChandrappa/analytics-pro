@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardContent } from '../components/ui/card';
-import { CheckCircle2, Users } from 'lucide-react';
+import { CheckCircle2, Users, Heart, Building2, GraduationCap } from 'lucide-react';
 import { services } from '../mockData';
 import * as Icons from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -11,11 +11,30 @@ export const Services = () => {
     return Icon ? <Icon className="w-8 h-8" /> : null;
   };
 
-  const whoIWorkWith = [
+  const coreAreas = [
+    {
+      title: "Reproductive & IVF Analytics",
+      description: "Specialized analytics to improve fertility outcomes and clinic performance.",
+      icon: Heart
+    },
+    {
+      title: "Clinical & Healthcare Analytics",
+      description: "Data-driven insights for hospitals, oncology data, and patient-centered analysis.",
+      icon: Building2
+    },
+    {
+      title: "Research & Academic Support",
+      description: "End-to-end statistical support for research, thesis, and publications.",
+      icon: GraduationCap
+    }
+  ];
+
+  const whoWeWorkWith = [
     'Fertility clinics and IVF centers',
-    'Healthcare startups and providers',
+    'Hospitals and healthcare providers',
+    'Healthcare startups',
     'Clinical research teams',
-    'Academic researchers'
+    'Academic researchers and students'
   ];
 
   return (
@@ -29,24 +48,53 @@ export const Services = () => {
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-4">
               Comprehensive biostatistical and healthcare analytics consulting tailored for 
-              fertility clinics, research teams, and healthcare organizations.
+              fertility clinics, hospitals, research teams, and healthcare organizations.
             </p>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              I provide practical, data-driven solutions to support clinical decision-making, 
-              research outcomes, and operational performance.
+              We combine expertise in reproductive analytics, clinical data analysis, and research 
+              methodology to deliver accurate, actionable, and decision-ready insights.
             </p>
           </div>
         </div>
       </section>
 
+      {/* Core Service Areas */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Our Core Service Areas
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {coreAreas.map((area, index) => (
+              <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <area.icon className="w-8 h-8 text-blue-600" />
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                    {area.title}
+                  </h3>
+                  <p className="text-gray-600">
+                    {area.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Services Grid */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
           <div className="space-y-12">
             {services.map((service, index) => (
               <Card
                 key={service.id}
-                className="hover:shadow-xl transition-shadow duration-300 border-gray-200"
+                className="hover:shadow-xl transition-shadow duration-300 border-gray-200 bg-white"
               >
                 <CardContent className="p-8">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -102,7 +150,7 @@ export const Services = () => {
       </section>
 
       {/* Process Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -158,23 +206,23 @@ export const Services = () => {
         </div>
       </section>
 
-      {/* Who I Work With */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
+      {/* Who We Work With */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Users className="w-8 h-8 text-blue-600" />
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Who I Work With
+              Who We Work With
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {whoIWorkWith.map((client, index) => (
+            {whoWeWorkWith.map((client, index) => (
               <div
                 key={index}
-                className="bg-blue-50 p-6 rounded-lg border border-blue-100 hover:border-blue-300 transition-colors duration-300"
+                className="bg-white p-6 rounded-lg border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all duration-300"
               >
                 <div className="flex items-center space-x-3">
                   <CheckCircle2 className="w-6 h-6 text-blue-600 flex-shrink-0" />
@@ -190,15 +238,15 @@ export const Services = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Need Support with Healthcare Data or Research Analysis?
+            Need support with IVF analytics, healthcare data, or research analysis?
           </h2>
           <p className="text-lg text-blue-100 mb-8">
-            Let's discuss how biostatistical expertise and data-driven insights can support 
-            your clinical or research goals
+            Let's discuss how data-driven insights can support your clinical, operational, or research goals
           </p>
           <Link to="/contact">
-            <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300">
-              Get in Touch
+            <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center mx-auto space-x-2">
+              <span>Get in Touch</span>
+              <span className="text-xl">👉</span>
             </button>
           </Link>
         </div>
