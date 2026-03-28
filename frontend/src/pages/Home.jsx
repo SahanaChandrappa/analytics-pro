@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Heart, Building2, GraduationCap } from 'lucid
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { stats } from '../mockData';
-import { AnalyticsDashboard } from '../components/AnalyticsDashboard';
+import { IVFSuccessEstimator } from '../components/IVFSuccessEstimator';
 
 export const Home = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -232,19 +232,10 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Analytics Dashboard Demo */}
+      {/* IVF Success Estimator */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Data Analytics Dashboard
-            </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto mb-2">
-              Showcasing real-world healthcare analytics through dashboards, outcome tracking, 
-              and data-driven insights
-            </p>
-          </div>
-          <AnalyticsDashboard />
+          <IVFSuccessEstimator />
         </div>
       </section>
 
