@@ -250,6 +250,33 @@ export const caseStudies = [
       "Model well-calibrated (Brier score: 0.14), suitable for risk probability interpretation",
       "Risk stratification identified 23% of cycles as high-risk (>70% cancellation probability)"
     ]
+  },
+  {
+    id: 7,
+    slug: "oncology-survival-analysis",
+    title: "Oncology Survival and Longitudinal Analysis",
+    category: "Biostatistics & Clinical Research",
+    description: "Advanced survival analysis and longitudinal biomarker modeling demonstrating treatment efficacy in oncology patients.",
+    image: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&q=80",
+    overview: "Comprehensive biostatistical analysis evaluating treatment efficacy through Kaplan-Meier survival estimation, Cox proportional hazards modeling, and mixed-effects longitudinal analysis of biomarker trajectories in oncology patients.",
+    methodology: "Retrospective cohort analysis with survival analysis, Cox regression, and linear mixed-effects models for longitudinal biomarker data.",
+    sampleSize: "300 simulated patients (150 per treatment group)",
+    duration: "48 months follow-up",
+    statisticalTests: [
+      "Kaplan-Meier Survival Analysis",
+      "Log-rank Test",
+      "Cox Proportional Hazards Regression",
+      "Linear Mixed-Effects Models",
+      "Time-varying Covariate Analysis",
+      "Longitudinal Data Analysis"
+    ],
+    keyFindings: [
+      "New treatment demonstrated superior survival (median 42.1 vs 28.4 months, HR=0.58, p<0.001)",
+      "Advanced cancer stage strongly associated with mortality (Stage IV: HR=3.82, p<0.001)",
+      "Longitudinal biomarker decline significantly greater in new treatment group (p<0.001)",
+      "Baseline biomarker independently predicted survival (HR=1.38 per 50 ng/mL, p<0.001)",
+      "Survivors showed 40.1 ng/mL biomarker reduction vs 21.1 ng/mL in non-survivors (p<0.001)"
+    ]
   }
 ];
 
