@@ -1,13 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, FileText, BarChart3, AlertTriangle, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, BarChart3, AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
 
 export const IVFCancellationRiskCaseStudy = () => {
   const navigate = useNavigate();
-  const [showTechnical, setShowTechnical] = useState(false);
 
   // Simulated realistic data summary
   const dataStats = [
@@ -399,67 +398,72 @@ export const IVFCancellationRiskCaseStudy = () => {
               <p className="text-sm text-gray-600 mb-6">Receiver Operating Characteristic curve showing discrimination performance</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <div className="relative h-96">
-                  {/* Axes labels */}
-                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
-                    <span>1.0</span>
-                    <span>0.8</span>
-                    <span>0.6</span>
-                    <span>0.4</span>
-                    <span>0.2</span>
-                    <span>0.0</span>
+                {/* Y-axis label */}
+                <div className="flex items-center gap-4">
+                  <div className="text-xs font-semibold text-gray-700 -rotate-90 whitespace-nowrap w-4">
+                    True Positive Rate (Sensitivity)
                   </div>
+                  
+                  <div className="flex-1">
+                    <div className="relative h-96">
+                      {/* Axes labels */}
+                      <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-10">
+                        <span>1.0</span>
+                        <span>0.8</span>
+                        <span>0.6</span>
+                        <span>0.4</span>
+                        <span>0.2</span>
+                        <span>0.0</span>
+                      </div>
 
-                  {/* Grid */}
-                  <div className="absolute inset-0 flex flex-col justify-between">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="border-t border-gray-300 border-dashed"></div>
-                    ))}
-                  </div>
+                      {/* Grid */}
+                      <div className="absolute inset-0 flex flex-col justify-between">
+                        {[0, 1, 2, 3, 4, 5].map((i) => (
+                          <div key={i} className="border-t border-gray-300 border-dashed"></div>
+                        ))}
+                      </div>
 
-                  {/* Diagonal reference line */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
-                  </svg>
+                      {/* Diagonal reference line */}
+                      <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
+                      </svg>
 
-                  {/* ROC Curve */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polyline
-                      points={rocPoints.map(p => `${p.fpr},${100 - p.tpr}`).join(' ')}
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="1"
-                    />
-                  </svg>
+                      {/* ROC Curve */}
+                      <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polyline
+                          points={rocPoints.map(p => `${p.fpr},${100 - p.tpr}`).join(' ')}
+                          fill="none"
+                          stroke="#0D9488"
+                          strokeWidth="1"
+                        />
+                      </svg>
 
-                  {/* Legend */}
-                  <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-0.5 bg-teal-600"></div>
-                      <span className="text-xs text-gray-700">Gradient Boosting (AUC=0.82)</span>
+                      {/* Legend */}
+                      <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-6 sm:w-8 h-0.5 bg-teal-600 flex-shrink-0"></div>
+                          <span className="text-gray-700 whitespace-nowrap">Gradient Boosting (AUC=0.82)</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
+                          <span className="text-gray-700 whitespace-nowrap">Random Classifier (AUC=0.50)</span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-0.5 bg-gray-400" style={{ borderTop: '1px dashed' }}></div>
-                      <span className="text-xs text-gray-700">Random Classifier (AUC=0.50)</span>
+
+                    {/* X-axis labels */}
+                    <div className="flex justify-between text-xs text-gray-600 mt-2">
+                      <span>0.0</span>
+                      <span>0.2</span>
+                      <span>0.4</span>
+                      <span>0.6</span>
+                      <span>0.8</span>
+                      <span>1.0</span>
+                    </div>
+                    <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2">
+                      False Positive Rate (1 - Specificity)
                     </div>
                   </div>
-                </div>
-
-                {/* X-axis labels */}
-                <div className="flex justify-between text-xs text-gray-600 mt-2">
-                  <span>0.0</span>
-                  <span>0.2</span>
-                  <span>0.4</span>
-                  <span>0.6</span>
-                  <span>0.8</span>
-                  <span>1.0</span>
-                </div>
-                <div className="text-center text-sm font-semibold text-gray-700 mt-2">
-                  False Positive Rate (1 - Specificity)
-                </div>
-
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-90 text-sm font-semibold text-gray-700">
-                  True Positive Rate (Sensitivity)
                 </div>
               </div>
 
@@ -482,72 +486,81 @@ export const IVFCancellationRiskCaseStudy = () => {
               <p className="text-sm text-gray-600 mb-6">Agreement between predicted probabilities and observed outcomes (Brier Score: 0.14)</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <div className="relative h-80">
-                  {/* Y-axis labels */}
-                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-16">
-                    <span>1.0</span>
-                    <span>0.8</span>
-                    <span>0.6</span>
-                    <span>0.4</span>
-                    <span>0.2</span>
-                    <span>0.0</span>
+                {/* Y-axis label */}
+                <div className="flex items-center gap-4">
+                  <div className="text-xs font-semibold text-gray-700 -rotate-90 whitespace-nowrap w-4">
+                    Observed Cancellation Rate
                   </div>
+                  
+                  <div className="flex-1">
+                    <div className="relative h-80">
+                      {/* Y-axis labels */}
+                      <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-10">
+                        <span>1.0</span>
+                        <span>0.8</span>
+                        <span>0.6</span>
+                        <span>0.4</span>
+                        <span>0.2</span>
+                        <span>0.0</span>
+                      </div>
 
-                  {/* Grid */}
-                  <div className="absolute inset-0 flex flex-col justify-between">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="border-t border-gray-300 border-dashed"></div>
-                    ))}
-                  </div>
+                      {/* Grid */}
+                      <div className="absolute inset-0 flex flex-col justify-between">
+                        {[0, 1, 2, 3, 4, 5].map((i) => (
+                          <div key={i} className="border-t border-gray-300 border-dashed"></div>
+                        ))}
+                      </div>
 
-                  {/* Perfect calibration line */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
-                  </svg>
+                      {/* Perfect calibration line */}
+                      <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
+                      </svg>
 
-                  {/* Calibration curve */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polyline
-                      points={calibrationData.map(p => `${p.predicted * 100},${100 - p.observed * 100}`).join(' ')}
-                      fill="none"
-                      stroke="#3B82F6"
-                      strokeWidth="1.5"
-                    />
-                    {calibrationData.map((p, i) => (
-                      <circle
-                        key={i}
-                        cx={p.predicted * 100}
-                        cy={100 - p.observed * 100}
-                        r="1.5"
-                        fill="#3B82F6"
-                      />
-                    ))}
-                  </svg>
+                      {/* Calibration curve */}
+                      <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polyline
+                          points={calibrationData.map(p => `${p.predicted * 100},${100 - p.observed * 100}`).join(' ')}
+                          fill="none"
+                          stroke="#3B82F6"
+                          strokeWidth="1.5"
+                        />
+                        {calibrationData.map((p, i) => (
+                          <circle
+                            key={i}
+                            cx={p.predicted * 100}
+                            cy={100 - p.observed * 100}
+                            r="1.5"
+                            fill="#3B82F6"
+                          />
+                        ))}
+                      </svg>
 
-                  {/* Legend */}
-                  <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-8 h-0.5 bg-blue-600"></div>
-                      <span className="text-xs text-gray-700">Model Calibration</span>
+                      {/* Legend */}
+                      <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
+                        <div className="flex items-center gap-2 mb-2">
+                          <div className="w-6 sm:w-8 h-0.5 bg-blue-600 flex-shrink-0"></div>
+                          <span className="text-gray-700 whitespace-nowrap">Model Calibration</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
+                          <span className="text-gray-700 whitespace-nowrap">Perfect Calibration</span>
+                        </div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-8 h-0.5 bg-gray-400" style={{ borderTop: '1px dashed' }}></div>
-                      <span className="text-xs text-gray-700">Perfect Calibration</span>
+
+                    {/* X-axis labels */}
+                    <div className="flex justify-between text-xs text-gray-600 mt-2">
+                      <span>0.0</span>
+                      <span>0.2</span>
+                      <span>0.4</span>
+                      <span>0.6</span>
+                      <span>0.8</span>
+                      <span>1.0</span>
+                    </div>
+                    <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2">
+                      Predicted Cancellation Probability
                     </div>
                   </div>
-                </div>
-
-                {/* X-axis labels */}
-                <div className="flex justify-between text-xs text-gray-600 mt-2">
-                  <span>0.0</span>
-                  <span>0.2</span>
-                  <span>0.4</span>
-                  <span>0.6</span>
-                  <span>0.8</span>
-                  <span>1.0</span>
-                </div>
-                <div className="text-center text-sm font-semibold text-gray-700 mt-2">
-                  Predicted Cancellation Probability
                 </div>
               </div>
 
@@ -872,36 +885,38 @@ export const IVFCancellationRiskCaseStudy = () => {
                 ))}
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-6">
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-6 overflow-x-auto">
                 <h4 className="text-lg font-semibold text-gray-900 mb-4">Distribution of Predicted Probabilities</h4>
-                <div className="h-56 flex items-end justify-around gap-2">
-                  {[
-                    { range: "0-10%", count: 145, color: "bg-green-600" },
-                    { range: "10-20%", count: 178, color: "bg-green-500" },
-                    { range: "20-30%", count: 189, color: "bg-green-400" },
-                    { range: "30-40%", count: 98, color: "bg-yellow-500" },
-                    { range: "40-50%", count: 72, color: "bg-yellow-600" },
-                    { range: "50-60%", count: 54, color: "bg-orange-500" },
-                    { range: "60-70%", count: 44, color: "bg-orange-600" },
-                    { range: "70-80%", count: 38, color: "bg-red-500" },
-                    { range: "80-90%", count: 22, color: "bg-red-600" },
-                    { range: "90-100%", count: 10, color: "bg-red-700" }
-                  ].map((bin, index) => {
-                    const barHeight = (bin.count / 189) * 100;
-                    return (
-                      <div key={index} className="flex-1 flex flex-col items-center max-w-[60px]">
-                        <div className="text-xs font-semibold text-gray-900 mb-1">{bin.count}</div>
-                        <div 
-                          className={`w-full ${bin.color} rounded-t transition-all duration-700 shadow-sm`}
-                          style={{ height: `${barHeight}%` }}
-                        />
-                        <div className="text-xs text-gray-600 mt-2 rotate-45 origin-top-left">{bin.range}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="text-center text-sm font-semibold text-gray-700 mt-8">
-                  Predicted Cancellation Probability (%)
+                <div className="min-w-[600px]">
+                  <div className="h-56 flex items-end justify-around gap-1 sm:gap-2">
+                    {[
+                      { range: "0-10%", count: 145, color: "bg-green-600" },
+                      { range: "10-20%", count: 178, color: "bg-green-500" },
+                      { range: "20-30%", count: 189, color: "bg-green-400" },
+                      { range: "30-40%", count: 98, color: "bg-yellow-500" },
+                      { range: "40-50%", count: 72, color: "bg-yellow-600" },
+                      { range: "50-60%", count: 54, color: "bg-orange-500" },
+                      { range: "60-70%", count: 44, color: "bg-orange-600" },
+                      { range: "70-80%", count: 38, color: "bg-red-500" },
+                      { range: "80-90%", count: 22, color: "bg-red-600" },
+                      { range: "90-100%", count: 10, color: "bg-red-700" }
+                    ].map((bin, index) => {
+                      const barHeight = (bin.count / 189) * 100;
+                      return (
+                        <div key={index} className="flex-1 flex flex-col items-center min-w-[40px] max-w-[60px]">
+                          <div className="text-[10px] sm:text-xs font-semibold text-gray-900 mb-1">{bin.count}</div>
+                          <div 
+                            className={`w-full ${bin.color} rounded-t transition-all duration-700 shadow-sm`}
+                            style={{ height: `${barHeight}%` }}
+                          />
+                          <div className="text-[10px] sm:text-xs text-gray-600 mt-3 whitespace-nowrap">{bin.range}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-10">
+                    Predicted Cancellation Probability (%)
+                  </div>
                 </div>
               </div>
 
@@ -1055,321 +1070,6 @@ export const IVFCancellationRiskCaseStudy = () => {
                     </div>
                   </div>
                 ))}
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Technical Appendix */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <button
-            onClick={() => setShowTechnical(!showTechnical)}
-            className="flex items-center justify-between w-full mb-6 p-4 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
-          >
-            <h2 className="text-2xl font-bold text-gray-900">Technical Appendix: R Code</h2>
-            {showTechnical ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
-          </button>
-
-          {showTechnical && (
-            <div className="space-y-8">
-              {/* Data Simulation */}
-              <Card className="shadow-lg">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">1. Improved Synthetic Data Simulation</h3>
-                  <div className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-xs font-mono">
-                    <pre>{`# Clinically Realistic IVF Cancellation Data Simulation
-# Target: ROC-AUC 0.75-0.85 with biologically meaningful relationships
-
-library(tidyverse)
-set.seed(123)
-
-n <- 850
-
-# Generate predictors with realistic distributions
-data <- tibble(
-  # Age: Normal distribution, mean 36, sd 4.8
-  age = rnorm(n, mean = 36.2, sd = 4.8) %>% pmax(24) %>% pmin(45),
-  
-  # BMI: Log-normal to capture right skew
-  bmi = rlnorm(n, meanlog = log(25), sdlog = 0.15) %>% pmax(18) %>% pmin(40),
-  
-  # AMH: Strong age dependency with right skew
-  amh = pmax(0.1, rlnorm(n, 
-    meanlog = log(2.8) - 0.06 * (age - 36),  # Decline with age
-    sdlog = 0.5)),
-  
-  # AFC: Poisson-like, age-dependent
-  afc = rpois(n, lambda = pmax(3, 15 - 0.4 * (age - 30))) + 
-        rnorm(n, 0, 2) %>% pmax(2) %>% round(),
-  
-  # FSH: Inversely related to AMH
-  fsh = pmax(3, rnorm(n, mean = 6 + 8/amh, sd = 2.5)) %>% pmin(20)
-)
-
-# Generate outcome with strong biological signal
-# Log-odds model with main effects + interactions
-data <- data %>%
-  mutate(
-    # Calculate log-odds with clinically meaningful coefficients
-    log_odds = 
-      -2.5 +                           # Baseline (low risk)
-      0.08 * (age - 36) +              # Age effect
-      -0.75 * amh +                    # Strong AMH effect
-      -0.15 * afc +                    # Strong AFC effect
-      0.22 * fsh +                     # FSH effect
-      0.03 * abs(bmi - 24) +           # BMI deviation from optimal
-      
-      # Interaction: Low AMH + High Age = Very High Risk
-      -0.12 * (amh < 1.5) * pmax(0, age - 38) +
-      
-      # Interaction: Low AFC + High FSH = Very High Risk  
-      -0.10 * (afc < 7) * pmax(0, fsh - 10) +
-      
-      # Add realistic noise
-      rnorm(n, 0, 0.8),
-    
-    # Convert to probability
-    prob = plogis(log_odds),
-    
-    # Generate binary outcome
-    cancelled = rbinom(n, 1, prob)
-  )
-
-# Verify class balance (target ~20% cancellations)
-mean(data$cancelled)  # Should be ~0.20-0.25
-
-# Check correlations match clinical expectations
-cor(data %>% select(age, amh, afc, fsh, cancelled))
-
-# Summary statistics
-summary(data %>% select(age, bmi, amh, afc, fsh))
-
-# Save dataset
-write_csv(data, "ivf_cancellation_data.csv")`}</pre>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Calibration Plot */}
-              <Card className="shadow-lg">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">2. Calibration Plot Generation</h3>
-                  <div className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-xs font-mono">
-                    <pre>{`# Calibration Plot with Brier Score
-library(ggplot2)
-library(caret)
-
-# After model training, get predicted probabilities on test set
-test_predictions <- predict(model, test_data, type = "prob")[,2]
-test_actual <- test_data$cancelled
-
-# Calculate calibration data (10 bins)
-calibration_data <- tibble(
-  predicted = test_predictions,
-  actual = test_actual
-) %>%
-  mutate(
-    bin = cut(predicted, 
-              breaks = seq(0, 1, 0.1),
-              include.lowest = TRUE)
-  ) %>%
-  group_by(bin) %>%
-  summarise(
-    pred_prob = mean(predicted),
-    obs_freq = mean(actual),
-    n = n()
-  ) %>%
-  filter(n >= 5)  # Remove bins with too few observations
-
-# Calculate Brier Score
-brier_score <- mean((test_predictions - test_actual)^2)
-
-# Create calibration plot
-ggplot(calibration_data, aes(x = pred_prob, y = obs_freq)) +
-  geom_abline(slope = 1, intercept = 0, 
-              linetype = "dashed", color = "gray50") +
-  geom_point(aes(size = n), color = "#3B82F6", alpha = 0.7) +
-  geom_line(color = "#3B82F6", size = 1) +
-  geom_smooth(method = "loess", se = FALSE, 
-              color = "#3B82F6", linetype = "dotted") +
-  scale_x_continuous(limits = c(0, 1), 
-                     labels = scales::percent) +
-  scale_y_continuous(limits = c(0, 1), 
-                     labels = scales::percent) +
-  labs(
-    title = "Calibration Plot",
-    subtitle = paste0("Brier Score: ", round(brier_score, 3)),
-    x = "Predicted Cancellation Probability",
-    y = "Observed Cancellation Frequency",
-    size = "n cases"
-  ) +
-  theme_minimal() +
-  theme(
-    plot.title = element_text(size = 14, face = "bold"),
-    axis.title = element_text(size = 11)
-  )
-
-# Alternative: Use calibration.plot from gbm package
-library(gbm)
-calibrate.plot(test_actual, test_predictions, 
-               distribution = "bernoulli")`}</pre>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* SHAP Analysis */}
-              <Card className="shadow-lg">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">3. SHAP Explainability with XGBoost</h3>
-                  <div className="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-xs font-mono">
-                    <pre>{`# SHAP Analysis using xgboost and SHAPforxgboost
-library(xgboost)
-library(SHAPforxgboost)
-library(tidyverse)
-
-# Prepare data for xgboost
-train_matrix <- xgb.DMatrix(
-  data = as.matrix(train_data %>% select(age, bmi, amh, afc, fsh)),
-  label = train_data$cancelled
-)
-
-# Train XGBoost model
-xgb_model <- xgboost(
-  data = train_matrix,
-  nrounds = 100,
-  max_depth = 4,
-  eta = 0.1,
-  objective = "binary:logistic",
-  eval_metric = "auc",
-  verbose = 0
-)
-
-# Calculate SHAP values for test set
-test_matrix <- as.matrix(test_data %>% select(age, bmi, amh, afc, fsh))
-shap_values <- shap.values(xgb_model, X_train = test_matrix)
-
-# Get SHAP importance
-shap_importance <- shap_values$mean_shap_score %>%
-  as.data.frame() %>%
-  rownames_to_column("feature") %>%
-  rename(mean_abs_shap = ".") %>%
-  arrange(desc(mean_abs_shap))
-
-print(shap_importance)
-
-# SHAP Summary Plot (beeswarm)
-shap.plot.summary.wrap1(
-  xgb_model, 
-  X = test_matrix,
-  top_n = 5
-)
-
-# SHAP Dependence Plot for AMH
-shap_long <- shap.prep(
-  xgb_model = xgb_model,
-  X_train = test_matrix
-)
-
-shap.plot.dependence(
-  data_long = shap_long,
-  x = "amh",
-  color_feature = "age",
-  smooth = TRUE,
-  size = 2,
-  alpha = 0.5
-) +
-  labs(
-    title = "SHAP Dependence Plot: AMH",
-    x = "AMH (ng/mL)",
-    y = "SHAP Value (Impact on Prediction)",
-    color = "Age (years)"
-  )
-
-# Force Plot for Individual Prediction
-# Select high-risk patient example
-high_risk_idx <- which(test_predictions > 0.7)[1]
-
-shap.plot.force_plot(
-  xgb_model,
-  X_train = test_matrix,
-  idx = high_risk_idx
-)
-
-# Waterfall plot (alternative visualization)
-shap.plot.waterfall(
-  xgb_model,
-  X_train = test_matrix,
-  idx = high_risk_idx
-)`}</pre>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-yellow-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white border-l-4 border-yellow-400 rounded-lg p-6 shadow-sm">
-            <div className="flex items-start">
-              <AlertTriangle className="w-6 h-6 text-yellow-600 mr-3 flex-shrink-0 mt-0.5" />
-              <div>
-                <h3 className="font-bold text-gray-900 mb-2">Disclaimer</h3>
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  This case study uses simulated IVF cycle data created for portfolio demonstration purposes only. 
-                  All statistical results, model performance metrics, and clinical interpretations are based on 
-                  synthetic data designed to reflect realistic biomedical relationships but do not represent actual 
-                  patient information or real clinical outcomes. The predictive models and risk assessments shown 
-                  here demonstrate analytical methodology and should not be used for actual clinical decision-making 
-                  without proper validation on real patient cohorts, regulatory approval, and institutional review 
-                  board oversight.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Conclusion */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Conclusion</h2>
-          
-          <Card className="shadow-lg bg-teal-50 border-teal-200">
-            <CardContent className="p-8">
-              <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                This analysis demonstrates that machine learning models can accurately predict IVF cycle cancellation 
-                risk using routinely collected clinical parameters. The Gradient Boosting model achieved clinically 
-                meaningful performance (ROC-AUC 0.82, accuracy 85%) with excellent calibration, enabling confident 
-                interpretation of predicted probabilities for patient counseling.
-              </p>
-              <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                AMH and AFC emerged as primary predictors, consistent with their biological roles as markers of 
-                ovarian reserve and follicular recruitment potential. SHAP analysis confirmed the model's clinical 
-                alignment, showing that low ovarian reserve markers drive high-risk predictions—exactly as expected 
-                from reproductive biology.
-              </p>
-              <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                The combination of <strong>strong discrimination</strong> (identifying high-risk cycles), 
-                <strong> accurate calibration</strong> (reliable risk probabilities), and 
-                <strong> transparent explanations</strong> (SHAP values) makes this approach suitable for clinical 
-                decision support. Risk stratification enables targeted interventions for the 23% of patients at 
-                highest risk, supporting personalized medicine in fertility treatment.
-              </p>
-              <div className="mt-6 pt-6 border-t border-teal-300">
-                <h3 className="font-semibold text-gray-900 mb-3">Key Takeaways:</h3>
-                <ul className="space-y-2">
-                  {keyInsights.map((insight, index) => (
-                    <li key={index} className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-teal-600 flex-shrink-0 mr-2 mt-0.5" />
-                      <span className="text-sm text-gray-700" dangerouslySetInnerHTML={{ __html: insight }} />
-                    </li>
-                  ))}
-                </ul>
               </div>
             </CardContent>
           </Card>
