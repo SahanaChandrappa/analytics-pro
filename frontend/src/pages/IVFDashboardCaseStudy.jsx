@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3, Download, FileDown, FileSpreadsheet, FileImage } from 'lucide-react';
+import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3, Download, FileDown, FileSpreadsheet, FileImage, Filter } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -10,9 +10,164 @@ import html2canvas from 'html2canvas';
 export const IVFDashboardCaseStudy = () => {
   const navigate = useNavigate();
   const dashboardRef = useRef(null);
+  
+  // Interactive filter states
+  const [selectedCenters, setSelectedCenters] = useState(['All']);
+  const [selectedYear, setSelectedYear] = useState('All');
+  const [selectedAgeGroup, setSelectedAgeGroup] = useState('All');
+  const [selectedEmbryoQuality, setSelectedEmbryoQuality] = useState('All');
 
-  // Simulated dashboard data
-  const kpis = [
+  // Complete simulated dataset with more details for filtering
+  const fullDataset = [
+    // Abu Dhabi Center
+    ...Array.from({ length: 206 }, (_, i) => ({
+      id: `AD-${i + 1}`,
+      center: 'Abu Dhabi',
+      year: i < 103 ? 2024 : 2025,
+      ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
+      embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
+      outcome: i < 96 ? 'Positive' : i < 186 ? 'Negative' : i < 194 ? 'Ongoing' : 'Cancelled',
+      rate: 46.8
+    })),
+    // Dubai Center
+    ...Array.from({ length: 192 }, (_, i) => ({
+      id: `DXB-${i + 1}`,
+      center: 'Dubai',
+      year: i < 96 ? 2024 : 2025,
+      ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
+      embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
+      outcome: i < 85 ? 'Positive' : i < 171 ? 'Negative' : i < 184 ? 'Ongoing' : 'Cancelled',
+      rate: 44.5
+    })),
+    // Sharjah Center
+    ...Array.from({ length: 165 }, (_, i) => ({
+      id: `SHJ-${i + 1}`,
+      center: 'Sharjah',
+      year: i < 82 ? 2024 : 2025,
+      ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
+      embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
+      outcome: i < 69 ? 'Positive' : i < 137 ? 'Negative' : i < 148 ? 'Ongoing' : 'Cancelled',
+      rate: 42.1
+    })),
+    // Al Ain Center
+    ...Array.from({ length: 124 }, (_, i) => ({
+      id: `AAI-${i + 1}`,
+      center: 'Al Ain',
+      year: i < 62 ? 2024 : 2025,
+      ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
+      embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
+      outcome: i < 51 ? 'Positive' : i < 102 ? 'Negative' : i < 110 ? 'Ongoing' : 'Cancelled',
+      rate: 41.2
+    }))
+  ];
+
+  // Filter data based on selections
+  const filteredData = useMemo(() => {
+    return fullDataset.filter(item => {
+      const centerMatch = selectedCenters.includes('All') || selectedCenters.includes(item.center);
+      const yearMatch = selectedYear === 'All' || item.year === parseInt(selectedYear);
+      const ageMatch = selectedAgeGroup === 'All' || item.ageGroup === selectedAgeGroup;
+      const embryoMatch = selectedEmbryoQuality === 'All' || item.embryoQuality === selectedEmbryoQuality;
+      return centerMatch && yearMatch && ageMatch && embryoMatch;
+    });
+  }, [selectedCenters, selectedYear, selectedAgeGroup, selectedEmbryoQuality]);
+
+  // Calculate dynamic KPIs based on filtered data
+  const kpis = useMemo(() => {
+    const totalCycles = filteredData.length;
+    const positiveTests = filteredData.filter(d => d.outcome === 'Positive' || d.outcome === 'Ongoing').length;
+    const clinicalPregnancy = filteredData.filter(d => d.outcome === 'Positive').length;
+    const cancelled = filteredData.filter(d => d.outcome === 'Cancelled').length;
+    
+    const positiveRate = totalCycles > 0 ? ((positiveTests / totalCycles) * 100).toFixed(1) : '0.0';
+    const clinicalRate = totalCycles > 0 ? ((clinicalPregnancy / totalCycles) * 100).toFixed(1) : '0.0';
+    const cancelRate = totalCycles > 0 ? ((cancelled / totalCycles) * 100).toFixed(1) : '0.0';
+    
+    // Age distribution for average
+    const ageValues = {
+      '<30': 28,
+      '30-34': 32,
+      '35-37': 36,
+      '38-40': 39,
+      '>40': 42
+    };
+    const avgAge = filteredData.length > 0 
+      ? (filteredData.reduce((sum, d) => sum + ageValues[d.ageGroup], 0) / filteredData.length).toFixed(1)
+      : '34.1';
+    
+    return [
+      { label: "Total Cycles", value: totalCycles.toString(), icon: Activity, color: "bg-blue-100 text-blue-600" },
+      { label: "Clinical Pregnancy Rate", value: `${clinicalRate}%`, icon: TrendingUp, color: "bg-green-100 text-green-600" },
+      { label: "Positive Test Rate", value: `${positiveRate}%`, icon: CheckCircle2, color: "bg-teal-100 text-teal-600" },
+      { label: "Cancellation Rate", value: `${cancelRate}%`, icon: Calendar, color: "bg-orange-100 text-orange-600" },
+      { label: "Average Age", value: avgAge, icon: Users, color: "bg-purple-100 text-purple-600" },
+      { label: "Centers", value: selectedCenters.includes('All') ? '4' : selectedCenters.length.toString(), icon: BarChart3, color: "bg-indigo-100 text-indigo-600" }
+    ];
+  }, [filteredData, selectedCenters]);
+
+  // Dynamic center performance data
+  const centerData = useMemo(() => {
+    const centers = selectedCenters.includes('All') 
+      ? ['Abu Dhabi', 'Dubai', 'Sharjah', 'Al Ain']
+      : selectedCenters;
+    
+    return centers.map(centerName => {
+      const centerCycles = filteredData.filter(d => d.center === centerName);
+      const totalCycles = centerCycles.length;
+      const positive = centerCycles.filter(d => d.outcome === 'Positive').length;
+      const rate = totalCycles > 0 ? ((positive / totalCycles) * 100).toFixed(1) : 0;
+      
+      return {
+        center: centerName,
+        rate: parseFloat(rate),
+        cycles: totalCycles
+      };
+    }).filter(c => c.cycles > 0);
+  }, [filteredData, selectedCenters]);
+
+  // Dynamic age group data
+  const ageGroupData = useMemo(() => {
+    const ageGroups = ['<30', '30-34', '35-37', '38-40', '>40'];
+    
+    return ageGroups.map(group => {
+      const groupCycles = filteredData.filter(d => d.ageGroup === group);
+      const totalCycles = groupCycles.length;
+      const positive = groupCycles.filter(d => d.outcome === 'Positive').length;
+      const rate = totalCycles > 0 ? Math.round((positive / totalCycles) * 100) : 0;
+      
+      return {
+        group,
+        rate,
+        count: totalCycles
+      };
+    }).filter(g => g.count > 0);
+  }, [filteredData]);
+
+  // Dynamic outcome distribution
+  const outcomeData = useMemo(() => {
+    const outcomes = [
+      { label: 'Positive', color: '#10b981' },
+      { label: 'Negative', color: '#ef4444' },
+      { label: 'Ongoing', color: '#3b82f6' },
+      { label: 'Cancelled', color: '#f59e0b' }
+    ];
+    
+    const total = filteredData.length;
+    
+    return outcomes.map(outcome => {
+      const count = filteredData.filter(d => d.outcome === outcome.label).length;
+      const value = total > 0 ? parseFloat(((count / total) * 100).toFixed(1)) : 0;
+      
+      return {
+        ...outcome,
+        value,
+        count
+      };
+    }).filter(o => o.count > 0);
+  }, [filteredData]);
+
+  // Static data (not affected by filters)
+  const staticKpis = [
     { label: "Total Cycles", value: "687", icon: Activity, color: "bg-blue-100 text-blue-600" },
     { label: "Clinical Pregnancy Rate", value: "44.2%", icon: TrendingUp, color: "bg-green-100 text-green-600" },
     { label: "Positive Test Rate", value: "52.8%", icon: CheckCircle2, color: "bg-teal-100 text-teal-600" },
@@ -21,14 +176,14 @@ export const IVFDashboardCaseStudy = () => {
     { label: "Average AMH", value: "2.8", icon: BarChart3, color: "bg-indigo-100 text-indigo-600" }
   ];
 
-  const centerData = [
+  const staticCenterData = [
     { center: "Abu Dhabi", rate: 46.8, cycles: 206 },
     { center: "Dubai", rate: 44.5, cycles: 192 },
     { center: "Sharjah", rate: 42.1, cycles: 165 },
     { center: "Al Ain", rate: 41.2, cycles: 124 }
   ];
 
-  const ageGroupData = [
+  const staticAgeGroupData = [
     { group: "<30", rate: 52 },
     { group: "30-34", rate: 47 },
     { group: "35-37", rate: 40 },
@@ -36,7 +191,7 @@ export const IVFDashboardCaseStudy = () => {
     { group: ">40", rate: 18 }
   ];
 
-  const outcomeData = [
+  const staticOutcomeData = [
     { label: "Positive", value: 42.3, color: "#10b981" },
     { label: "Negative", value: 41.2, color: "#ef4444" },
     { label: "Ongoing", value: 6.5, color: "#3b82f6" },
@@ -85,7 +240,6 @@ export const IVFDashboardCaseStudy = () => {
     }
   ];
 
-  // Export Functions
   const exportToCSV = () => {
     // Combine all data into CSV format
     let csvContent = "data:text/csv;charset=utf-8,";
@@ -214,6 +368,28 @@ export const IVFDashboardCaseStudy = () => {
       console.error('Error generating PDF:', error);
       alert('Error generating PDF. Please try again.');
     }
+  };
+
+  // Filter handlers
+  const handleCenterChange = (center) => {
+    if (center === 'All') {
+      setSelectedCenters(['All']);
+    } else {
+      const newSelection = selectedCenters.includes('All') 
+        ? [center] 
+        : selectedCenters.includes(center)
+          ? selectedCenters.filter(c => c !== center)
+          : [...selectedCenters, center];
+      
+      setSelectedCenters(newSelection.length === 0 ? ['All'] : newSelection);
+    }
+  };
+
+  const resetFilters = () => {
+    setSelectedCenters(['All']);
+    setSelectedYear('All');
+    setSelectedAgeGroup('All');
+    setSelectedEmbryoQuality('All');
   };
 
   return (
@@ -391,6 +567,135 @@ export const IVFDashboardCaseStudy = () => {
               </Button>
             </div>
           </div>
+
+          {/* Interactive Filters */}
+          <Card className="mb-8 bg-white border-2 border-teal-200">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center space-x-2">
+                  <Filter className="w-5 h-5 text-teal-600" />
+                  <h3 className="font-semibold text-gray-900">Interactive Filters</h3>
+                  <Badge className="bg-teal-100 text-teal-700 text-xs">
+                    {filteredData.length} cycles
+                  </Badge>
+                </div>
+                <Button
+                  onClick={resetFilters}
+                  variant="outline"
+                  size="sm"
+                  className="text-sm"
+                >
+                  Reset All
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* Center Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Center
+                  </label>
+                  <div className="space-y-2">
+                    {['All', 'Abu Dhabi', 'Dubai', 'Sharjah', 'Al Ain'].map(center => (
+                      <label key={center} className="flex items-center space-x-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedCenters.includes(center)}
+                          onChange={() => handleCenterChange(center)}
+                          className="w-4 h-4 text-teal-600 border-gray-300 rounded focus:ring-teal-500"
+                        />
+                        <span className="text-sm text-gray-700">{center}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Year Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Year
+                  </label>
+                  <select
+                    value={selectedYear}
+                    onChange={(e) => setSelectedYear(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  >
+                    <option value="All">All Years</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                  </select>
+                </div>
+
+                {/* Age Group Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Age Group
+                  </label>
+                  <select
+                    value={selectedAgeGroup}
+                    onChange={(e) => setSelectedAgeGroup(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  >
+                    <option value="All">All Ages</option>
+                    <option value="<30">&lt;30 years</option>
+                    <option value="30-34">30-34 years</option>
+                    <option value="35-37">35-37 years</option>
+                    <option value="38-40">38-40 years</option>
+                    <option value=">40">&gt;40 years</option>
+                  </select>
+                </div>
+
+                {/* Embryo Quality Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Embryo Quality
+                  </label>
+                  <select
+                    value={selectedEmbryoQuality}
+                    onChange={(e) => setSelectedEmbryoQuality(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  >
+                    <option value="All">All Qualities</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Poor">Poor</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Active Filters Display */}
+              {(selectedCenters.length > 0 && !selectedCenters.includes('All')) || 
+               selectedYear !== 'All' || 
+               selectedAgeGroup !== 'All' || 
+               selectedEmbryoQuality !== 'All' ? (
+                <div className="mt-4 pt-4 border-t border-gray-200">
+                  <p className="text-sm font-medium text-gray-700 mb-2">Active Filters:</p>
+                  <div className="flex flex-wrap gap-2">
+                    {!selectedCenters.includes('All') && selectedCenters.map(center => (
+                      <Badge key={center} className="bg-teal-100 text-teal-700">
+                        {center}
+                      </Badge>
+                    ))}
+                    {selectedYear !== 'All' && (
+                      <Badge className="bg-blue-100 text-blue-700">
+                        {selectedYear}
+                      </Badge>
+                    )}
+                    {selectedAgeGroup !== 'All' && (
+                      <Badge className="bg-purple-100 text-purple-700">
+                        Age: {selectedAgeGroup}
+                      </Badge>
+                    )}
+                    {selectedEmbryoQuality !== 'All' && (
+                      <Badge className="bg-green-100 text-green-700">
+                        Quality: {selectedEmbryoQuality}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+            </CardContent>
+          </Card>
 
           {/* Dashboard Content - Wrapped in ref for export */}
           <div ref={dashboardRef} className="bg-white p-6 rounded-lg">
