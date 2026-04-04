@@ -198,6 +198,32 @@ export const caseStudies = [
       "Doctor-level benchmarking enabled best practice sharing",
       "Interactive filtering supports rapid root-cause analysis"
     ]
+  },
+  {
+    id: 5,
+    slug: "patient-satisfaction-analysis",
+    title: "Healthcare Patient Satisfaction Questionnaire Analysis",
+    category: "Healthcare Quality Research",
+    description: "Comprehensive statistical analysis of patient satisfaction survey data to identify key drivers of healthcare experience.",
+    image: "https://images.unsplash.com/photo-1504439904031-93ded9f93e4e?w=800&q=80",
+    overview: "This study analyzes patient satisfaction questionnaire data using advanced statistical methods to identify critical factors influencing patient experience, satisfaction drivers, and areas for quality improvement across hospital departments and branches.",
+    methodology: "Cross-sectional survey analysis with reliability testing, factor analysis, and multivariate regression modeling.",
+    sampleSize: "850 patient responses",
+    duration: "12 months",
+    statisticalTests: [
+      "Descriptive Statistics",
+      "Cronbach's Alpha (Reliability)",
+      "Exploratory Factor Analysis",
+      "Chi-square Tests",
+      "One-way ANOVA",
+      "Multiple Linear Regression"
+    ],
+    keyFindings: [
+      "Doctor communication emerged as strongest predictor of overall satisfaction (β=0.52, p<0.001)",
+      "High internal consistency achieved (Cronbach's α=0.89)",
+      "Waiting time significantly impacts satisfaction scores (p<0.001)",
+      "Significant departmental differences identified (F=12.4, p<0.001)"
+    ]
   }
 ];
 
