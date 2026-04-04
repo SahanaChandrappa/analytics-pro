@@ -16,6 +16,12 @@ export const IVFDashboardCaseStudy = () => {
   const [selectedYear, setSelectedYear] = useState('All');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState('All');
   const [selectedEmbryoQuality, setSelectedEmbryoQuality] = useState('All');
+  const [selectedDoctor, setSelectedDoctor] = useState('All');
+  const [selectedEmbryologist, setSelectedEmbryologist] = useState('All');
+
+  // Doctor and Embryologist lists
+  const doctors = ['Dr. Ahmed Al-Rashid', 'Dr. Sarah Johnson', 'Dr. Mohammed Hassan', 'Dr. Emily Chen'];
+  const embryologists = ['Dr. Fatima Al-Noor', 'Dr. Michael Brown', 'Dr. Aisha Rahman'];
 
   // Complete simulated dataset with more details for filtering
   const fullDataset = [
@@ -27,6 +33,11 @@ export const IVFDashboardCaseStudy = () => {
       ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
       embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
       outcome: i < 96 ? 'Positive' : i < 186 ? 'Negative' : i < 194 ? 'Ongoing' : 'Cancelled',
+      doctor: doctors[i % 4],
+      embryologist: embryologists[i % 3],
+      fertilised: i % 10 !== 0, // 90% fertilisation success
+      blastocyst: i % 10 < 7, // 70% blastulation
+      matured: i % 10 < 8, // 80% maturation
       rate: 46.8
     })),
     // Dubai Center
@@ -37,6 +48,11 @@ export const IVFDashboardCaseStudy = () => {
       ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
       embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
       outcome: i < 85 ? 'Positive' : i < 171 ? 'Negative' : i < 184 ? 'Ongoing' : 'Cancelled',
+      doctor: doctors[i % 4],
+      embryologist: embryologists[i % 3],
+      fertilised: i % 10 !== 0,
+      blastocyst: i % 10 < 7,
+      matured: i % 10 < 8,
       rate: 44.5
     })),
     // Sharjah Center
@@ -47,6 +63,11 @@ export const IVFDashboardCaseStudy = () => {
       ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
       embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
       outcome: i < 69 ? 'Positive' : i < 137 ? 'Negative' : i < 148 ? 'Ongoing' : 'Cancelled',
+      doctor: doctors[i % 4],
+      embryologist: embryologists[i % 3],
+      fertilised: i % 10 !== 0,
+      blastocyst: i % 10 < 7,
+      matured: i % 10 < 8,
       rate: 42.1
     })),
     // Al Ain Center
@@ -57,6 +78,11 @@ export const IVFDashboardCaseStudy = () => {
       ageGroup: i % 5 === 0 ? '<30' : i % 5 === 1 ? '30-34' : i % 5 === 2 ? '35-37' : i % 5 === 3 ? '38-40' : '>40',
       embryoQuality: i % 3 === 0 ? 'Good' : i % 3 === 1 ? 'Fair' : 'Poor',
       outcome: i < 51 ? 'Positive' : i < 102 ? 'Negative' : i < 110 ? 'Ongoing' : 'Cancelled',
+      doctor: doctors[i % 4],
+      embryologist: embryologists[i % 3],
+      fertilised: i % 10 !== 0,
+      blastocyst: i % 10 < 7,
+      matured: i % 10 < 8,
       rate: 41.2
     }))
   ];
@@ -68,9 +94,11 @@ export const IVFDashboardCaseStudy = () => {
       const yearMatch = selectedYear === 'All' || item.year === parseInt(selectedYear);
       const ageMatch = selectedAgeGroup === 'All' || item.ageGroup === selectedAgeGroup;
       const embryoMatch = selectedEmbryoQuality === 'All' || item.embryoQuality === selectedEmbryoQuality;
-      return centerMatch && yearMatch && ageMatch && embryoMatch;
+      const doctorMatch = selectedDoctor === 'All' || item.doctor === selectedDoctor;
+      const embryologistMatch = selectedEmbryologist === 'All' || item.embryologist === selectedEmbryologist;
+      return centerMatch && yearMatch && ageMatch && embryoMatch && doctorMatch && embryologistMatch;
     });
-  }, [selectedCenters, selectedYear, selectedAgeGroup, selectedEmbryoQuality]);
+  }, [selectedCenters, selectedYear, selectedAgeGroup, selectedEmbryoQuality, selectedDoctor, selectedEmbryologist]);
 
   // Calculate dynamic KPIs based on filtered data
   const kpis = useMemo(() => {
@@ -165,6 +193,53 @@ export const IVFDashboardCaseStudy = () => {
       };
     }).filter(o => o.count > 0);
   }, [filteredData]);
+
+  // Embryologist Performance Metrics
+  const embryologistPerformance = useMemo(() => {
+    const total = filteredData.length;
+    if (total === 0) return null;
+
+    const fertilised = filteredData.filter(d => d.fertilised).length;
+    const blastocyst = filteredData.filter(d => d.blastocyst).length;
+    const matured = filteredData.filter(d => d.matured).length;
+
+    return {
+      fertilisationRate: ((fertilised / total) * 100).toFixed(1),
+      blastulationRate: ((blastocyst / total) * 100).toFixed(1),
+      maturationRate: ((matured / total) * 100).toFixed(1),
+      totalCycles: total
+    };
+  }, [filteredData]);
+
+  // Doctor Performance Data
+  const doctorPerformanceData = useMemo(() => {
+    if (selectedDoctor !== 'All') {
+      const doctorCycles = filteredData.filter(d => d.doctor === selectedDoctor);
+      const total = doctorCycles.length;
+      const positive = doctorCycles.filter(d => d.outcome === 'Positive').length;
+      const rate = total > 0 ? ((positive / total) * 100).toFixed(1) : 0;
+      
+      return {
+        doctor: selectedDoctor,
+        successRate: rate,
+        totalCycles: total
+      };
+    }
+    
+    // Show all doctors performance
+    return doctors.map(doctor => {
+      const doctorCycles = filteredData.filter(d => d.doctor === doctor);
+      const total = doctorCycles.length;
+      const positive = doctorCycles.filter(d => d.outcome === 'Positive').length;
+      const rate = total > 0 ? parseFloat(((positive / total) * 100).toFixed(1)) : 0;
+      
+      return {
+        doctor,
+        rate,
+        cycles: total
+      };
+    }).filter(d => d.cycles > 0);
+  }, [filteredData, selectedDoctor]);
 
   // Static data (not affected by filters)
   const staticKpis = [
@@ -390,6 +465,8 @@ export const IVFDashboardCaseStudy = () => {
     setSelectedYear('All');
     setSelectedAgeGroup('All');
     setSelectedEmbryoQuality('All');
+    setSelectedDoctor('All');
+    setSelectedEmbryologist('All');
   };
 
   return (
@@ -589,7 +666,7 @@ export const IVFDashboardCaseStudy = () => {
                 </Button>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Center Selection */}
                 <div>
                   <label className="text-sm font-medium text-gray-700 mb-2 block">
@@ -661,13 +738,49 @@ export const IVFDashboardCaseStudy = () => {
                     <option value="Poor">Poor</option>
                   </select>
                 </div>
+
+                {/* Doctor Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Doctor
+                  </label>
+                  <select
+                    value={selectedDoctor}
+                    onChange={(e) => setSelectedDoctor(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  >
+                    <option value="All">All Doctors</option>
+                    {doctors.map(doctor => (
+                      <option key={doctor} value={doctor}>{doctor}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Embryologist Selection */}
+                <div>
+                  <label className="text-sm font-medium text-gray-700 mb-2 block">
+                    Embryologist
+                  </label>
+                  <select
+                    value={selectedEmbryologist}
+                    onChange={(e) => setSelectedEmbryologist(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                  >
+                    <option value="All">All Embryologists</option>
+                    {embryologists.map(embryologist => (
+                      <option key={embryologist} value={embryologist}>{embryologist}</option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               {/* Active Filters Display */}
               {(selectedCenters.length > 0 && !selectedCenters.includes('All')) || 
                selectedYear !== 'All' || 
                selectedAgeGroup !== 'All' || 
-               selectedEmbryoQuality !== 'All' ? (
+               selectedEmbryoQuality !== 'All' ||
+               selectedDoctor !== 'All' ||
+               selectedEmbryologist !== 'All' ? (
                 <div className="mt-4 pt-4 border-t border-gray-200">
                   <p className="text-sm font-medium text-gray-700 mb-2">Active Filters:</p>
                   <div className="flex flex-wrap gap-2">
@@ -689,6 +802,16 @@ export const IVFDashboardCaseStudy = () => {
                     {selectedEmbryoQuality !== 'All' && (
                       <Badge className="bg-green-100 text-green-700">
                         Quality: {selectedEmbryoQuality}
+                      </Badge>
+                    )}
+                    {selectedDoctor !== 'All' && (
+                      <Badge className="bg-indigo-100 text-indigo-700">
+                        {selectedDoctor}
+                      </Badge>
+                    )}
+                    {selectedEmbryologist !== 'All' && (
+                      <Badge className="bg-pink-100 text-pink-700">
+                        {selectedEmbryologist}
                       </Badge>
                     )}
                   </div>
@@ -836,6 +959,125 @@ export const IVFDashboardCaseStudy = () => {
               )}
             </CardContent>
           </Card>
+
+          {/* Embryologist Performance Metrics */}
+          {embryologistPerformance && (
+            <Card className="mt-6">
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-gray-900 mb-6">Embryologist Performance Metrics</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {/* Fertilisation Rate */}
+                  <div className="text-center">
+                    <div className="relative w-32 h-32 mx-auto mb-4">
+                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#e5e7eb"
+                          strokeWidth="8"
+                        />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#10b981"
+                          strokeWidth="8"
+                          strokeDasharray={`${(parseFloat(embryologistPerformance.fertilisationRate) / 100) * 251.2} 251.2`}
+                          strokeLinecap="round"
+                          className="transition-all duration-500"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-2xl font-bold text-gray-900">
+                          {embryologistPerformance.fertilisationRate}%
+                        </span>
+                      </div>
+                    </div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Fertilisation Rate</h4>
+                    <p className="text-sm text-gray-600">Oocytes successfully fertilised</p>
+                  </div>
+
+                  {/* Blastulation Rate */}
+                  <div className="text-center">
+                    <div className="relative w-32 h-32 mx-auto mb-4">
+                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#e5e7eb"
+                          strokeWidth="8"
+                        />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#3b82f6"
+                          strokeWidth="8"
+                          strokeDasharray={`${(parseFloat(embryologistPerformance.blastulationRate) / 100) * 251.2} 251.2`}
+                          strokeLinecap="round"
+                          className="transition-all duration-500"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-2xl font-bold text-gray-900">
+                          {embryologistPerformance.blastulationRate}%
+                        </span>
+                      </div>
+                    </div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Blastulation Rate</h4>
+                    <p className="text-sm text-gray-600">Embryos reaching blastocyst stage</p>
+                  </div>
+
+                  {/* Maturation Rate */}
+                  <div className="text-center">
+                    <div className="relative w-32 h-32 mx-auto mb-4">
+                      <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#e5e7eb"
+                          strokeWidth="8"
+                        />
+                        <circle
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke="#8b5cf6"
+                          strokeWidth="8"
+                          strokeDasharray={`${(parseFloat(embryologistPerformance.maturationRate) / 100) * 251.2} 251.2`}
+                          strokeLinecap="round"
+                          className="transition-all duration-500"
+                        />
+                      </svg>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-2xl font-bold text-gray-900">
+                          {embryologistPerformance.maturationRate}%
+                        </span>
+                      </div>
+                    </div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Maturation Rate</h4>
+                    <p className="text-sm text-gray-600">Oocytes reaching maturity</p>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-gray-200 text-center">
+                  <p className="text-sm text-gray-600">
+                    Based on {embryologistPerformance.totalCycles} cycles
+                    {selectedEmbryologist !== 'All' && ` • ${selectedEmbryologist}`}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           
           {/* Export Footer (only visible in exports) */}
           <div className="mt-6 pt-4 border-t border-gray-200 text-center">
