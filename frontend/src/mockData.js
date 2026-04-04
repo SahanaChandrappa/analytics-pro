@@ -174,6 +174,30 @@ export const caseStudies = [
       "Protocol B more cost-effective for poor responders",
       "Patient stratification improved overall success rates by 18%"
     ]
+  },
+  {
+    id: 4,
+    slug: "ivf-performance-dashboard",
+    title: "IVF Multi-Center Performance Analytics Dashboard",
+    category: "Healthcare Analytics",
+    description: "Interactive analytics dashboard for monitoring and comparing IVF outcomes across multiple centers.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    overview: "A comprehensive analytics platform enabling real-time performance tracking, center benchmarking, and data-driven clinical decision support.",
+    methodology: "Dashboard development with multi-dimensional data aggregation and interactive visualization.",
+    sampleSize: "700 simulated treatment cycles",
+    duration: "24 months",
+    statisticalTests: [
+      "Descriptive Statistics",
+      "Performance Benchmarking",
+      "Trend Analysis",
+      "Cohort Segmentation"
+    ],
+    keyFindings: [
+      "Center-wise performance comparison revealed 5.6% variance in success rates",
+      "Age and embryo quality emerged as strongest predictors",
+      "Doctor-level benchmarking enabled best practice sharing",
+      "Interactive filtering supports rapid root-cause analysis"
+    ]
   }
 ];
 

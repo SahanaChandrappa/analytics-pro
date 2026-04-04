@@ -1,0 +1,488 @@
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3 } from 'lucide-react';
+import { Card, CardContent } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Button } from '../components/ui/button';
+
+export const IVFDashboardCaseStudy = () => {
+  const navigate = useNavigate();
+
+  // Simulated dashboard data
+  const kpis = [
+    { label: "Total Cycles", value: "687", icon: Activity, color: "bg-blue-100 text-blue-600" },
+    { label: "Clinical Pregnancy Rate", value: "44.2%", icon: TrendingUp, color: "bg-green-100 text-green-600" },
+    { label: "Positive Test Rate", value: "52.8%", icon: CheckCircle2, color: "bg-teal-100 text-teal-600" },
+    { label: "Cancellation Rate", value: "10.5%", icon: Calendar, color: "bg-orange-100 text-orange-600" },
+    { label: "Average Age", value: "34.1", icon: Users, color: "bg-purple-100 text-purple-600" },
+    { label: "Average AMH", value: "2.8", icon: BarChart3, color: "bg-indigo-100 text-indigo-600" }
+  ];
+
+  const centerData = [
+    { center: "Abu Dhabi", rate: 46.8, cycles: 206 },
+    { center: "Dubai", rate: 44.5, cycles: 192 },
+    { center: "Sharjah", rate: 42.1, cycles: 165 },
+    { center: "Al Ain", rate: 41.2, cycles: 124 }
+  ];
+
+  const ageGroupData = [
+    { group: "<30", rate: 52 },
+    { group: "30-34", rate: 47 },
+    { group: "35-37", rate: 40 },
+    { group: "38-40", rate: 32 },
+    { group: ">40", rate: 18 }
+  ];
+
+  const outcomeData = [
+    { label: "Positive", value: 42.3, color: "#10b981" },
+    { label: "Negative", value: 41.2, color: "#ef4444" },
+    { label: "Ongoing", value: 6.5, color: "#3b82f6" },
+    { label: "Cancelled", value: 10.0, color: "#f59e0b" }
+  ];
+
+  const tools = [
+    "R / Shiny",
+    "Python",
+    "Data Visualization",
+    "Clinical Data Analysis",
+    "Dashboard Development",
+    "Statistical Analysis",
+    "Healthcare Analytics",
+    "KPI Design"
+  ];
+
+  const keyInsights = [
+    "Abu Dhabi center showed the highest clinical pregnancy rate at 46.8% across 206 cycles",
+    "Age group analysis revealed a clear inverse relationship between maternal age and success rates",
+    "Embryo quality emerged as a critical success factor, with 'Good' quality embryos showing 58% higher success rates",
+    "Monthly trend analysis identified seasonal variations in clinic volumes and outcomes",
+    "Doctor-level performance benchmarking revealed opportunities for knowledge sharing across centers"
+  ];
+
+  const businessImpacts = [
+    {
+      title: "Improved Clinical Outcomes",
+      description: "Real-time monitoring enables rapid identification of underperforming protocols and immediate corrective actions",
+      icon: TrendingUp
+    },
+    {
+      title: "Performance Benchmarking",
+      description: "Center and doctor-level comparisons facilitate best practice sharing and continuous improvement",
+      icon: BarChart3
+    },
+    {
+      title: "Resource Optimization",
+      description: "Cycle volume and capacity planning data supports efficient resource allocation across centers",
+      icon: Activity
+    },
+    {
+      title: "Data-Driven Decisions",
+      description: "Evidence-based insights support clinical decision-making and strategic planning for management",
+      icon: CheckCircle2
+    }
+  ];
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-50 via-blue-50 to-white">
+        <div className="max-w-5xl mx-auto">
+          <button
+            onClick={() => navigate('/case-studies')}
+            className="flex items-center space-x-2 text-teal-600 hover:text-teal-700 mb-6 transition-colors duration-300"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="font-medium">Back to Case Studies</span>
+          </button>
+
+          <Badge className="bg-teal-100 text-teal-700 mb-4 border-teal-200">
+            Healthcare Analytics
+          </Badge>
+
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            IVF Performance Outcome Dashboard
+          </h1>
+
+          <p className="text-xl text-gray-600 mb-6 leading-relaxed">
+            Multi-center fertility analytics for clinical performance benchmarking
+          </p>
+
+          <p className="text-lg text-gray-700 leading-relaxed mb-4">
+            An interactive analytics dashboard designed to monitor and compare IVF treatment outcomes 
+            across multiple centers, enabling data-driven clinical decisions and performance optimization.
+          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {["R Shiny", "Healthcare Analytics", "Dashboard Design", "IVF Research"].map((tag, index) => (
+              <span key={index} className="px-3 py-1 bg-white text-gray-700 rounded-full text-sm border border-gray-200">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Business Problem */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Business Problem</h2>
+          <Card className="border-l-4 border-teal-500">
+            <CardContent className="p-6">
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Fertility clinics operating across multiple centers face challenges in monitoring and 
+                comparing IVF treatment outcomes. Without centralized analytics, it becomes difficult to:
+              </p>
+              <ul className="mt-4 space-y-3">
+                {[
+                  "Identify underperforming centers or treatment protocols",
+                  "Benchmark doctor-level performance objectively",
+                  "Track temporal trends and seasonal variations",
+                  "Understand which patient and clinical factors drive success",
+                  "Make data-informed decisions to improve success rates"
+                ].map((item, index) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <div className="w-2 h-2 rounded-full bg-teal-600 flex-shrink-0 mt-2" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Objective */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Project Objective</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              { icon: BarChart3, title: "Compare Center Performance", desc: "Benchmark clinical pregnancy rates across all locations" },
+              { icon: Users, title: "Evaluate Doctor Outcomes", desc: "Provide transparent, data-driven performance insights" },
+              { icon: TrendingUp, title: "Track Temporal Trends", desc: "Monitor success rates by year, month, and season" },
+              { icon: Activity, title: "Segment Clinical Data", desc: "Analyze outcomes by age, embryo quality, AMH, and cycle type" }
+            ].map((obj, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                    <obj.icon className="w-6 h-6 text-teal-600" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-2">{obj.title}</h3>
+                  <p className="text-gray-600">{obj.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dataset Description */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Dataset Description</h2>
+          <Card>
+            <CardContent className="p-6">
+              <p className="text-lg text-gray-700 mb-4">
+                <strong>Sample Size:</strong> 700 simulated IVF treatment cycles
+              </p>
+              <p className="text-lg text-gray-700 mb-6">
+                <strong>Time Period:</strong> January 2024 – December 2025
+              </p>
+
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Key Variables</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { category: "Clinical", vars: "Center, Doctor, Cycle Date, Year, Month" },
+                  { category: "Patient Demographics", vars: "Patient Age, Age Group, BMI" },
+                  { category: "Clinical Markers", vars: "AMH, AFC, Previous IVF Attempts" },
+                  { category: "Treatment Details", vars: "Embryo Quality, Cycle Type, Fresh/Frozen" },
+                  { category: "Outcomes", vars: "Transfer Status, Pregnancy Test, Clinical Pregnancy" },
+                  { category: "Final Result", vars: "Outcome (Positive, Negative, Ongoing, Cancelled)" }
+                ].map((item, index) => (
+                  <div key={index} className="bg-gray-50 p-4 rounded-lg">
+                    <h4 className="font-semibold text-gray-900 mb-2">{item.category}</h4>
+                    <p className="text-sm text-gray-600">{item.vars}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
+                <p className="text-sm text-gray-700">
+                  <strong>Note:</strong> All data is simulated for demonstration purposes and does not 
+                  represent actual patient information.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Dashboard Preview */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-teal-50">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Dashboard Preview</h2>
+          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+            Interactive analytics interface providing real-time insights into IVF performance metrics
+          </p>
+
+          {/* KPI Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+            {kpis.map((kpi, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6 text-center">
+                  <div className={`w-12 h-12 ${kpi.color} rounded-lg flex items-center justify-center mx-auto mb-3`}>
+                    <kpi.icon className="w-6 h-6" />
+                  </div>
+                  <div className="text-2xl font-bold text-gray-900 mb-1">{kpi.value}</div>
+                  <div className="text-xs text-gray-600">{kpi.label}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* Charts */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            {/* Center Performance */}
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-gray-900 mb-4">Center-wise Clinical Pregnancy Rate</h3>
+                <div className="space-y-3">
+                  {centerData.map((center, index) => (
+                    <div key={index}>
+                      <div className="flex justify-between text-sm mb-1">
+                        <span className="text-gray-700">{center.center}</span>
+                        <span className="font-semibold text-gray-900">{center.rate}% ({center.cycles} cycles)</span>
+                      </div>
+                      <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-gradient-to-r from-teal-500 to-teal-600 rounded-full transition-all duration-500"
+                          style={{ width: `${(center.rate / 50) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Age Group Success */}
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="font-semibold text-gray-900 mb-4">Success Rate by Age Group</h3>
+                <div className="h-48 flex items-end justify-between space-x-2">
+                  {ageGroupData.map((data, index) => (
+                    <div key={index} className="flex-1 flex flex-col items-center group">
+                      <div className="text-xs font-semibold text-gray-600 mb-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        {data.rate}%
+                      </div>
+                      <div 
+                        className="w-full bg-gradient-to-t from-blue-600 to-blue-400 rounded-t hover:from-blue-700 hover:to-blue-500 transition-all duration-300"
+                        style={{ height: `${(data.rate / 60) * 100}%` }}
+                      />
+                      <div className="text-xs text-gray-600 mt-2">{data.group}</div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Outcome Distribution */}
+          <Card>
+            <CardContent className="p-6">
+              <h3 className="font-semibold text-gray-900 mb-4">Treatment Outcome Distribution</h3>
+              <div className="flex items-center justify-center space-x-8">
+                <div className="relative w-48 h-48">
+                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    {outcomeData.reduce((acc, outcome, index) => {
+                      const total = outcomeData.reduce((sum, o) => sum + o.value, 0);
+                      const offset = acc.offset;
+                      const circumference = 2 * Math.PI * 40;
+                      const dashArray = (outcome.value / total) * circumference;
+                      const dashOffset = -offset;
+
+                      acc.elements.push(
+                        <circle
+                          key={index}
+                          cx="50"
+                          cy="50"
+                          r="40"
+                          fill="none"
+                          stroke={outcome.color}
+                          strokeWidth="20"
+                          strokeDasharray={`${dashArray} ${circumference}`}
+                          strokeDashoffset={dashOffset}
+                          className="transition-all duration-300 hover:stroke-opacity-80 cursor-pointer"
+                        />
+                      );
+
+                      acc.offset += dashArray;
+                      return acc;
+                    }, { elements: [], offset: 0 }).elements}
+                  </svg>
+                </div>
+                <div className="space-y-2">
+                  {outcomeData.map((outcome, index) => (
+                    <div key={index} className="flex items-center space-x-2">
+                      <div className="w-4 h-4 rounded" style={{ backgroundColor: outcome.color }}></div>
+                      <span className="text-sm text-gray-700">{outcome.label}: {outcome.value}%</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Key Insights */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Key Insights</h2>
+          <Card className="bg-teal-50 border-teal-200">
+            <CardContent className="p-6">
+              <ul className="space-y-4">
+                {keyInsights.map((insight, index) => (
+                  <li key={index} className="flex items-start space-x-3">
+                    <CheckCircle2 className="w-6 h-6 text-teal-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700 leading-relaxed">{insight}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Business Impact */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Business Impact</h2>
+          <p className="text-lg text-gray-600 mb-8">
+            This dashboard delivers measurable value by transforming raw clinical data into actionable intelligence:
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {businessImpacts.map((impact, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                    <impact.icon className="w-6 h-6 text-teal-600" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-gray-900 mb-3">{impact.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{impact.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Methodology */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Methodology</h2>
+          <Card>
+            <CardContent className="p-6">
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">Data Aggregation & KPI Calculation</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    Raw cycle-level data was aggregated by center, doctor, time period, and patient cohort. 
+                    Key performance indicators (KPIs) were calculated including clinical pregnancy rate, 
+                    positive test rate, and cancellation rate.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">Cohort Filtering & Segmentation</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    Interactive filters enable dynamic cohort selection by center, doctor, year, cycle type, 
+                    embryo quality, and fresh/frozen status. Segmentation analysis reveals performance 
+                    patterns across age groups, AMH categories, and treatment protocols.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">Monitoring & Benchmarking Framework</h3>
+                  <p className="text-gray-700 leading-relaxed">
+                    The dashboard serves as a continuous monitoring tool for clinical operations and a 
+                    benchmarking platform for comparative performance analysis across centers and practitioners.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Tools & Skills */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Tools & Skills Used</h2>
+          <div className="flex flex-wrap gap-3">
+            {tools.map((tool, index) => (
+              <span key={index} className="px-4 py-2 bg-white text-gray-700 rounded-lg border border-gray-200 hover:border-teal-300 hover:shadow-md transition-all duration-300">
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What This Demonstrates */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Project Demonstrates</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              "Healthcare analytics expertise with domain-specific understanding of fertility medicine",
+              "Comprehensive IVF clinical workflow knowledge and outcome metrics",
+              "Strategic KPI design aligned with clinical and operational objectives",
+              "Advanced data visualization and dashboard development capabilities",
+              "Ability to translate complex data into clear, actionable insights",
+              "Experience building decision-support tools for healthcare management"
+            ].map((item, index) => (
+              <div key={index} className="flex items-start space-x-3">
+                <CheckCircle2 className="w-6 h-6 text-teal-600 flex-shrink-0 mt-0.5" />
+                <span className="text-gray-700 leading-relaxed">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Disclaimer */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-yellow-50">
+        <div className="max-w-5xl mx-auto">
+          <div className="bg-white border-l-4 border-yellow-400 rounded-lg p-6 shadow-sm">
+            <p className="text-gray-700 leading-relaxed">
+              <strong>Disclaimer:</strong> This project uses simulated data and is created for portfolio 
+              demonstration purposes only. All clinical data, performance metrics, and outcomes shown are 
+              synthetic and do not represent actual patient information or real clinical results. The dashboard 
+              showcases analytical capabilities and domain expertise in healthcare analytics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-600 to-blue-600">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Interested in Healthcare Analytics Solutions?
+          </h2>
+          <p className="text-lg text-teal-100 mb-8">
+            Let's discuss how data-driven insights can support your clinical operations and research goals
+          </p>
+          <Link to="/contact">
+            <Button className="bg-white text-teal-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
+              Get in Touch
+            </Button>
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default IVFDashboardCaseStudy;
