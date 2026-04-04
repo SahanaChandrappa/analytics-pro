@@ -726,22 +726,28 @@ export const IVFDashboardCaseStudy = () => {
             <Card>
               <CardContent className="p-6">
                 <h3 className="font-semibold text-gray-900 mb-4">Center-wise Clinical Pregnancy Rate</h3>
-                <div className="space-y-3">
-                  {centerData.map((center, index) => (
-                    <div key={index}>
-                      <div className="flex justify-between text-sm mb-1">
-                        <span className="text-gray-700">{center.center}</span>
-                        <span className="font-semibold text-gray-900">{center.rate}% ({center.cycles} cycles)</span>
+                {centerData.length > 0 ? (
+                  <div className="space-y-3">
+                    {centerData.map((center, index) => (
+                      <div key={index}>
+                        <div className="flex justify-between text-sm mb-1">
+                          <span className="text-gray-700">{center.center}</span>
+                          <span className="font-semibold text-gray-900">{center.rate}% ({center.cycles} cycles)</span>
+                        </div>
+                        <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+                          <div 
+                            className="h-full bg-gradient-to-r from-teal-500 to-teal-600 rounded-full transition-all duration-500"
+                            style={{ width: `${(center.rate / 50) * 100}%` }}
+                          />
+                        </div>
                       </div>
-                      <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
-                        <div 
-                          className="h-full bg-gradient-to-r from-teal-500 to-teal-600 rounded-full transition-all duration-500"
-                          style={{ width: `${(center.rate / 50) * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="py-8 text-center text-gray-500">
+                    No data available for selected filters
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -749,20 +755,32 @@ export const IVFDashboardCaseStudy = () => {
             <Card>
               <CardContent className="p-6">
                 <h3 className="font-semibold text-gray-900 mb-4">Success Rate by Age Group</h3>
-                <div className="h-48 flex items-end justify-between space-x-2">
-                  {ageGroupData.map((data, index) => (
-                    <div key={index} className="flex-1 flex flex-col items-center group">
-                      <div className="text-xs font-semibold text-gray-600 mb-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {data.rate}%
-                      </div>
-                      <div 
-                        className="w-full bg-gradient-to-t from-blue-600 to-blue-400 rounded-t hover:from-blue-700 hover:to-blue-500 transition-all duration-300"
-                        style={{ height: `${(data.rate / 60) * 100}%` }}
-                      />
-                      <div className="text-xs text-gray-600 mt-2">{data.group}</div>
-                    </div>
-                  ))}
-                </div>
+                {ageGroupData.length > 0 ? (
+                  <div className="h-48 flex items-end justify-around gap-2 px-4">
+                    {ageGroupData.map((data, index) => {
+                      // Calculate height as percentage of container (max 100%)
+                      const barHeight = Math.max(10, Math.min(100, (data.rate / 60) * 100));
+                      return (
+                        <div key={index} className="flex flex-col items-center flex-1 max-w-[80px]">
+                          <div className="text-sm font-bold text-gray-900 mb-2">
+                            {data.rate}%
+                          </div>
+                          <div className="w-full flex items-end" style={{ height: '160px' }}>
+                            <div 
+                              className="w-full bg-gradient-to-t from-blue-600 to-blue-400 rounded-t hover:from-blue-700 hover:to-blue-500 transition-all duration-300 shadow-sm"
+                              style={{ height: `${barHeight}%`, minHeight: '16px' }}
+                            />
+                          </div>
+                          <div className="text-xs text-gray-600 mt-2 font-medium">{data.group}</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="h-48 flex items-center justify-center text-gray-500">
+                    No data available for selected filters
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -771,45 +789,51 @@ export const IVFDashboardCaseStudy = () => {
           <Card>
             <CardContent className="p-6">
               <h3 className="font-semibold text-gray-900 mb-4">Treatment Outcome Distribution</h3>
-              <div className="flex items-center justify-center space-x-8">
-                <div className="relative w-48 h-48">
-                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                    {outcomeData.reduce((acc, outcome, index) => {
-                      const total = outcomeData.reduce((sum, o) => sum + o.value, 0);
-                      const offset = acc.offset;
-                      const circumference = 2 * Math.PI * 40;
-                      const dashArray = (outcome.value / total) * circumference;
-                      const dashOffset = -offset;
+              {outcomeData.length > 0 ? (
+                <div className="flex items-center justify-center space-x-8">
+                  <div className="relative w-48 h-48">
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                      {outcomeData.reduce((acc, outcome, index) => {
+                        const total = outcomeData.reduce((sum, o) => sum + o.value, 0);
+                        const offset = acc.offset;
+                        const circumference = 2 * Math.PI * 40;
+                        const dashArray = (outcome.value / total) * circumference;
+                        const dashOffset = -offset;
 
-                      acc.elements.push(
-                        <circle
-                          key={index}
-                          cx="50"
-                          cy="50"
-                          r="40"
-                          fill="none"
-                          stroke={outcome.color}
-                          strokeWidth="20"
-                          strokeDasharray={`${dashArray} ${circumference}`}
-                          strokeDashoffset={dashOffset}
-                          className="transition-all duration-300 hover:stroke-opacity-80 cursor-pointer"
-                        />
-                      );
+                        acc.elements.push(
+                          <circle
+                            key={index}
+                            cx="50"
+                            cy="50"
+                            r="40"
+                            fill="none"
+                            stroke={outcome.color}
+                            strokeWidth="20"
+                            strokeDasharray={`${dashArray} ${circumference}`}
+                            strokeDashoffset={dashOffset}
+                            className="transition-all duration-300 hover:stroke-opacity-80 cursor-pointer"
+                          />
+                        );
 
-                      acc.offset += dashArray;
-                      return acc;
-                    }, { elements: [], offset: 0 }).elements}
-                  </svg>
+                        acc.offset += dashArray;
+                        return acc;
+                      }, { elements: [], offset: 0 }).elements}
+                    </svg>
+                  </div>
+                  <div className="space-y-2">
+                    {outcomeData.map((outcome, index) => (
+                      <div key={index} className="flex items-center space-x-2">
+                        <div className="w-4 h-4 rounded" style={{ backgroundColor: outcome.color }}></div>
+                        <span className="text-sm text-gray-700">{outcome.label}: {outcome.value}%</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  {outcomeData.map((outcome, index) => (
-                    <div key={index} className="flex items-center space-x-2">
-                      <div className="w-4 h-4 rounded" style={{ backgroundColor: outcome.color }}></div>
-                      <span className="text-sm text-gray-700">{outcome.label}: {outcome.value}%</span>
-                    </div>
-                  ))}
+              ) : (
+                <div className="py-12 text-center text-gray-500">
+                  No data available for selected filters
                 </div>
-              </div>
+              )}
             </CardContent>
           </Card>
           
