@@ -888,7 +888,7 @@ export const IVFCancellationRiskCaseStudy = () => {
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-6 overflow-x-auto">
                 <h4 className="text-lg font-semibold text-gray-900 mb-4">Distribution of Predicted Probabilities</h4>
                 <div className="min-w-[600px]">
-                  <div className="h-56 flex items-end justify-around gap-1 sm:gap-2">
+                  <div className="flex justify-around gap-1 sm:gap-2 mb-4">
                     {[
                       { range: "0-10%", count: 145, color: "bg-green-600" },
                       { range: "10-20%", count: 178, color: "bg-green-500" },
@@ -901,20 +901,22 @@ export const IVFCancellationRiskCaseStudy = () => {
                       { range: "80-90%", count: 22, color: "bg-red-600" },
                       { range: "90-100%", count: 10, color: "bg-red-700" }
                     ].map((bin, index) => {
-                      const barHeight = (bin.count / 189) * 100;
+                      const barHeight = (bin.count / 189) * 224; // 224px = 56*4 (h-56 in pixels)
                       return (
                         <div key={index} className="flex-1 flex flex-col items-center min-w-[40px] max-w-[60px]">
-                          <div className="text-[10px] sm:text-xs font-semibold text-gray-900 mb-1">{bin.count}</div>
-                          <div 
-                            className={`w-full ${bin.color} rounded-t transition-all duration-700 shadow-sm`}
-                            style={{ height: `${barHeight}%` }}
-                          />
-                          <div className="text-[10px] sm:text-xs text-gray-600 mt-3 whitespace-nowrap">{bin.range}</div>
+                          <div className="text-[10px] sm:text-xs font-semibold text-gray-900 mb-2">{bin.count}</div>
+                          <div className="w-full h-56 flex flex-col justify-end">
+                            <div 
+                              className={`w-full ${bin.color} rounded-t transition-all duration-700 shadow-sm`}
+                              style={{ height: `${barHeight}px` }}
+                            />
+                          </div>
+                          <div className="text-[10px] sm:text-xs text-gray-600 mt-2 whitespace-nowrap">{bin.range}</div>
                         </div>
                       );
                     })}
                   </div>
-                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-10">
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-4">
                     Predicted Cancellation Probability (%)
                   </div>
                 </div>
