@@ -398,72 +398,75 @@ export const IVFCancellationRiskCaseStudy = () => {
               <p className="text-sm text-gray-600 mb-6">Receiver Operating Characteristic curve showing discrimination performance</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <div className="relative h-96 ml-12">
-                  {/* Y-axis labels */}
-                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
-                    <span>1.0</span>
-                    <span>0.8</span>
-                    <span>0.6</span>
-                    <span>0.4</span>
-                    <span>0.2</span>
+                {/* Chart container with background */}
+                <div className="bg-white rounded-lg p-4 mb-6 border border-gray-300">
+                  <div className="relative h-96 ml-12">
+                    {/* Y-axis labels */}
+                    <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
+                      <span>1.0</span>
+                      <span>0.8</span>
+                      <span>0.6</span>
+                      <span>0.4</span>
+                      <span>0.2</span>
+                      <span>0.0</span>
+                    </div>
+
+                    {/* Grid */}
+                    <div className="absolute inset-0 flex flex-col justify-between">
+                      {[0, 1, 2, 3, 4, 5].map((i) => (
+                        <div key={i} className="border-t border-gray-300 border-dashed"></div>
+                      ))}
+                    </div>
+
+                    {/* Diagonal reference line */}
+                    <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
+                    </svg>
+
+                    {/* ROC Curve - starting from (0,100) which is bottom-left */}
+                    <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <polyline
+                        points={`0,100 ${rocPoints.map(p => `${p.fpr},${100 - p.tpr}`).join(' ')}`}
+                        fill="none"
+                        stroke="#0D9488"
+                        strokeWidth="1.5"
+                      />
+                    </svg>
+
+                    {/* Legend */}
+                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-6 sm:w-8 h-0.5 bg-teal-600 flex-shrink-0"></div>
+                        <span className="text-gray-700 whitespace-nowrap">Gradient Boosting (AUC=0.82)</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
+                        <span className="text-gray-700 whitespace-nowrap">Random Classifier (AUC=0.50)</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* X-axis labels */}
+                  <div className="flex justify-between text-xs text-gray-600 mt-2 ml-12">
                     <span>0.0</span>
+                    <span>0.2</span>
+                    <span>0.4</span>
+                    <span>0.6</span>
+                    <span>0.8</span>
+                    <span>1.0</span>
                   </div>
-
-                  {/* Grid */}
-                  <div className="absolute inset-0 flex flex-col justify-between">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="border-t border-gray-300 border-dashed"></div>
-                    ))}
+                  
+                  {/* Axis titles */}
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2 mb-2">
+                    False Positive Rate (1 - Specificity)
                   </div>
-
-                  {/* Diagonal reference line */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
-                  </svg>
-
-                  {/* ROC Curve */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polyline
-                      points={rocPoints.map(p => `${p.fpr},${100 - p.tpr}`).join(' ')}
-                      fill="none"
-                      stroke="#0D9488"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
-
-                  {/* Legend */}
-                  <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 sm:w-8 h-0.5 bg-teal-600 flex-shrink-0"></div>
-                      <span className="text-gray-700 whitespace-nowrap">Gradient Boosting (AUC=0.82)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
-                      <span className="text-gray-700 whitespace-nowrap">Random Classifier (AUC=0.50)</span>
-                    </div>
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mb-2 text-gray-600">
+                    Y-axis: True Positive Rate (Sensitivity)
                   </div>
-                </div>
-
-                {/* X-axis labels */}
-                <div className="flex justify-between text-xs text-gray-600 mt-2 ml-12">
-                  <span>0.0</span>
-                  <span>0.2</span>
-                  <span>0.4</span>
-                  <span>0.6</span>
-                  <span>0.8</span>
-                  <span>1.0</span>
-                </div>
-                
-                {/* Axis titles */}
-                <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2">
-                  False Positive Rate (1 - Specificity)
-                </div>
-                <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-1 text-gray-600">
-                  Y-axis: True Positive Rate (Sensitivity)
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> ROC-AUC of 0.82 indicates strong discriminative ability, 
                   substantially better than random guessing (AUC=0.50). The curve's position toward the upper-left 
@@ -482,81 +485,85 @@ export const IVFCancellationRiskCaseStudy = () => {
               <p className="text-sm text-gray-600 mb-6">Agreement between predicted probabilities and observed outcomes (Brier Score: 0.14)</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                <div className="relative h-80 ml-12">
-                  {/* Y-axis labels */}
-                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
-                    <span>1.0</span>
-                    <span>0.8</span>
-                    <span>0.6</span>
-                    <span>0.4</span>
-                    <span>0.2</span>
-                    <span>0.0</span>
-                  </div>
+                {/* Chart container with background */}
+                <div className="bg-white rounded-lg p-4 mb-6 border border-gray-300">
+                  <div className="relative h-80 ml-12">
+                    {/* Y-axis labels */}
+                    <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
+                      <span>1.0</span>
+                      <span>0.8</span>
+                      <span>0.6</span>
+                      <span>0.4</span>
+                      <span>0.2</span>
+                      <span>0.0</span>
+                    </div>
 
-                  {/* Grid */}
-                  <div className="absolute inset-0 flex flex-col justify-between">
-                    {[0, 1, 2, 3, 4, 5].map((i) => (
-                      <div key={i} className="border-t border-gray-300 border-dashed"></div>
-                    ))}
-                  </div>
+                    {/* Grid */}
+                    <div className="absolute inset-0 flex flex-col justify-between">
+                      {[0, 1, 2, 3, 4, 5].map((i) => (
+                        <div key={i} className="border-t border-gray-300 border-dashed"></div>
+                      ))}
+                    </div>
 
-                  {/* Perfect calibration line */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
-                  </svg>
+                    {/* Perfect calibration line */}
+                    <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
+                    </svg>
 
-                  {/* Calibration curve */}
-                  <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <polyline
-                      points={calibrationData.map(p => `${p.predicted * 100},${100 - p.observed * 100}`).join(' ')}
-                      fill="none"
-                      stroke="#3B82F6"
-                      strokeWidth="2"
-                    />
-                    {calibrationData.map((p, i) => (
-                      <circle
-                        key={i}
-                        cx={p.predicted * 100}
-                        cy={100 - p.observed * 100}
-                        r="1.5"
-                        fill="#3B82F6"
+                    {/* Calibration curve - starting from (0,100) which is bottom-left */}
+                    <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      <polyline
+                        points={`0,100 ${calibrationData.map(p => `${p.predicted * 100},${100 - p.observed * 100}`).join(' ')}`}
+                        fill="none"
+                        stroke="#3B82F6"
+                        strokeWidth="2"
                       />
-                    ))}
-                  </svg>
+                      <circle cx="0" cy="100" r="1.5" fill="#3B82F6" />
+                      {calibrationData.map((p, i) => (
+                        <circle
+                          key={i}
+                          cx={p.predicted * 100}
+                          cy={100 - p.observed * 100}
+                          r="1.5"
+                          fill="#3B82F6"
+                        />
+                      ))}
+                    </svg>
 
-                  {/* Legend */}
-                  <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="w-6 sm:w-8 h-0.5 bg-blue-600 flex-shrink-0"></div>
-                      <span className="text-gray-700 whitespace-nowrap">Model Calibration</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
-                      <span className="text-gray-700 whitespace-nowrap">Perfect Calibration</span>
+                    {/* Legend */}
+                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-6 sm:w-8 h-0.5 bg-blue-600 flex-shrink-0"></div>
+                        <span className="text-gray-700 whitespace-nowrap">Model Calibration</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
+                        <span className="text-gray-700 whitespace-nowrap">Perfect Calibration</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* X-axis labels */}
-                <div className="flex justify-between text-xs text-gray-600 mt-2 ml-12">
-                  <span>0.0</span>
-                  <span>0.2</span>
-                  <span>0.4</span>
-                  <span>0.6</span>
-                  <span>0.8</span>
-                  <span>1.0</span>
-                </div>
-                
-                {/* Axis titles */}
-                <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2">
-                  Predicted Cancellation Probability
-                </div>
-                <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-1 text-gray-600">
-                  Y-axis: Observed Cancellation Rate
+                  {/* X-axis labels */}
+                  <div className="flex justify-between text-xs text-gray-600 mt-2 ml-12">
+                    <span>0.0</span>
+                    <span>0.2</span>
+                    <span>0.4</span>
+                    <span>0.6</span>
+                    <span>0.8</span>
+                    <span>1.0</span>
+                  </div>
+                  
+                  {/* Axis titles */}
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2 mb-2">
+                    Predicted Cancellation Probability
+                  </div>
+                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mb-2 text-gray-600">
+                    Y-axis: Observed Cancellation Rate
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> Excellent calibration (Brier score: 0.14) indicates 
                   predicted probabilities accurately reflect true cancellation risk. When the model predicts 
