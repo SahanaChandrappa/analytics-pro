@@ -5,10 +5,12 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from models import StatusCheck, StatusCheckCreate
 from typing import List
-import uuid
-from datetime import datetime, timezone
+from datetime import datetime
+
+# Import route modules
+from routes import contact, case_studies
 
 
 ROOT_DIR = Path(__file__).parent
@@ -20,27 +22,34 @@ client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(
+    title="StatConsult API",
+    description="Backend API for Statistical Consultancy Website",
+    version="1.0.0"
+)
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
+# Initialize database connections in route modules
+contact.init_db(client)
+case_studies.init_db(client)
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {
+        "message": "StatConsult API",
+        "version": "1.0.0",
+        "status": "running"
+    }
+
+@api_router.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "database": "connected"
+    }
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
@@ -65,6 +74,10 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+# Include route modules
+api_router.include_router(contact.router)
+api_router.include_router(case_studies.router)
 
 # Include the router in the main app
 app.include_router(api_router)
