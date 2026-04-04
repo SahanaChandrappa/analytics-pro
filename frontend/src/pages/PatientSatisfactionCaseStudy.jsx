@@ -612,31 +612,70 @@ export const PatientSatisfactionCaseStudy = () => {
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Supporting Visualizations</h2>
 
           {/* Satisfaction by Department */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Mean Satisfaction Score by Department</h3>
-              <div className="space-y-4">
-                {deptSatisfaction.map((dept, index) => {
-                  const barWidth = (dept.mean / 5) * 100;
-                  return (
-                    <div key={index}>
-                      <div className="flex justify-between text-sm mb-2">
-                        <span className="text-gray-700 font-medium">{dept.dept}</span>
-                        <span className="text-gray-900 font-semibold">{dept.mean.toFixed(1)} (n={dept.n})</span>
-                      </div>
-                      <div className="h-8 bg-gray-200 rounded-lg overflow-hidden relative">
-                        <div 
-                          className="h-full bg-gradient-to-r from-teal-500 to-teal-600 flex items-center justify-end pr-3 transition-all duration-500"
-                          style={{ width: `${barWidth}%` }}
-                        >
-                          <span className="text-xs font-semibold text-white">{dept.mean.toFixed(1)}</span>
+          <Card className="mb-8 shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Mean Satisfaction Score by Department</h3>
+              <p className="text-sm text-gray-600 mb-6">Comparison of patient satisfaction across hospital departments (n=850)</p>
+              
+              {/* Y-axis labels and chart container */}
+              <div className="flex gap-4">
+                {/* Y-axis */}
+                <div className="flex flex-col justify-between text-xs text-gray-600 pt-8 pb-8">
+                  <span>5.0</span>
+                  <span>4.0</span>
+                  <span>3.0</span>
+                  <span>2.0</span>
+                  <span>1.0</span>
+                </div>
+                
+                {/* Chart area */}
+                <div className="flex-1">
+                  <div className="space-y-6">
+                    {deptSatisfaction.map((dept, index) => {
+                      const barWidth = (dept.mean / 5) * 100;
+                      const colors = [
+                        'from-red-500 to-red-600',
+                        'from-teal-500 to-teal-600',
+                        'from-blue-500 to-blue-600',
+                        'from-purple-500 to-purple-600'
+                      ];
+                      return (
+                        <div key={index} className="relative">
+                          <div className="flex justify-between items-center mb-2">
+                            <span className="text-sm font-semibold text-gray-900 min-w-[100px]">{dept.dept}</span>
+                            <span className="text-sm text-gray-600">(n={dept.n})</span>
+                          </div>
+                          {/* Grid lines */}
+                          <div className="absolute inset-0 flex justify-between pointer-events-none" style={{ left: 0, right: 0 }}>
+                            {[20, 40, 60, 80, 100].map((pos, i) => (
+                              <div key={i} className="w-px bg-gray-200 h-10" style={{ left: `${pos}%` }}></div>
+                            ))}
+                          </div>
+                          <div className="h-10 bg-gray-100 rounded-lg overflow-hidden relative border border-gray-200">
+                            <div 
+                              className={`h-full bg-gradient-to-r ${colors[index]} flex items-center justify-end pr-4 transition-all duration-700 shadow-sm`}
+                              style={{ width: `${barWidth}%` }}
+                            >
+                              <span className="text-sm font-bold text-white drop-shadow-md">{dept.mean.toFixed(1)}</span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                      );
+                    })}
+                  </div>
+                  
+                  {/* X-axis labels */}
+                  <div className="flex justify-between text-xs text-gray-600 mt-2 px-1">
+                    <span>1.0</span>
+                    <span>2.0</span>
+                    <span>3.0</span>
+                    <span>4.0</span>
+                    <span>5.0</span>
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> Maternity department shows highest satisfaction (4.1), 
                   likely reflecting positive emotional context of childbirth. Emergency department's lower score 
@@ -648,43 +687,82 @@ export const PatientSatisfactionCaseStudy = () => {
           </Card>
 
           {/* Waiting Time Box Plot */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Satisfaction Distribution by Waiting Time Category</h3>
-              <div className="flex items-end justify-around gap-4 h-64">
-                {waitingSatisfaction.map((wait, index) => {
-                  const boxHeight = ((wait.median - 1) / 4) * 100;
-                  const q1Height = ((wait.q1 - 1) / 4) * 100;
-                  const q3Height = ((wait.q3 - 1) / 4) * 100;
-                  
-                  return (
-                    <div key={index} className="flex flex-col items-center flex-1">
-                      <div className="text-sm font-bold text-gray-900 mb-2">{wait.mean.toFixed(1)}</div>
-                      <div className="relative w-full" style={{ height: '180px' }}>
-                        {/* Box */}
-                        <div 
-                          className="absolute bottom-0 w-full bg-blue-200 border-2 border-blue-600 rounded"
-                          style={{ 
-                            height: `${q3Height - q1Height}%`,
-                            bottom: `${q1Height}%`
-                          }}
-                        >
-                          {/* Median line */}
-                          <div 
-                            className="absolute w-full h-1 bg-blue-800"
-                            style={{ bottom: `${((wait.median - wait.q1) / (wait.q3 - wait.q1)) * 100}%` }}
-                          />
-                        </div>
-                        {/* Whisker lines */}
-                        <div className="absolute bottom-0 left-1/2 w-0.5 bg-blue-600" style={{ height: `${q1Height}%` }} />
-                        <div className="absolute left-1/2 w-0.5 bg-blue-600" style={{ bottom: `${q3Height}%`, height: `${100 - q3Height}%` }} />
+          <Card className="mb-8 shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Satisfaction Distribution by Waiting Time Category</h3>
+              <p className="text-sm text-gray-600 mb-6">Box plots showing median, quartiles, and range of satisfaction scores</p>
+              
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                {/* Chart with grid */}
+                <div className="relative">
+                  {/* Horizontal grid lines */}
+                  <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                    {[5, 4, 3, 2, 1].map((val, i) => (
+                      <div key={i} className="flex items-center">
+                        <span className="text-xs text-gray-500 w-8 -ml-10">{val}</span>
+                        <div className="flex-1 border-t border-gray-300 border-dashed"></div>
                       </div>
-                      <div className="text-xs text-gray-600 mt-2 text-center">{wait.category}</div>
-                    </div>
-                  );
-                })}
+                    ))}
+                  </div>
+                  
+                  <div className="flex items-end justify-around gap-8 h-72 relative pt-4">
+                    {waitingSatisfaction.map((wait, index) => {
+                      const boxHeight = ((wait.median - 1) / 4) * 100;
+                      const q1Height = ((wait.q1 - 1) / 4) * 100;
+                      const q3Height = ((wait.q3 - 1) / 4) * 100;
+                      const colors = ['bg-green-500', 'bg-yellow-500', 'bg-red-500'];
+                      const borderColors = ['border-green-700', 'border-yellow-700', 'border-red-700'];
+                      
+                      return (
+                        <div key={index} className="flex flex-col items-center flex-1 max-w-[120px]">
+                          <div className="text-base font-bold text-gray-900 mb-2">{wait.mean.toFixed(1)}</div>
+                          <div className="relative w-full" style={{ height: '220px' }}>
+                            {/* Upper whisker */}
+                            <div 
+                              className="absolute left-1/2 w-0.5 bg-gray-600"
+                              style={{ 
+                                bottom: `${q3Height}%`, 
+                                height: `${100 - q3Height}%`,
+                                transform: 'translateX(-50%)'
+                              }}
+                            />
+                            {/* Box */}
+                            <div 
+                              className={`absolute bottom-0 w-full ${colors[index]} ${borderColors[index]} border-2 rounded shadow-md`}
+                              style={{ 
+                                height: `${q3Height - q1Height}%`,
+                                bottom: `${q1Height}%`
+                              }}
+                            >
+                              {/* Median line */}
+                              <div 
+                                className="absolute w-full h-1 bg-gray-900"
+                                style={{ bottom: `${((wait.median - wait.q1) / (wait.q3 - wait.q1)) * 100}%` }}
+                              />
+                            </div>
+                            {/* Lower whisker */}
+                            <div 
+                              className="absolute left-1/2 w-0.5 bg-gray-600"
+                              style={{ 
+                                bottom: 0,
+                                height: `${q1Height}%`,
+                                transform: 'translateX(-50%)'
+                              }}
+                            />
+                            {/* Whisker caps */}
+                            <div className="absolute left-1/4 right-1/4 h-0.5 bg-gray-600" style={{ bottom: 0 }} />
+                            <div className="absolute left-1/4 right-1/4 h-0.5 bg-gray-600" style={{ bottom: '100%' }} />
+                          </div>
+                          <div className="text-sm font-semibold text-gray-900 mt-3 text-center">{wait.category}</div>
+                          <div className="text-xs text-gray-600">waiting time</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> Clear dose-response relationship between waiting time 
                   and satisfaction. Patients waiting &lt;30 minutes show median satisfaction of 4.0, declining to 
@@ -697,45 +775,70 @@ export const PatientSatisfactionCaseStudy = () => {
           </Card>
 
           {/* Correlation Heatmap */}
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Correlation Matrix of Satisfaction Items</h3>
-              <div className="overflow-x-auto">
-                <div className="grid grid-cols-6 gap-1 min-w-[500px]">
-                  {/* Headers */}
-                  <div className="text-xs font-semibold text-gray-900"></div>
-                  {["Doctor", "Staff", "Clean", "Billing", "Appt", "Overall"].map((label, i) => (
-                    <div key={i} className="text-xs font-semibold text-gray-900 text-center">{label}</div>
-                  ))}
-                  
-                  {/* Correlation cells */}
-                  {[
-                    ["Doctor", [1.00, 0.68, 0.41, 0.35, 0.59, 0.78]],
-                    ["Staff", [0.68, 1.00, 0.52, 0.38, 0.55, 0.71]],
-                    ["Clean", [0.41, 0.52, 1.00, 0.61, 0.44, 0.58]],
-                    ["Billing", [0.35, 0.38, 0.61, 1.00, 0.48, 0.52]],
-                    ["Appt", [0.59, 0.55, 0.44, 0.48, 1.00, 0.64]],
-                    ["Overall", [0.78, 0.71, 0.58, 0.52, 0.64, 1.00]]
-                  ].map(([label, values], rowIndex) => (
-                    <React.Fragment key={rowIndex}>
-                      <div className="text-xs font-semibold text-gray-900 flex items-center">{label}</div>
-                      {values.map((value, colIndex) => {
-                        const intensity = Math.abs(value);
-                        const bgColor = value > 0.7 ? 'bg-teal-600' : 
-                                       value > 0.5 ? 'bg-teal-400' : 
-                                       value > 0.3 ? 'bg-teal-200' : 'bg-gray-200';
-                        const textColor = value > 0.5 ? 'text-white' : 'text-gray-900';
-                        return (
-                          <div key={colIndex} className={`${bgColor} ${textColor} text-xs font-mono p-2 text-center rounded`}>
-                            {value.toFixed(2)}
-                          </div>
-                        );
-                      })}
-                    </React.Fragment>
-                  ))}
+          <Card className="mb-8 shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Correlation Matrix of Satisfaction Items</h3>
+              <p className="text-sm text-gray-600 mb-6">Pearson correlation coefficients (r) showing relationships between survey items</p>
+              
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="overflow-x-auto">
+                  <div className="grid grid-cols-7 gap-2 min-w-[600px]">
+                    {/* Headers */}
+                    <div className="text-xs font-bold text-gray-900"></div>
+                    {["Doctor", "Staff", "Clean", "Billing", "Appt", "Overall"].map((label, i) => (
+                      <div key={i} className="text-xs font-bold text-gray-900 text-center py-2">{label}</div>
+                    ))}
+                    
+                    {/* Correlation cells */}
+                    {[
+                      ["Doctor", [1.00, 0.68, 0.41, 0.35, 0.59, 0.78]],
+                      ["Staff", [0.68, 1.00, 0.52, 0.38, 0.55, 0.71]],
+                      ["Clean", [0.41, 0.52, 1.00, 0.61, 0.44, 0.58]],
+                      ["Billing", [0.35, 0.38, 0.61, 1.00, 0.48, 0.52]],
+                      ["Appt", [0.59, 0.55, 0.44, 0.48, 1.00, 0.64]],
+                      ["Overall", [0.78, 0.71, 0.58, 0.52, 0.64, 1.00]]
+                    ].map(([label, values], rowIndex) => (
+                      <React.Fragment key={rowIndex}>
+                        <div className="text-xs font-bold text-gray-900 flex items-center py-2">{label}</div>
+                        {values.map((value, colIndex) => {
+                          const bgColor = value >= 0.7 ? 'bg-teal-600' : 
+                                         value >= 0.5 ? 'bg-teal-400' : 
+                                         value >= 0.3 ? 'bg-teal-200' : 'bg-gray-200';
+                          const textColor = value >= 0.5 ? 'text-white' : 'text-gray-900';
+                          const borderClass = rowIndex === colIndex ? 'border-2 border-gray-700' : 'border border-gray-300';
+                          return (
+                            <div key={colIndex} className={`${bgColor} ${textColor} ${borderClass} text-xs font-semibold p-3 text-center rounded shadow-sm hover:shadow-md transition-shadow`}>
+                              {value.toFixed(2)}
+                            </div>
+                          );
+                        })}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Legend */}
+                <div className="mt-6 flex items-center justify-center gap-6 text-xs flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-teal-600 rounded border border-gray-300"></div>
+                    <span className="text-gray-700">Strong (≥0.7)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-teal-400 rounded border border-gray-300"></div>
+                    <span className="text-gray-700">Moderate (0.5-0.69)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-teal-200 rounded border border-gray-300"></div>
+                    <span className="text-gray-700">Weak (0.3-0.49)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 bg-gray-200 rounded border border-gray-300"></div>
+                    <span className="text-gray-700">Very weak (&lt;0.3)</span>
+                  </div>
                 </div>
               </div>
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> Doctor communication shows strongest correlation with 
                   overall satisfaction (r=0.78), followed by staff behavior (r=0.71). These high correlations 
@@ -748,32 +851,62 @@ export const PatientSatisfactionCaseStudy = () => {
           </Card>
 
           {/* Distribution */}
-          <Card>
-            <CardContent className="p-6">
-              <h3 className="font-semibold text-gray-900 mb-4">Distribution of Overall Satisfaction Scores</h3>
-              <div className="h-48 flex items-end justify-around gap-2">
-                {[
-                  { score: "1", count: 42, pct: 4.9 },
-                  { score: "2", count: 119, pct: 14.0 },
-                  { score: "3", count: 238, pct: 28.0 },
-                  { score: "4", count: 331, pct: 38.9 },
-                  { score: "5", count: 120, pct: 14.1 }
-                ].map((data, index) => {
-                  const barHeight = (data.count / 331) * 100;
-                  return (
-                    <div key={index} className="flex-1 flex flex-col items-center">
-                      <div className="text-xs font-semibold text-gray-900 mb-1">{data.count}</div>
-                      <div 
-                        className="w-full bg-gradient-to-t from-teal-600 to-teal-400 rounded-t transition-all duration-300 hover:from-teal-700 hover:to-teal-500"
-                        style={{ height: `${barHeight}%` }}
-                      />
-                      <div className="text-xs text-gray-600 mt-2">Score: {data.score}</div>
-                      <div className="text-xs text-gray-500">({data.pct}%)</div>
-                    </div>
-                  );
-                })}
+          <Card className="shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Distribution of Overall Satisfaction Scores</h3>
+              <p className="text-sm text-gray-600 mb-6">Frequency distribution showing response patterns (n=850)</p>
+              
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                {/* Chart with grid */}
+                <div className="relative">
+                  {/* Y-axis labels */}
+                  <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12 h-48">
+                    <span>350</span>
+                    <span>280</span>
+                    <span>210</span>
+                    <span>140</span>
+                    <span>70</span>
+                    <span>0</span>
+                  </div>
+                  
+                  {/* Grid lines */}
+                  <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <div key={i} className="border-t border-gray-300 border-dashed"></div>
+                    ))}
+                  </div>
+                  
+                  <div className="h-48 flex items-end justify-around gap-3 relative">
+                    {[
+                      { score: "1", count: 42, pct: 4.9, color: "from-red-500 to-red-600" },
+                      { score: "2", count: 119, pct: 14.0, color: "from-orange-500 to-orange-600" },
+                      { score: "3", count: 238, pct: 28.0, color: "from-yellow-500 to-yellow-600" },
+                      { score: "4", count: 331, pct: 38.9, color: "from-green-500 to-green-600" },
+                      { score: "5", count: 120, pct: 14.1, color: "from-teal-500 to-teal-600" }
+                    ].map((data, index) => {
+                      const barHeight = (data.count / 331) * 100;
+                      return (
+                        <div key={index} className="flex-1 flex flex-col items-center max-w-[100px]">
+                          <div className="text-sm font-bold text-gray-900 mb-1">{data.count}</div>
+                          <div 
+                            className={`w-full bg-gradient-to-t ${data.color} rounded-t transition-all duration-700 hover:opacity-80 shadow-md border-b-4 border-gray-300`}
+                            style={{ height: `${barHeight}%` }}
+                          />
+                          <div className="text-sm font-bold text-gray-900 mt-2">Score: {data.score}</div>
+                          <div className="text-xs text-gray-600">({data.pct}%)</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+                
+                {/* X-axis label */}
+                <div className="mt-4 text-center text-sm font-semibold text-gray-700">
+                  Overall Satisfaction Score (1 = Very Dissatisfied, 5 = Very Satisfied)
+                </div>
               </div>
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+              
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
                   <strong>Clinical Significance:</strong> Distribution shows positive skew with modal response 
                   at 4 (38.9% of responses). Only 18.9% reported dissatisfaction (scores 1-2), while 53.0% 

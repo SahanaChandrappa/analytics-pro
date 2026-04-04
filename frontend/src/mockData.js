@@ -205,7 +205,7 @@ export const caseStudies = [
     title: "Healthcare Patient Satisfaction Questionnaire Analysis",
     category: "Healthcare Quality Research",
     description: "Comprehensive statistical analysis of patient satisfaction survey data to identify key drivers of healthcare experience.",
-    image: "https://images.unsplash.com/photo-1504439904031-93ded9f93e4e?w=800&q=80",
+    image: "https://images.unsplash.com/photo-1758691461990-03b49d969495?w=800&q=80",
     overview: "This study analyzes patient satisfaction questionnaire data using advanced statistical methods to identify critical factors influencing patient experience, satisfaction drivers, and areas for quality improvement across hospital departments and branches.",
     methodology: "Cross-sectional survey analysis with reliability testing, factor analysis, and multivariate regression modeling.",
     sampleSize: "850 patient responses",
