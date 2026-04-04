@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3 } from 'lucide-react';
+import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3, Download, FileDown, FileSpreadsheet, FileImage } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export const IVFDashboardCaseStudy = () => {
   const navigate = useNavigate();
+  const dashboardRef = useRef(null);
 
   // Simulated dashboard data
   const kpis = [
@@ -81,6 +84,137 @@ export const IVFDashboardCaseStudy = () => {
       icon: CheckCircle2
     }
   ];
+
+  // Export Functions
+  const exportToCSV = () => {
+    // Combine all data into CSV format
+    let csvContent = "data:text/csv;charset=utf-8,";
+    
+    // KPIs Section
+    csvContent += "Key Performance Indicators\n";
+    csvContent += "Metric,Value\n";
+    kpis.forEach(kpi => {
+      csvContent += `${kpi.label},${kpi.value}\n`;
+    });
+    csvContent += "\n";
+    
+    // Center Performance
+    csvContent += "Center-wise Clinical Pregnancy Rate\n";
+    csvContent += "Center,Rate (%),Cycles\n";
+    centerData.forEach(center => {
+      csvContent += `${center.center},${center.rate},${center.cycles}\n`;
+    });
+    csvContent += "\n";
+    
+    // Age Group Data
+    csvContent += "Success Rate by Age Group\n";
+    csvContent += "Age Group,Success Rate (%)\n";
+    ageGroupData.forEach(data => {
+      csvContent += `${data.group},${data.rate}\n`;
+    });
+    csvContent += "\n";
+    
+    // Outcome Distribution
+    csvContent += "Treatment Outcome Distribution\n";
+    csvContent += "Outcome,Percentage\n";
+    outcomeData.forEach(outcome => {
+      csvContent += `${outcome.label},${outcome.value}\n`;
+    });
+    
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "ivf_dashboard_data.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const exportChartsAsImage = async () => {
+    if (!dashboardRef.current) return;
+    
+    try {
+      const canvas = await html2canvas(dashboardRef.current, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        logging: false,
+        useCORS: true
+      });
+      
+      const link = document.createElement('a');
+      link.download = 'ivf_dashboard_charts.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (error) {
+      console.error('Error exporting charts:', error);
+      alert('Error exporting charts. Please try again.');
+    }
+  };
+
+  const exportToPDF = async () => {
+    if (!dashboardRef.current) return;
+    
+    try {
+      const canvas = await html2canvas(dashboardRef.current, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        logging: false,
+        useCORS: true
+      });
+      
+      const imgData = canvas.toDataURL('image/png');
+      const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: 'a4'
+      });
+      
+      const imgWidth = 210; // A4 width in mm
+      const pageHeight = 297; // A4 height in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+      let position = 0;
+      
+      // Add title page
+      pdf.setFontSize(20);
+      pdf.text('IVF Performance Dashboard Report', 105, 20, { align: 'center' });
+      pdf.setFontSize(12);
+      pdf.text('Multi-Center Fertility Analytics', 105, 30, { align: 'center' });
+      pdf.setFontSize(10);
+      pdf.text(`Generated: ${new Date().toLocaleDateString()}`, 105, 40, { align: 'center' });
+      
+      // Add dashboard image
+      pdf.addImage(imgData, 'PNG', 0, 50, imgWidth, imgHeight);
+      heightLeft -= (pageHeight - 50);
+      
+      // Add new pages if content is longer
+      while (heightLeft >= 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+      
+      // Add footer with disclaimer
+      const pageCount = pdf.internal.pages.length - 1;
+      for (let i = 1; i <= pageCount; i++) {
+        pdf.setPage(i);
+        pdf.setFontSize(8);
+        pdf.text(
+          'Note: All data is simulated for demonstration purposes.',
+          105,
+          290,
+          { align: 'center' }
+        );
+        pdf.text(`Page ${i} of ${pageCount}`, 105, 285, { align: 'center' });
+      }
+      
+      pdf.save('ivf_dashboard_report.pdf');
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      alert('Error generating PDF. Please try again.');
+    }
+  };
 
   return (
     <div className="min-h-screen">
@@ -220,10 +354,51 @@ export const IVFDashboardCaseStudy = () => {
       {/* Dashboard Preview */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-50 to-teal-50">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6 text-center">Dashboard Preview</h2>
-          <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-            Interactive analytics interface providing real-time insights into IVF performance metrics
-          </p>
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+            <div>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Dashboard Preview</h2>
+              <p className="text-gray-600 max-w-2xl">
+                Interactive analytics interface providing real-time insights into IVF performance metrics
+              </p>
+            </div>
+            
+            {/* Export Buttons */}
+            <div className="flex flex-wrap gap-3 mt-4 md:mt-0">
+              <Button
+                onClick={exportToCSV}
+                variant="outline"
+                className="flex items-center space-x-2 bg-white hover:bg-gray-50 border-gray-300"
+              >
+                <FileSpreadsheet className="w-4 h-4" />
+                <span>Export CSV</span>
+              </Button>
+              
+              <Button
+                onClick={exportChartsAsImage}
+                variant="outline"
+                className="flex items-center space-x-2 bg-white hover:bg-gray-50 border-gray-300"
+              >
+                <FileImage className="w-4 h-4" />
+                <span>Export PNG</span>
+              </Button>
+              
+              <Button
+                onClick={exportToPDF}
+                className="flex items-center space-x-2 bg-teal-600 hover:bg-teal-700 text-white"
+              >
+                <FileDown className="w-4 h-4" />
+                <span>Export PDF</span>
+              </Button>
+            </div>
+          </div>
+
+          {/* Dashboard Content - Wrapped in ref for export */}
+          <div ref={dashboardRef} className="bg-white p-6 rounded-lg">
+            {/* Export Header (only visible in exports) */}
+            <div className="mb-6 pb-4 border-b border-gray-200">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">IVF Performance Dashboard</h3>
+              <p className="text-sm text-gray-600">Multi-Center Fertility Analytics Report</p>
+            </div>
 
           {/* KPI Cards */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
@@ -332,6 +507,18 @@ export const IVFDashboardCaseStudy = () => {
               </div>
             </CardContent>
           </Card>
+          
+          {/* Export Footer (only visible in exports) */}
+          <div className="mt-6 pt-4 border-t border-gray-200 text-center">
+            <p className="text-xs text-gray-500">
+              <strong>Disclaimer:</strong> All data is simulated for demonstration purposes only. 
+              Does not represent actual patient information.
+            </p>
+            <p className="text-xs text-gray-400 mt-2">
+              Generated from IVF Multi-Center Performance Analytics Dashboard
+            </p>
+          </div>
+          </div>
         </div>
       </section>
 
