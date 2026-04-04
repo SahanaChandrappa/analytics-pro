@@ -224,6 +224,32 @@ export const caseStudies = [
       "Waiting time significantly impacts satisfaction scores (p<0.001)",
       "Significant departmental differences identified (F=12.4, p<0.001)"
     ]
+  },
+  {
+    id: 6,
+    slug: "ivf-cancellation-risk",
+    title: "IVF Cycle Cancellation Risk Analysis",
+    category: "Predictive Modeling & Clinical Decision Support",
+    description: "Machine learning model to predict IVF cycle cancellation risk for early intervention and improved clinical outcomes.",
+    image: "https://images.unsplash.com/photo-1738778344503-f6e0df318895?w=800&q=80",
+    overview: "Development of a predictive risk model for IVF cycle cancellations using clinical parameters. Employs logistic regression, random forest, and gradient boosting with calibration analysis and SHAP explainability to support clinical decision-making.",
+    methodology: "Supervised machine learning with cross-validation, SMOTE for class imbalance, and comprehensive model evaluation including discrimination, calibration, and feature importance analysis.",
+    sampleSize: "850 simulated treatment cycles",
+    duration: "24 months retrospective analysis",
+    statisticalTests: [
+      "Logistic Regression",
+      "Random Forest Classifier",
+      "Gradient Boosting Machine",
+      "ROC-AUC Analysis",
+      "Calibration Curves",
+      "SHAP Explainability"
+    ],
+    keyFindings: [
+      "Gradient Boosting achieved ROC-AUC of 0.82, indicating strong discriminative performance",
+      "AMH emerged as strongest predictor (SHAP importance: 0.38), followed by AFC (0.29)",
+      "Model well-calibrated (Brier score: 0.14), suitable for risk probability interpretation",
+      "Risk stratification identified 23% of cycles as high-risk (>70% cancellation probability)"
+    ]
   }
 ];
 
