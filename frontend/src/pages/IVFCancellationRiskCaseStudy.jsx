@@ -103,26 +103,41 @@ export const IVFCancellationRiskCaseStudy = () => {
     },
   ];
 
-  // Generate ROC curve data for three models
-  const generateROCData = (baseAUC, noise = 0.02) => {
+  // Generate ROC curve data for three models (bounded 0-1)
+  const generateROCData = (targetAUC) => {
     const points = [];
-    for (let fpr = 0; fpr <= 1.0; fpr += 0.05) {
-      // Parametric ROC curve formula
-      const tpr = Math.pow(fpr, 1 / (2 * baseAUC)) + (Math.random() - 0.5) * noise;
-      points.push({
-        fpr: fpr,
-        tpr: Math.max(0, Math.min(1, tpr)),
-      });
+    // Start at origin
+    points.push({ fpr: 0, tpr: 0 });
+    
+    // Generate intermediate points using parametric approach
+    for (let i = 1; i <= 19; i++) {
+      const fpr = i / 20;
+      // Use power function to create ROC-like curve based on AUC
+      // AUC ≈ area under curve, so adjust exponent accordingly
+      const exponent = 1 / (2 * targetAUC);
+      let tpr = Math.pow(fpr, exponent);
+      
+      // Add small random variation but keep bounded
+      tpr += (Math.random() - 0.5) * 0.03;
+      
+      // Strictly enforce bounds
+      tpr = Math.max(0, Math.min(1, tpr));
+      
+      points.push({ fpr, tpr });
     }
+    
+    // End at (1,1)
+    points.push({ fpr: 1, tpr: 1 });
+    
     return points;
   };
 
-  const rocLogistic = generateROCData(0.710, 0.03);
-  const rocRF = generateROCData(0.729, 0.025);
-  const rocGBM = generateROCData(0.679, 0.035);
+  const rocLogistic = generateROCData(0.710);
+  const rocRF = generateROCData(0.729);
+  const rocGBM = generateROCData(0.679);
   
-  // External validation ROC (slightly different pattern)
-  const rocExternal = generateROCData(0.711, 0.04);
+  // External validation ROC
+  const rocExternal = generateROCData(0.711);
 
   // Variables data
   const variables = [
@@ -198,14 +213,16 @@ export const IVFCancellationRiskCaseStudy = () => {
             Machine Learning Models for Pre-Treatment Risk Stratification with External Validation
           </p>
 
-          <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg mb-6">
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg mb-6">
             <div className="flex items-start">
-              <Award className="w-6 h-6 text-green-600 mr-3 flex-shrink-0 mt-1" />
+              <AlertTriangle className="w-6 h-6 text-yellow-600 mr-3 flex-shrink-0 mt-1" />
               <div>
-                <p className="text-lg font-semibold text-gray-900 mb-2">Portfolio Project | Version 2.0 (With External Validation)</p>
-                <p className="text-gray-700">
-                  This case study demonstrates the full machine learning workflow: model development, comparison, 
-                  and critically — <strong>external validation</strong> on independent data to confirm generalizability.
+                <p className="text-sm font-semibold text-gray-900 mb-2">Simulated Data Disclaimer</p>
+                <p className="text-sm text-gray-700">
+                  This case study uses <strong>simulated data</strong> designed to replicate realistic IVF patient 
+                  characteristics and clinical patterns. No real patient data was used. All statistical methods, 
+                  model architectures, and validation procedures reflect industry-standard machine learning workflows 
+                  for clinical predictive modeling.
                 </p>
               </div>
             </div>
@@ -349,8 +366,10 @@ export const IVFCancellationRiskCaseStudy = () => {
 
           <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-lg mb-6">
             <p className="text-sm text-gray-700">
-              <strong>Note:</strong> A synthetic dataset (n = 500) was used to simulate real-world IVF patient 
-              data for portfolio demonstration purposes. No real patient data was used.
+              <strong>Data Transparency:</strong> This analysis utilizes <strong>simulated data</strong> (n = 500) 
+              designed to replicate realistic IVF patient characteristics and clinical patterns. Variable distributions, 
+              correlations, and outcome rates were generated to reflect real-world fertility clinic populations. No 
+              actual patient data was used in this portfolio demonstration.
             </p>
           </div>
 
