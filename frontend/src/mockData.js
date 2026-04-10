@@ -107,29 +107,6 @@ export const services = [
 
 export const caseStudies = [
   {
-    id: 1,
-    slug: "ivf-success-predictors",
-    title: "IVF Success Rate Predictors Analysis",
-    category: "Fertility Research",
-    description: "Statistical analysis identifying key factors influencing IVF treatment success rates.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
-    overview: "This study examines multiple variables affecting IVF success rates including age, BMI, hormone levels, and treatment protocols.",
-    methodology: "Retrospective cohort study using logistic regression and survival analysis.",
-    sampleSize: "500 treatment cycles",
-    duration: "24 months",
-    statisticalTests: [
-      "Logistic Regression Analysis",
-      "Chi-square Tests",
-      "ROC Curve Analysis",
-      "Multivariate Analysis"
-    ],
-    keyFindings: [
-      "Maternal age showed strongest correlation with success rates (p<0.001)",
-      "AMH levels significantly predicted ovarian response (p<0.01)",
-      "Protocol optimization improved success rates by 15%"
-    ]
-  },
-  {
     id: 4,
     slug: "ivf-performance-dashboard",
     title: "IVF Multi-Center Performance Analytics Dashboard",
