@@ -130,52 +130,6 @@ export const caseStudies = [
     ]
   },
   {
-    id: 2,
-    slug: "embryo-quality-assessment",
-    title: "Embryo Quality Scoring System Validation",
-    category: "Clinical Research",
-    description: "Validation study for standardized embryo grading system and pregnancy outcomes.",
-    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
-    overview: "Validation of a comprehensive embryo quality scoring system and its predictive value for clinical pregnancy rates.",
-    methodology: "Prospective observational study with inter-rater reliability analysis.",
-    sampleSize: "350 embryo transfers",
-    duration: "18 months",
-    statisticalTests: [
-      "Inter-rater Reliability (Kappa Statistics)",
-      "Multiple Linear Regression",
-      "Sensitivity and Specificity Analysis",
-      "Predictive Modeling"
-    ],
-    keyFindings: [
-      "Scoring system showed excellent inter-rater reliability (κ=0.85)",
-      "High-grade embryos had 2.3x higher pregnancy rates",
-      "System successfully predicted 78% of successful pregnancies"
-    ]
-  },
-  {
-    id: 3,
-    slug: "hormonal-stimulation-protocols",
-    title: "Comparative Analysis of Stimulation Protocols",
-    category: "Treatment Optimization",
-    description: "Comparison of different ovarian stimulation protocols and their outcomes.",
-    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80",
-    overview: "Comparative effectiveness study of three ovarian stimulation protocols in different patient populations.",
-    methodology: "Randomized controlled trial with stratified analysis by patient characteristics.",
-    sampleSize: "420 patients across 3 protocol groups",
-    duration: "30 months",
-    statisticalTests: [
-      "ANOVA (Analysis of Variance)",
-      "Post-hoc Tukey Tests",
-      "Stratified Analysis",
-      "Cost-effectiveness Analysis"
-    ],
-    keyFindings: [
-      "Protocol A showed superior outcomes in PCOS patients (p<0.05)",
-      "Protocol B more cost-effective for poor responders",
-      "Patient stratification improved overall success rates by 18%"
-    ]
-  },
-  {
     id: 4,
     slug: "ivf-performance-dashboard",
     title: "IVF Multi-Center Performance Analytics Dashboard",
