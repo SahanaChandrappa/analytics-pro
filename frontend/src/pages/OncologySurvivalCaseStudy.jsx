@@ -391,6 +391,46 @@ export const OncologySurvivalCaseStudy = () => {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         
+        {/* Problem Statement */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur border-l-4 border-blue-600">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Problem Statement & Research Context</h2>
+            <div className="space-y-4">
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Oncology research demands sophisticated statistical approaches to answer complex clinical questions about survival, 
+                prognosis, and treatment efficacy. Traditional single-method analyses often provide incomplete insights, failing to 
+                account for competing risks, time-varying biomarker dynamics, or repeated measurements inherent in longitudinal cancer care.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                <strong>Key Challenges:</strong>
+              </p>
+              <ul className="space-y-2 text-gray-700">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-blue-600 flex-shrink-0 mt-1" />
+                  <span>Survival analyses must distinguish cancer-specific mortality from competing causes (e.g., cardiovascular death), yet standard Cox regression treats these as censored events, leading to biased estimates</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-blue-600 flex-shrink-0 mt-1" />
+                  <span>Baseline-only models ignore dynamic biomarker changes (e.g., rising tumor markers) that often precede clinical events</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-blue-600 flex-shrink-0 mt-1" />
+                  <span>Treatment efficacy cannot be fully assessed without examining longitudinal biomarker trajectories and differential response patterns</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-blue-600 flex-shrink-0 mt-1" />
+                  <span>Multivariable risk models require careful attention to proportional hazards assumptions, collinearity, and model discrimination</span>
+                </li>
+              </ul>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                This case study addresses these challenges by integrating <strong>five complementary statistical methods</strong> 
+                into a comprehensive analytical framework, demonstrating how methodological triangulation provides more robust 
+                clinical insights than any single approach alone.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+        
         {/* Executive Summary */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
@@ -1486,7 +1526,7 @@ export const OncologySurvivalCaseStudy = () => {
         {/* R Package Reference */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">10. R Package Reference</h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">9. R Package Reference</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
                 <thead className="bg-gradient-to-r from-gray-700 to-gray-900 text-white">
@@ -1506,69 +1546,6 @@ export const OncologySurvivalCaseStudy = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Recommendations & Portfolio Extensions */}
-        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
-          <CardContent className="p-8">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="p-3 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl">
-                <CheckCircle2 className="h-6 w-6 text-white" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900">11. Recommendations & Portfolio Extensions</h2>
-            </div>
-
-            <div className="space-y-4">
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Immediate Next Steps</h3>
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-                  <ul className="space-y-2 text-gray-700 text-sm">
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span>Complete all result tables with R output (median survival, HRs, CIs, p-values)</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span>Generate and insert all figures (KM curves, forest plot, CIF plot, trajectory plot)</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span>Check proportional hazards assumption outputs and document findings</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-                      <span>Report ICC from null mixed model and interpret between-patient variance</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">Advanced Extensions</h3>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                    <h4 className="font-semibold text-gray-900 mb-2">Statistical Methods</h4>
-                    <ul className="text-sm text-gray-700 space-y-1">
-                      <li>• Joint modeling (JM package) for longitudinal + survival</li>
-                      <li>• Random survival forest for ML comparison</li>
-                      <li>• Dynamic prediction using landmarking</li>
-                      <li>• Calibration plots for model assessment</li>
-                    </ul>
-                  </div>
-
-                  <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                    <h4 className="font-semibold text-gray-900 mb-2">Clinical Applications</h4>
-                    <ul className="text-sm text-gray-700 space-y-1">
-                      <li>• Sensitivity analysis with multiple imputation</li>
-                      <li>• External validation on independent cohort</li>
-                      <li>• Risk score development and nomogram</li>
-                      <li>• Cost-effectiveness analysis by treatment</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
             </div>
           </CardContent>
         </Card>
