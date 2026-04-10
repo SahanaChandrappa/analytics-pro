@@ -208,28 +208,28 @@ export const caseStudies = [
   {
     id: 7,
     slug: "oncology-survival-analysis",
-    title: "Oncology Survival and Longitudinal Analysis",
+    title: "Advanced Oncology Survival and Longitudinal Biomarker Analysis",
     category: "Biostatistics & Clinical Research",
-    description: "Advanced survival analysis and longitudinal biomarker modeling demonstrating treatment efficacy in oncology patients.",
+    description: "Comprehensive multi-method survival analysis employing Kaplan-Meier, Cox PH, competing risks, time-varying covariates, and mixed-effects modeling.",
     image: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&q=80",
-    overview: "Comprehensive biostatistical analysis evaluating treatment efficacy through Kaplan-Meier survival estimation, Cox proportional hazards modeling, and mixed-effects longitudinal analysis of biomarker trajectories in oncology patients.",
-    methodology: "Retrospective cohort analysis with survival analysis, Cox regression, and linear mixed-effects models for longitudinal biomarker data.",
-    sampleSize: "300 simulated patients (150 per treatment group)",
-    duration: "48 months follow-up",
+    overview: "Sequential application of five advanced statistical methods to address complex clinical questions in early-stage oncology. Combines survival estimation, multivariable hazard modeling, competing risk analysis, time-dependent biomarker effects, and longitudinal trajectory analysis.",
+    methodology: "Retrospective cohort study (n=600) utilizing Kaplan-Meier estimation, Cox proportional hazards regression, Fine-Gray competing risks models, time-varying covariate analysis, and linear mixed-effects models for repeated biomarker measurements.",
+    sampleSize: "600 simulated patients across treatment groups",
+    duration: "Up to 10 years follow-up with longitudinal biomarker measurements",
     statisticalTests: [
-      "Kaplan-Meier Survival Analysis",
-      "Log-rank Test",
-      "Cox Proportional Hazards Regression",
-      "Linear Mixed-Effects Models",
-      "Time-varying Covariate Analysis",
-      "Longitudinal Data Analysis"
+      "Kaplan-Meier Survival Estimation with Log-rank Test",
+      "Cox Proportional Hazards Regression (Multivariable)",
+      "Fine-Gray Competing Risks Analysis",
+      "Time-varying Cox Models (Counting Process Format)",
+      "Linear Mixed-Effects Models with Random Slopes",
+      "Cumulative Incidence Functions"
     ],
     keyFindings: [
-      "New treatment demonstrated superior survival (median 42.1 vs 28.4 months, HR=0.58, p<0.001)",
-      "Advanced cancer stage strongly associated with mortality (Stage IV: HR=3.82, p<0.001)",
-      "Longitudinal biomarker decline significantly greater in new treatment group (p<0.001)",
-      "Baseline biomarker independently predicted survival (HR=1.38 per 50 ng/mL, p<0.001)",
-      "Survivors showed 40.1 ng/mL biomarker reduction vs 21.1 ng/mL in non-survivors (p<0.001)"
+      "Stage II patients demonstrated significantly reduced overall survival with median survival curves diverging from 18 months (Log-rank p<0.001)",
+      "Multivariable Cox analysis identified stage, grade, receptor status, and positive lymph nodes as independent mortality predictors (C-statistic: 0.78)",
+      "Competing risks analysis revealed 15% of deaths attributable to other causes, preventing overestimation of cancer-specific mortality",
+      "Time-varying biomarker analysis showed rising CA 15-3 independently predicted subsequent death (HR=1.04 per U/mL, p<0.001)",
+      "Combined treatment significantly altered biomarker trajectories with 40% greater decline vs untreated patients (treatment×time interaction p<0.001)"
     ]
   }
 ];
