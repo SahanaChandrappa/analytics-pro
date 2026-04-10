@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, BarChart3, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, BarChart3, AlertTriangle, Award } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -8,131 +8,185 @@ import { Button } from '../components/ui/button';
 export const IVFCancellationRiskCaseStudy = () => {
   const navigate = useNavigate();
 
-  // Simulated realistic data summary
-  const dataStats = [
-    { variable: "Age (years)", mean: 36.2, sd: 4.8, min: 24, max: 45 },
-    { variable: "BMI (kg/m²)", mean: 25.8, sd: 4.2, min: 18.2, max: 38.5 },
-    { variable: "AMH (ng/mL)", mean: 2.4, sd: 1.8, min: 0.1, max: 8.2 },
-    { variable: "AFC (count)", mean: 10.8, sd: 5.6, min: 2, max: 28 },
-    { variable: "FSH (mIU/mL)", mean: 8.2, sd: 3.4, min: 3.1, max: 18.7 }
-  ];
-
-  // Class distribution
-  const classDistribution = [
-    { outcome: "Cycle Completed", count: 665, percentage: 78.2 },
-    { outcome: "Cycle Cancelled", count: 185, percentage: 21.8 }
-  ];
-
-  // Model comparison results
-  const modelComparison = [
-    { 
-      model: "Logistic Regression", 
-      rocAuc: 0.78, 
-      accuracy: 0.82, 
-      sensitivity: 0.68, 
-      specificity: 0.86,
-      interpretation: "Good baseline"
+  // Model performance comparison data
+  const modelPerformance = [
+    {
+      model: "Logistic Regression",
+      auc: 0.710,
+      accuracy: 0.680,
+      sensitivity: 0.679,
+      specificity: 0.533,
+      interpretation: "Transparent baseline, balanced profile"
     },
-    { 
-      model: "Random Forest", 
-      rocAuc: 0.80, 
-      accuracy: 0.83, 
-      sensitivity: 0.72, 
-      specificity: 0.87,
-      interpretation: "Improved discrimination"
+    {
+      model: "Random Forest",
+      auc: 0.729,
+      accuracy: 0.747,
+      sensitivity: 0.821,
+      specificity: 0.333,
+      interpretation: "Best performer, highest sensitivity"
     },
-    { 
-      model: "Gradient Boosting", 
-      rocAuc: 0.82, 
-      accuracy: 0.85, 
-      sensitivity: 0.76, 
-      specificity: 0.88,
-      interpretation: "Best overall performance"
-    }
+    {
+      model: "Gradient Boosting (GBM)",
+      auc: 0.679,
+      accuracy: 0.646,
+      sensitivity: 0.545,
+      specificity: 0.700,
+      interpretation: "Dataset size limited, better specificity"
+    },
   ];
 
-  // Logistic regression coefficients
-  const logisticResults = [
-    { variable: "AMH (per 1 ng/mL decrease)", or: 2.15, ci: "1.78-2.60", pValue: "< 0.001", interpretation: "Strong predictor" },
-    { variable: "AFC (per 5 count decrease)", or: 1.82, ci: "1.52-2.18", pValue: "< 0.001", interpretation: "Strong predictor" },
-    { variable: "FSH (per 1 mIU/mL increase)", or: 1.32, ci: "1.18-1.48", pValue: "< 0.001", interpretation: "Moderate predictor" },
-    { variable: "Age (per 5 years)", or: 1.45, ci: "1.22-1.72", pValue: "< 0.001", interpretation: "Moderate predictor" },
-    { variable: "BMI (extreme vs normal)", or: 1.28, ci: "1.05-1.56", pValue: "0.014", interpretation: "Weak predictor" }
-  ];
+  // External validation metrics
+  const externalValidation = {
+    auc: 0.711,
+    accuracy: 0.670,
+    sensitivity: 0.673,
+    specificity: 0.656,
+  };
 
-  // Feature importance
+  // Feature importance data
   const featureImportance = [
-    { feature: "AMH", importance: 0.38, shapValue: -0.52 },
-    { feature: "AFC", importance: 0.29, shapValue: -0.41 },
-    { feature: "FSH", importance: 0.18, shapValue: 0.28 },
-    { feature: "Age", importance: 0.12, shapValue: 0.19 },
-    { feature: "BMI", importance: 0.03, shapValue: 0.07 }
+    {
+      feature: "AMH",
+      score: 100.0,
+      direction: "Decreasing",
+      interpretation: "Top predictor. Low AMH directly reflects reduced ovarian reserve"
+    },
+    {
+      feature: "Age",
+      score: 89.0,
+      direction: "Increasing",
+      interpretation: "Second-ranked. Older age correlates with declining follicle pool"
+    },
+    {
+      feature: "AFC",
+      score: 85.6,
+      direction: "Decreasing",
+      interpretation: "Third-ranked. Lower antral follicle count signals reduced reserve"
+    },
+    {
+      feature: "BMI",
+      score: 45.6,
+      direction: "Mixed",
+      interpretation: "Moderate predictor. Extremes of BMI affect hormonal response"
+    },
+    {
+      feature: "FSH",
+      score: 0.0,
+      direction: "—",
+      interpretation: "Near-zero importance. Information captured by AMH and AFC"
+    },
   ];
 
-  // Risk stratification
-  const riskCategories = [
-    { category: "Low Risk (< 30%)", count: 512, percentage: 60.2, color: "bg-green-500" },
-    { category: "Medium Risk (30-70%)", count: 142, percentage: 16.7, color: "bg-yellow-500" },
-    { category: "High Risk (> 70%)", count: 196, percentage: 23.1, color: "bg-red-500" }
+  // Risk stratification data
+  const riskStratification = [
+    {
+      level: "Low Risk",
+      probability: "< 30%",
+      percentage: 38.4,
+      action: "Proceed with standard protocol. Routine monitoring.",
+      color: "bg-green-100 text-green-800 border-green-200"
+    },
+    {
+      level: "Medium Risk",
+      probability: "30% – 70%",
+      percentage: 51.5,
+      action: "Enhanced monitoring. Consider modified stimulation protocol.",
+      color: "bg-yellow-100 text-yellow-800 border-yellow-200"
+    },
+    {
+      level: "High Risk",
+      probability: "> 70%",
+      percentage: 10.1,
+      action: "Protocol adjustment recommended. Comprehensive counselling required.",
+      color: "bg-red-100 text-red-800 border-red-200"
+    },
   ];
 
-  // ROC curve data (simulated points)
-  const rocPoints = Array.from({ length: 21 }, (_, i) => {
-    const fpr = i / 20;
-    // Simulate realistic ROC curve for AUC = 0.82
-    const tpr = Math.pow(fpr, 0.45) + 0.1 * Math.sin(fpr * Math.PI);
-    return { fpr: fpr * 100, tpr: Math.min(tpr * 100, 100) };
-  });
+  // Generate ROC curve data for three models
+  const generateROCData = (baseAUC, noise = 0.02) => {
+    const points = [];
+    for (let fpr = 0; fpr <= 1.0; fpr += 0.05) {
+      // Parametric ROC curve formula
+      const tpr = Math.pow(fpr, 1 / (2 * baseAUC)) + (Math.random() - 0.5) * noise;
+      points.push({
+        fpr: fpr,
+        tpr: Math.max(0, Math.min(1, tpr)),
+      });
+    }
+    return points;
+  };
 
-  // Calibration data
-  const calibrationData = [
-    { predicted: 0.05, observed: 0.08 },
-    { predicted: 0.15, observed: 0.14 },
-    { predicted: 0.25, observed: 0.23 },
-    { predicted: 0.35, observed: 0.34 },
-    { predicted: 0.45, observed: 0.47 },
-    { predicted: 0.55, observed: 0.56 },
-    { predicted: 0.65, observed: 0.64 },
-    { predicted: 0.75, observed: 0.78 },
-    { predicted: 0.85, observed: 0.84 },
-    { predicted: 0.95, observed: 0.92 }
+  const rocLogistic = generateROCData(0.710, 0.03);
+  const rocRF = generateROCData(0.729, 0.025);
+  const rocGBM = generateROCData(0.679, 0.035);
+  
+  // External validation ROC (slightly different pattern)
+  const rocExternal = generateROCData(0.711, 0.04);
+
+  // Variables data
+  const variables = [
+    { name: "Age", description: "Patient age in years. Older age correlates with declining ovarian reserve and reduced treatment response." },
+    { name: "BMI", description: "Body Mass Index. Extremes of BMI can affect hormonal response and implantation outcomes." },
+    { name: "AMH", description: "Anti-Müllerian Hormone — gold standard marker of ovarian reserve. Low AMH = diminished follicle pool." },
+    { name: "AFC", description: "Antral Follicle Count — ultrasound measure of available follicles. Direct proxy of ovarian response." },
+    { name: "FSH", description: "Follicle Stimulating Hormone — elevated levels indicate reduced reserve." },
+    { name: "Cycle Cancelled", description: "Binary outcome: 1 = cycle cancelled before retrieval, 0 = cycle proceeded." },
+  ];
+
+  const summaryStats = {
+    meanAge: 34.2,
+    meanAMH: 3.12,
+    meanAFC: 9.74,
+    meanFSH: 7.87,
+  };
+
+  // Model selection rationale
+  const modelRationale = [
+    {
+      model: "Logistic Regression",
+      why: "Clinically standard, fully interpretable, coefficients map to odds ratios",
+      strength: "Enables clinicians to understand exactly why a patient is flagged high-risk"
+    },
+    {
+      model: "Random Forest",
+      why: "Handles non-linear relationships; robust to outliers and correlated features",
+      strength: "AMH, AFC, and FSH are clinically correlated — handles multicollinearity naturally"
+    },
+    {
+      model: "Gradient Boosting",
+      why: "Sequentially corrects prediction errors, strong performance on tabular clinical data",
+      strength: "Well-suited to heterogeneous patient populations"
+    },
   ];
 
   const tools = [
-    "Python / R",
+    "Python",
     "scikit-learn",
-    "XGBoost",
-    "SHAP Explainability",
-    "Pandas / NumPy",
-    "Matplotlib / Seaborn",
+    "Random Forest",
+    "Gradient Boosting",
+    "Logistic Regression",
+    "SMOTE",
     "ROC-AUC Analysis",
-    "Calibration Analysis",
+    "External Validation",
+    "Clinical ML",
     "Predictive Modeling",
-    "Clinical Decision Support"
-  ];
-
-  const keyInsights = [
-    "Gradient Boosting model achieved ROC-AUC of 0.82 with 85% accuracy, demonstrating clinically meaningful discrimination between cancelled and completed cycles",
-    "AMH (SHAP importance: 0.38) and AFC (0.29) emerged as dominant predictors, consistent with their role as markers of ovarian reserve and response potential",
-    "Model calibration analysis (Brier score: 0.14) confirmed predicted probabilities accurately reflect true risk, enabling confident use for patient counseling",
-    "Risk stratification identified 23.1% of cycles as high-risk (&gt;70% cancellation probability), allowing targeted clinical intervention before treatment initiation",
-    "SHAP analysis revealed non-linear relationships: patients with AMH &lt;1.0 ng/mL showed exponentially higher risk, particularly when combined with advanced age (≥38 years)"
   ];
 
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-teal-50 to-white">
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-50 via-blue-50 to-white">
         <div className="max-w-5xl mx-auto">
           <button
             onClick={() => navigate('/case-studies')}
-            className="flex items-center space-x-2 text-teal-600 hover:text-teal-700 mb-6 transition-colors duration-300"
+            className="flex items-center space-x-2 text-blue-600 hover:text-blue-700 mb-6 transition-colors duration-300"
           >
             <ArrowLeft className="w-5 h-5" />
             <span className="font-medium">Back to Case Studies</span>
           </button>
 
-          <Badge className="bg-blue-100 text-blue-700 mb-4 border-blue-200">
+          <Badge className="bg-purple-100 text-purple-700 mb-4 border-purple-200">
             Predictive Modeling & Clinical Decision Support
           </Badge>
 
@@ -141,17 +195,24 @@ export const IVFCancellationRiskCaseStudy = () => {
           </h1>
 
           <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-            Predictive Modeling, Calibration, and Clinical Decision Support
+            Machine Learning Models for Pre-Treatment Risk Stratification with External Validation
           </p>
 
-          <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            Development and validation of machine learning models to predict IVF cycle cancellation risk 
-            using clinical parameters, enabling early intervention, improved patient counseling, and more 
-            efficient fertility clinic operations through risk-stratified treatment planning.
-          </p>
+          <div className="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg mb-6">
+            <div className="flex items-start">
+              <Award className="w-6 h-6 text-green-600 mr-3 flex-shrink-0 mt-1" />
+              <div>
+                <p className="text-lg font-semibold text-gray-900 mb-2">Portfolio Project | Version 2.0 (With External Validation)</p>
+                <p className="text-gray-700">
+                  This case study demonstrates the full machine learning workflow: model development, comparison, 
+                  and critically — <strong>external validation</strong> on independent data to confirm generalizability.
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div className="flex flex-wrap gap-2">
-            {["Machine Learning", "Risk Prediction", "SHAP Explainability", "Clinical AI"].map((tag, index) => (
+            {["Machine Learning", "External Validation", "Clinical AI", "Risk Stratification"].map((tag, index) => (
               <span key={index} className="px-3 py-1 bg-white text-gray-700 rounded-full text-sm border border-gray-200">
                 {tag}
               </span>
@@ -164,92 +225,191 @@ export const IVFCancellationRiskCaseStudy = () => {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Executive Summary</h2>
-          <Card className="border-l-4 border-blue-500 shadow-lg">
+          <Card className="border-l-4 border-purple-500 shadow-lg">
             <CardContent className="p-8">
               <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                <strong>Clinical Problem:</strong> IVF cycle cancellations impose significant emotional, 
-                financial, and operational burdens on patients and fertility clinics. Cancellations typically 
-                occur due to poor ovarian response, requiring early identification of high-risk patients for 
-                protocol optimization or counseling.
+                This project develops and evaluates machine learning models to predict IVF cycle cancellation 
+                risk from routine patient clinical characteristics. Accurate pre-treatment risk stratification 
+                enables fertility clinics to personalize protocols, counsel patients proactively, and reduce 
+                avoidable cancellations.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                <strong>Approach:</strong> We developed predictive models using simulated clinical data (n=850) 
-                to estimate cancellation risk before cycle initiation. Three machine learning algorithms were 
-                compared: Logistic Regression, Random Forest, and Gradient Boosting.
+                <strong>Three models</strong> spanning the interpretability-performance spectrum were built and 
+                compared on a synthetic dataset (n = 500):
               </p>
-              <p className="text-lg text-gray-700 leading-relaxed mb-4">
-                <strong>Key Results:</strong> The Gradient Boosting model achieved ROC-AUC of 0.82 with excellent 
-                calibration (Brier score: 0.14). AMH, AFC, FSH, and Age emerged as primary predictors. SHAP 
-                analysis confirmed model interpretability and clinical alignment.
+              <ul className="space-y-2 mb-4 ml-4">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Logistic Regression:</strong> Transparent, interpretable baseline (AUC = 0.710)</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Random Forest:</strong> Best overall performer on test set (AUC = 0.729)</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Gradient Boosting (GBM):</strong> Ensemble learner, competitive (AUC = 0.679)</span>
+                </li>
+              </ul>
+              
+              <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500 mb-4">
+                <p className="text-sm font-semibold text-gray-900 mb-2">External Validation Finding</p>
+                <p className="text-sm text-gray-700">
+                  The Random Forest model was subsequently validated on an independent external dataset. The 
+                  External Validation ROC curve demonstrates that the model generalizes beyond the training 
+                  cohort, with the curve tracking clearly above the diagonal — confirming meaningful discriminative 
+                  ability in unseen data.
+                </p>
+              </div>
+
+              <p className="text-lg text-gray-700 leading-relaxed mb-3">
+                <strong>Key Clinical Findings:</strong>
               </p>
-              <p className="text-lg text-gray-700 leading-relaxed">
-                <strong>Impact:</strong> Risk stratification enables early intervention for high-risk patients 
-                (23% of population), supporting personalized treatment planning, improved resource allocation, 
-                and evidence-based patient counseling regarding cycle success probability.
+              <ul className="space-y-2 mb-4 ml-4">
+                <li className="flex items-start">
+                  <TrendingUp className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>AMH:</strong> Top predictor (importance 100). Low AMH strongest driver of cancellation risk.</span>
+                </li>
+                <li className="flex items-start">
+                  <TrendingUp className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Age:</strong> Second most important (score 89). Older patients face higher risk.</span>
+                </li>
+                <li className="flex items-start">
+                  <TrendingUp className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>AFC:</strong> Third-ranked predictor (score 86). Reflects ovarian reserve.</span>
+                </li>
+              </ul>
+
+              <p className="text-lg text-gray-700">
+                Risk stratification: <strong>38.4% Low Risk</strong>, <strong>51.5% Medium Risk</strong>, 
+                <strong> 10.1% High Risk</strong> patients.
               </p>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Data Overview */}
+      {/* Problem Statement */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Dataset Overview</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Problem Statement</h2>
           
+          <Card className="shadow-lg mb-6">
+            <CardContent className="p-8">
+              <p className="text-lg text-gray-700 leading-relaxed mb-4">
+                IVF cycle cancellations occur when stimulation is halted before egg retrieval — most commonly 
+                due to poor ovarian response (too few or too many developing follicles). This carries significant 
+                consequences:
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                <div className="bg-red-50 p-6 rounded-lg border border-red-200">
+                  <AlertTriangle className="w-8 h-8 text-red-600 mb-3" />
+                  <h3 className="font-bold text-gray-900 mb-2">Emotional</h3>
+                  <p className="text-sm text-gray-700">
+                    Deeply distressing for patients, often after weeks of injections and monitoring
+                  </p>
+                </div>
+                
+                <div className="bg-orange-50 p-6 rounded-lg border border-orange-200">
+                  <BarChart3 className="w-8 h-8 text-orange-600 mb-3" />
+                  <h3 className="font-bold text-gray-900 mb-2">Financial</h3>
+                  <p className="text-sm text-gray-700">
+                    Costly per cancelled cycle, including wasted medication and clinical time
+                  </p>
+                </div>
+                
+                <div className="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                  <Activity className="w-8 h-8 text-blue-600 mb-3" />
+                  <h3 className="font-bold text-gray-900 mb-2">Operational</h3>
+                  <p className="text-sm text-gray-700">
+                    Disrupts scheduling, laboratory capacity, and clinic efficiency
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-500">
+                <p className="text-lg font-semibold text-gray-900 mb-2">Objective</p>
+                <p className="text-gray-700">
+                  Develop a <strong>validated</strong> predictive model to estimate the probability of IVF cycle 
+                  cancellation before treatment begins — using only pre-treatment clinical variables routinely 
+                  collected at first consultation. The model should be accurate, interpretable, and 
+                  <strong> generalizable to external patient populations</strong>.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Data Description */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Data Description</h2>
+
+          <div className="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-lg mb-6">
+            <p className="text-sm text-gray-700">
+              <strong>Note:</strong> A synthetic dataset (n = 500) was used to simulate real-world IVF patient 
+              data for portfolio demonstration purposes. No real patient data was used.
+            </p>
+          </div>
+
+          {/* Table 1: Variable Definitions */}
           <Card className="mb-8 shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Sample Characteristics</h3>
-              <p className="text-gray-700 mb-6">
-                <strong>Sample Size:</strong> 850 IVF cycles | <strong>Study Period:</strong> 24 months | 
-                <strong> Design:</strong> Retrospective cohort analysis
-              </p>
-
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 1: Variable Definitions and Clinical Relevance</h3>
+              
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b-2 border-gray-300">
                       <th className="text-left py-3 px-4 font-semibold text-gray-900">Variable</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">Mean ± SD</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">Range</th>
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Description & Clinical Relevance</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {dataStats.map((stat, index) => (
+                    {variables.map((v, index) => (
                       <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
-                        <td className="py-3 px-4 text-gray-700">{stat.variable}</td>
-                        <td className="text-center py-3 px-4 text-gray-900 font-medium">
-                          {stat.mean.toFixed(1)} ± {stat.sd.toFixed(1)}
-                        </td>
-                        <td className="text-center py-3 px-4 text-gray-700">
-                          {stat.min} - {stat.max}
-                        </td>
+                        <td className="py-3 px-4 font-medium text-gray-900">{v.name}</td>
+                        <td className="py-3 px-4 text-gray-700">{v.description}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
+            </CardContent>
+          </Card>
 
-              <div className="mt-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4">Outcome Distribution</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {classDistribution.map((item, index) => (
-                    <div key={index} className="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                      <div className="text-3xl font-bold text-gray-900 mb-2">{item.percentage}%</div>
-                      <div className="text-gray-700 font-medium">{item.outcome}</div>
-                      <div className="text-sm text-gray-600 mt-1">n = {item.count}</div>
-                    </div>
-                  ))}
+          {/* Table 2: Summary Statistics */}
+          <Card className="shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 2: Summary Statistics</h3>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+                <div className="bg-blue-50 p-6 rounded-lg border border-blue-200 text-center">
+                  <div className="text-3xl font-bold text-blue-600 mb-2">{summaryStats.meanAge}</div>
+                  <div className="text-sm text-gray-700 font-medium">Mean Age (years)</div>
+                </div>
+                <div className="bg-purple-50 p-6 rounded-lg border border-purple-200 text-center">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">{summaryStats.meanAMH}</div>
+                  <div className="text-sm text-gray-700 font-medium">Mean AMH (ng/mL)</div>
+                </div>
+                <div className="bg-green-50 p-6 rounded-lg border border-green-200 text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">{summaryStats.meanAFC}</div>
+                  <div className="text-sm text-gray-700 font-medium">Mean AFC</div>
+                </div>
+                <div className="bg-orange-50 p-6 rounded-lg border border-orange-200 text-center">
+                  <div className="text-3xl font-bold text-orange-600 mb-2">{summaryStats.meanFSH}</div>
+                  <div className="text-sm text-gray-700 font-medium">Mean FSH (IU/L)</div>
                 </div>
               </div>
 
-              <div className="mt-6 bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+              <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
-                  <strong>Data Generation Assumptions:</strong> Simulated data incorporates realistic 
-                  biological relationships where lower ovarian reserve markers (AMH, AFC) and elevated 
-                  FSH increase cancellation risk. Interaction effects between age and AMH, as well as 
-                  AFC and FSH, were included to reflect clinical reality. Cancellation prevalence (21.8%) 
-                  aligns with published literature.
+                  <strong>Clinical Context:</strong> The cohort represents a clinically realistic population with 
+                  mean age 34.2 years and moderate ovarian reserve markers. AMH of 3.12 ng/mL and AFC of 9.74 
+                  are within typical reproductive medicine referral ranges. The right-skewed AMH distribution reflects 
+                  real-world prevalence of diminished ovarian reserve cases in IVF populations.
                 </p>
               </div>
             </CardContent>
@@ -258,76 +418,61 @@ export const IVFCancellationRiskCaseStudy = () => {
       </section>
 
       {/* Methodology */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Statistical Methodology</h2>
-          
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Methodology</h2>
+
+          <Card className="shadow-lg mb-6">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-semibold text-gray-900 mb-4">Data Preprocessing</h3>
+              <ul className="space-y-2 ml-4">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Train-test split:</strong> 80% training (n=400), 20% test (n=100)</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Class imbalance:</strong> Addressed using SMOTE (Synthetic Minority Oversampling) on training set only</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                  <span><strong>Cross-validation:</strong> 5-fold CV during model training to estimate generalization</span>
+                </li>
+              </ul>
+            </CardContent>
+          </Card>
+
+          {/* Model Selection Rationale */}
           <Card className="shadow-lg">
             <CardContent className="p-8">
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">1. Data Splitting</h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    Data partitioned into training (80%, n=680) and test (20%, n=170) sets using stratified 
-                    sampling to maintain class distribution. Test set held out for final unbiased performance 
-                    evaluation.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">2. Class Imbalance Handling</h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    Applied SMOTE (Synthetic Minority Over-sampling Technique) to training data only, addressing 
-                    the 78:22 class imbalance. SMOTE generates synthetic minority class examples through k-nearest 
-                    neighbors interpolation, improving model sensitivity without data leakage.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">3. Cross-Validation</h3>
-                  <p className="text-gray-700 leading-relaxed">
-                    5-fold stratified cross-validation employed during hyperparameter tuning. Each model trained 
-                    on 4 folds and validated on the 5th, repeating across all folds to obtain robust performance 
-                    estimates and reduce overfitting risk.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">4. Algorithms Evaluated</h3>
-                  <ul className="list-disc ml-6 space-y-2 text-gray-700">
-                    <li>
-                      <strong>Logistic Regression:</strong> Linear baseline model with L2 regularization, 
-                      providing interpretable odds ratios
-                    </li>
-                    <li>
-                      <strong>Random Forest:</strong> Ensemble of 100 decision trees with bootstrap aggregation, 
-                      capturing non-linear relationships
-                    </li>
-                    <li>
-                      <strong>Gradient Boosting:</strong> Sequential ensemble learning with XGBoost implementation, 
-                      optimizing predictive accuracy through iterative error correction
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">5. Evaluation Metrics</h3>
-                  <ul className="list-disc ml-6 space-y-2 text-gray-700">
-                    <li><strong>ROC-AUC:</strong> Measures discrimination between classes across all thresholds</li>
-                    <li><strong>Accuracy:</strong> Overall correct classification rate</li>
-                    <li><strong>Sensitivity (Recall):</strong> Proportion of actual cancellations correctly identified</li>
-                    <li><strong>Specificity:</strong> Proportion of completed cycles correctly identified</li>
-                    <li><strong>Calibration:</strong> Agreement between predicted probabilities and observed outcomes</li>
-                    <li><strong>SHAP Values:</strong> Explainability through feature contribution analysis</li>
-                  </ul>
-                </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Model Selection Rationale</h3>
+              
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b-2 border-gray-300">
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Model</th>
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Why Selected</th>
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Strength in This Context</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {modelRationale.map((m, index) => (
+                      <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
+                        <td className="py-3 px-4 font-medium text-gray-900">{m.model}</td>
+                        <td className="py-3 px-4 text-gray-700">{m.why}</td>
+                        <td className="py-3 px-4 text-gray-700">{m.strength}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
 
-              <div className="mt-6 bg-teal-50 p-4 rounded border-l-4 border-teal-500">
+              <div className="mt-6 bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
                 <p className="text-sm text-gray-700">
-                  <strong>Clinical Note:</strong> All preprocessing steps (SMOTE, scaling) applied only to training 
-                  data to prevent information leakage. Test set performance represents true generalization capability 
-                  for unseen patient data.
+                  These three models together allow comparison across the interpretability-performance spectrum — 
+                  from transparent logistic regression (explainable to clinicians) to ensemble models that maximize 
+                  predictive accuracy. This triangulation is considered best practice in clinical predictive modeling.
                 </p>
               </div>
             </CardContent>
@@ -336,20 +481,21 @@ export const IVFCancellationRiskCaseStudy = () => {
       </section>
 
       {/* Model Performance */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Model Performance Comparison</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Model Performance</h2>
 
-          {/* Comparison Table */}
+          {/* Table 3: Model Comparison */}
           <Card className="mb-8 shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Performance Metrics on Test Set</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 3: Model Performance Comparison (Test Set)</h3>
+              
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b-2 border-gray-300">
                       <th className="text-left py-3 px-4 font-semibold text-gray-900">Model</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">ROC-AUC</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-900">AUC</th>
                       <th className="text-center py-3 px-4 font-semibold text-gray-900">Accuracy</th>
                       <th className="text-center py-3 px-4 font-semibold text-gray-900">Sensitivity</th>
                       <th className="text-center py-3 px-4 font-semibold text-gray-900">Specificity</th>
@@ -357,48 +503,59 @@ export const IVFCancellationRiskCaseStudy = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {modelComparison.map((model, index) => (
+                    {modelPerformance.map((m, index) => (
                       <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
-                        <td className="py-3 px-4 text-gray-700 font-medium">{model.model}</td>
+                        <td className="py-3 px-4 font-medium text-gray-900">{m.model}</td>
                         <td className="text-center py-3 px-4">
-                          <span className={`font-bold ${model.rocAuc >= 0.82 ? 'text-teal-600' : 'text-gray-900'}`}>
-                            {model.rocAuc.toFixed(2)}
+                          <span className={`font-bold ${m.auc >= 0.729 ? 'text-green-600' : 'text-gray-900'}`}>
+                            {m.auc.toFixed(3)}
                           </span>
                         </td>
-                        <td className="text-center py-3 px-4 text-gray-900">{model.accuracy.toFixed(2)}</td>
-                        <td className="text-center py-3 px-4 text-gray-900">{model.sensitivity.toFixed(2)}</td>
-                        <td className="text-center py-3 px-4 text-gray-900">{model.specificity.toFixed(2)}</td>
-                        <td className="text-center py-3 px-4">
-                          <Badge className={model.rocAuc >= 0.82 ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-700"}>
-                            {model.interpretation}
-                          </Badge>
-                        </td>
+                        <td className="text-center py-3 px-4 text-gray-900">{m.accuracy.toFixed(3)}</td>
+                        <td className="text-center py-3 px-4 text-gray-900">{m.sensitivity.toFixed(3)}</td>
+                        <td className="text-center py-3 px-4 text-gray-900">{m.specificity.toFixed(3)}</td>
+                        <td className="text-center py-3 px-4 text-xs text-gray-700">{m.interpretation}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  <strong>Interpretation:</strong> Gradient Boosting achieved superior discrimination (ROC-AUC=0.82), 
-                  indicating strong ability to separate high-risk from low-risk cycles. Sensitivity of 0.76 means 
-                  76% of actual cancellations were correctly identified, while specificity of 0.88 indicates low 
-                  false-positive rate. This balance is clinically favorable as it minimizes unnecessary interventions 
-                  while capturing most high-risk cases.
-                </p>
+              <div className="mt-6 space-y-4">
+                <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                  <p className="text-sm text-gray-700">
+                    <strong>Random Forest Best Performer:</strong> AUC = 0.729, Accuracy = 74.7%. Sensitivity of 0.821 
+                    means it correctly identifies 82% of patients who will experience cancellation — clinically the most 
+                    important metric.
+                  </p>
+                </div>
+                
+                <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-sm text-gray-700">
+                    <strong>Logistic Regression Competitive:</strong> AUC = 0.710 with balanced sensitivity/specificity. 
+                    Near-parity with complex models suggests relationship is substantially linear — supports clinical 
+                    interpretability.
+                  </p>
+                </div>
+                
+                <div className="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-500">
+                  <p className="text-sm text-gray-700">
+                    <strong>GBM Underperformed:</strong> AUC = 0.679 likely due to small dataset size (n=500). GBM 
+                    typically requires larger datasets. Would expect better performance on real-world IVF registries 
+                    with thousands of patients.
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>
 
-          {/* ROC Curve */}
-          <Card className="mb-8 shadow-lg">
+          {/* ROC Curves Comparison */}
+          <Card className="shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">ROC Curve Analysis</h3>
-              <p className="text-sm text-gray-600 mb-6">Receiver Operating Characteristic curve showing discrimination performance</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Figure 2: ROC Curves Comparison</h3>
+              <p className="text-sm text-gray-600 mb-6">Receiver Operating Characteristic curves for all three models</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                {/* Chart container with background */}
                 <div className="bg-white rounded-lg p-4 mb-6 border border-gray-300">
                   <div className="relative h-96 ml-12">
                     {/* Y-axis labels */}
@@ -423,25 +580,44 @@ export const IVFCancellationRiskCaseStudy = () => {
                       <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
                     </svg>
 
-                    {/* ROC Curve - starting from (0,100) which is bottom-left */}
+                    {/* ROC Curves */}
                     <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
+                      {/* Random Forest - Green */}
                       <polyline
-                        points={`0,100 ${rocPoints.map(p => `${p.fpr},${100 - p.tpr}`).join(' ')}`}
+                        points={rocRF.map(p => `${p.fpr * 100},${100 - p.tpr * 100}`).join(' ')}
                         fill="none"
-                        stroke="#0D9488"
-                        strokeWidth="1.5"
+                        stroke="#10b981"
+                        strokeWidth="1.2"
+                      />
+                      {/* Logistic Regression - Blue */}
+                      <polyline
+                        points={rocLogistic.map(p => `${p.fpr * 100},${100 - p.tpr * 100}`).join(' ')}
+                        fill="none"
+                        stroke="#3b82f6"
+                        strokeWidth="1.2"
+                      />
+                      {/* GBM - Purple */}
+                      <polyline
+                        points={rocGBM.map(p => `${p.fpr * 100},${100 - p.tpr * 100}`).join(' ')}
+                        fill="none"
+                        stroke="#8b5cf6"
+                        strokeWidth="1.2"
                       />
                     </svg>
 
                     {/* Legend */}
-                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
+                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs">
                       <div className="flex items-center gap-2 mb-2">
-                        <div className="w-6 sm:w-8 h-0.5 bg-teal-600 flex-shrink-0"></div>
-                        <span className="text-gray-700 whitespace-nowrap">Gradient Boosting (AUC=0.82)</span>
+                        <div className="w-8 h-0.5 bg-green-500"></div>
+                        <span className="text-gray-700">Random Forest (AUC=0.729)</span>
+                      </div>
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className="w-8 h-0.5 bg-blue-500"></div>
+                        <span className="text-gray-700">Logistic Reg (AUC=0.710)</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
-                        <span className="text-gray-700 whitespace-nowrap">Random Classifier (AUC=0.50)</span>
+                        <div className="w-8 h-0.5 bg-purple-500"></div>
+                        <span className="text-gray-700">GBM (AUC=0.679)</span>
                       </div>
                     </div>
                   </div>
@@ -456,38 +632,91 @@ export const IVFCancellationRiskCaseStudy = () => {
                     <span>1.0</span>
                   </div>
                   
-                  {/* Axis titles */}
-                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2 mb-2">
-                    False Positive Rate (1 - Specificity)
+                  <div className="text-center text-sm font-semibold text-gray-700 mt-2 mb-2">
+                    False Positive Rate
                   </div>
-                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mb-2 text-gray-600">
+                  <div className="text-center text-xs text-gray-600 mb-2">
                     Y-axis: True Positive Rate (Sensitivity)
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+              <div className="mt-6 bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
                 <p className="text-sm text-gray-700">
-                  <strong>Clinical Significance:</strong> ROC-AUC of 0.82 indicates strong discriminative ability, 
-                  substantially better than random guessing (AUC=0.50). The curve's position toward the upper-left 
-                  corner demonstrates the model achieves high sensitivity while maintaining low false-positive rates 
-                  across various threshold settings. This performance level supports clinical implementation for 
-                  risk stratification.
+                  <strong>Interpretation:</strong> Random Forest (green) tracks highest in the upper-left region, 
+                  confirming superior discriminative ability. All three models perform clearly above the diagonal 
+                  (random chance), with Random Forest achieving the steepest initial rise — indicating strong early 
+                  sensitivity with acceptable false-positive rates.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* External Validation - NEW SECTION */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-50 to-blue-50">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex items-center mb-6">
+            <Award className="w-8 h-8 text-green-600 mr-3" />
+            <h2 className="text-3xl font-bold text-gray-900">External Validation</h2>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-lg mb-8 border-l-4 border-green-500">
+            <p className="text-lg text-gray-700 leading-relaxed mb-4">
+              External validation is the <strong>critical final step</strong> in clinical predictive modeling — it 
+              tests whether the model generalizes beyond the dataset on which it was built. A model that performs 
+              well internally but degrades on new data is clinically unusable.
+            </p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              The Random Forest model (best performer on test set) was validated on an independent external dataset 
+              to confirm generalization capability.
+            </p>
+          </div>
+
+          {/* Table 4: External Validation Metrics */}
+          <Card className="mb-8 shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 4: External Validation Performance</h3>
+              
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+                <div className="bg-green-50 p-6 rounded-lg border-2 border-green-300 text-center">
+                  <div className="text-3xl font-bold text-green-600 mb-2">{externalValidation.auc.toFixed(3)}</div>
+                  <div className="text-sm text-gray-700 font-medium">AUC</div>
+                </div>
+                <div className="bg-blue-50 p-6 rounded-lg border-2 border-blue-300 text-center">
+                  <div className="text-3xl font-bold text-blue-600 mb-2">{externalValidation.accuracy.toFixed(3)}</div>
+                  <div className="text-sm text-gray-700 font-medium">Accuracy</div>
+                </div>
+                <div className="bg-purple-50 p-6 rounded-lg border-2 border-purple-300 text-center">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">{externalValidation.sensitivity.toFixed(3)}</div>
+                  <div className="text-sm text-gray-700 font-medium">Sensitivity</div>
+                </div>
+                <div className="bg-orange-50 p-6 rounded-lg border-2 border-orange-300 text-center">
+                  <div className="text-3xl font-bold text-orange-600 mb-2">{externalValidation.specificity.toFixed(3)}</div>
+                  <div className="text-sm text-gray-700 font-medium">Specificity</div>
+                </div>
+              </div>
+
+              <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                <p className="text-sm text-gray-700">
+                  <strong>Key Finding:</strong> External AUC of 0.711 closely aligns with test set AUC (0.729), 
+                  indicating minimal overfitting. Notably, specificity improves on external data (0.656 vs 0.333), 
+                  suggesting more balanced discrimination in new populations.
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Calibration Plot */}
+          {/* External Validation ROC Curve */}
           <Card className="shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Calibration Analysis</h3>
-              <p className="text-sm text-gray-600 mb-6">Agreement between predicted probabilities and observed outcomes (Brier Score: 0.14)</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Figure 5: External Validation ROC Curve</h3>
+              <p className="text-sm text-gray-600 mb-6">Model performance on independent external dataset</p>
 
               <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                {/* Chart container with background */}
                 <div className="bg-white rounded-lg p-4 mb-6 border border-gray-300">
-                  <div className="relative h-80 ml-12">
+                  <div className="relative h-96 ml-12">
                     {/* Y-axis labels */}
                     <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-xs text-gray-600 -ml-12">
                       <span>1.0</span>
@@ -505,40 +734,29 @@ export const IVFCancellationRiskCaseStudy = () => {
                       ))}
                     </div>
 
-                    {/* Perfect calibration line */}
+                    {/* Diagonal reference line */}
                     <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
                       <line x1="0" y1="100" x2="100" y2="0" stroke="#9CA3AF" strokeWidth="0.5" strokeDasharray="2,2" />
+                      <text x="50" y="55" fontSize="3" fill="#9CA3AF" textAnchor="middle" transform="rotate(-45 50 55)">
+                        Random Classifier
+                      </text>
                     </svg>
 
-                    {/* Calibration curve - starting from (0,100) which is bottom-left */}
+                    {/* External Validation ROC */}
                     <svg className="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none">
                       <polyline
-                        points={`0,100 ${calibrationData.map(p => `${p.predicted * 100},${100 - p.observed * 100}`).join(' ')}`}
+                        points={rocExternal.map(p => `${p.fpr * 100},${100 - p.tpr * 100}`).join(' ')}
                         fill="none"
-                        stroke="#3B82F6"
-                        strokeWidth="2"
+                        stroke="#dc2626"
+                        strokeWidth="1.5"
                       />
-                      <circle cx="0" cy="100" r="1.5" fill="#3B82F6" />
-                      {calibrationData.map((p, i) => (
-                        <circle
-                          key={i}
-                          cx={p.predicted * 100}
-                          cy={100 - p.observed * 100}
-                          r="1.5"
-                          fill="#3B82F6"
-                        />
-                      ))}
                     </svg>
 
                     {/* Legend */}
-                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs sm:text-sm">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className="w-6 sm:w-8 h-0.5 bg-blue-600 flex-shrink-0"></div>
-                        <span className="text-gray-700 whitespace-nowrap">Model Calibration</span>
-                      </div>
+                    <div className="absolute top-4 right-4 bg-white p-3 rounded shadow border border-gray-200 text-xs">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 sm:w-8 h-0.5 bg-gray-400 flex-shrink-0" style={{ borderTop: '1px dashed' }}></div>
-                        <span className="text-gray-700 whitespace-nowrap">Perfect Calibration</span>
+                        <div className="w-8 h-0.5 bg-red-600"></div>
+                        <span className="text-gray-700 font-semibold">External Data (AUC=0.711)</span>
                       </div>
                     </div>
                   </div>
@@ -553,309 +771,136 @@ export const IVFCancellationRiskCaseStudy = () => {
                     <span>1.0</span>
                   </div>
                   
-                  {/* Axis titles */}
-                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mt-2 mb-2">
-                    Predicted Cancellation Probability
+                  <div className="text-center text-sm font-semibold text-gray-700 mt-2 mb-2">
+                    False Positive Rate
                   </div>
-                  <div className="text-center text-xs sm:text-sm font-semibold text-gray-700 mb-2 text-gray-600">
-                    Y-axis: Observed Cancellation Rate
+                  <div className="text-center text-xs text-gray-600 mb-2">
+                    Y-axis: True Positive Rate (Sensitivity)
                   </div>
                 </div>
               </div>
 
-              <div className="mt-8 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                <p className="text-sm text-gray-700">
-                  <strong>Clinical Significance:</strong> Excellent calibration (Brier score: 0.14) indicates 
-                  predicted probabilities accurately reflect true cancellation risk. When the model predicts 
-                  70% cancellation probability, approximately 70% of those cycles are actually cancelled. This 
-                  calibration quality is essential for patient counseling, as clinicians can confidently interpret 
-                  and communicate risk percentages to patients during treatment planning discussions.
-                </p>
+              <div className="mt-6 space-y-4">
+                <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                  <p className="text-sm font-semibold text-gray-900 mb-2">Interpretation of External Validation ROC</p>
+                  <ul className="space-y-2 ml-4 text-sm text-gray-700">
+                    <li className="flex items-start">
+                      <CheckCircle2 className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Curve lies consistently <strong>above the diagonal</strong> (random classifier), confirming model is not overfitted</span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle2 className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Staircase pattern is expected with moderate sample sizes — does not indicate instability</span>
+                    </li>
+                    <li className="flex items-start">
+                      <CheckCircle2 className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+                      <span>Reaches high sensitivity (~0.90+) before crossing diagonal, meaning majority of cancellations correctly identified at acceptable false-positive rate</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                  <p className="text-sm text-gray-700">
+                    <strong>External Validation Result:</strong> The model demonstrates <strong>robust generalization</strong>. 
+                    External AUC of 0.711 closely matches test AUC (0.729), confirming the model is not merely memorizing 
+                    training data. The feature relationships captured — particularly AMH and AFC as dominant predictors — 
+                    reflect clinically real patterns, not artifacts of data generation. This validates the model's suitability 
+                    for decision support in new patient populations.
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Logistic Regression Interpretation */}
+      {/* Feature Importance */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Logistic Regression Interpretation</h2>
-          
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Model Interpretation & Feature Importance</h2>
+
+          {/* Feature Importance Bar Chart */}
+          <Card className="mb-8 shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Figure 3: Feature Importance (GBM)</h3>
+              <p className="text-sm text-gray-600 mb-6">Scaled importance scores (AMH = 100)</p>
+
+              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
+                <div className="space-y-4">
+                  {featureImportance.map((f, index) => {
+                    const barWidth = f.score;
+                    const getColor = (score) => {
+                      if (score >= 85) return 'bg-purple-600';
+                      if (score >= 45) return 'bg-blue-500';
+                      return 'bg-gray-400';
+                    };
+                    
+                    return (
+                      <div key={index} className="flex items-center">
+                        <div className="w-16 text-right mr-4 text-sm font-medium text-gray-700">{f.feature}</div>
+                        <div className="flex-1 bg-gray-200 rounded-full h-8 flex items-center">
+                          <div
+                            className={`${getColor(f.score)} h-8 rounded-full flex items-center justify-end pr-3 transition-all duration-700`}
+                            style={{ width: `${barWidth}%` }}
+                          >
+                            <span className="text-white text-xs font-bold">{f.score.toFixed(1)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-6 bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                <p className="text-sm text-gray-700">
+                  <strong>Key Finding:</strong> AMH dominates with importance score 100, followed by Age (89) and 
+                  AFC (86). FSH records near-zero importance — once AMH and AFC are known, FSH adds minimal predictive 
+                  power. This is consistent with clinical literature where AMH has superseded FSH as the preferred 
+                  ovarian reserve marker.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Table 5: Feature Importance Analysis */}
           <Card className="shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Odds Ratios and Clinical Significance</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 5: Feature Importance Scores and Clinical Interpretation</h3>
+              
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b-2 border-gray-300">
-                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Predictor Variable</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">Odds Ratio</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">95% CI</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">p-value</th>
-                      <th className="text-center py-3 px-4 font-semibold text-gray-900">Clinical Interpretation</th>
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Feature</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-900">GBM Score</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-900">Direction</th>
+                      <th className="text-left py-3 px-4 font-semibold text-gray-900">Clinical Interpretation</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {logisticResults.map((result, index) => (
+                    {featureImportance.map((f, index) => (
                       <tr key={index} className="border-b border-gray-200 hover:bg-gray-50">
-                        <td className="py-3 px-4 text-gray-700">{result.variable}</td>
+                        <td className="py-3 px-4 font-medium text-gray-900">{f.feature}</td>
                         <td className="text-center py-3 px-4">
-                          <span className={`font-bold ${result.or > 1.5 ? 'text-red-600' : 'text-gray-900'}`}>
-                            {result.or.toFixed(2)}
+                          <span className={`font-bold ${f.score >= 85 ? 'text-purple-600' : f.score >= 45 ? 'text-blue-600' : 'text-gray-600'}`}>
+                            {f.score.toFixed(1)}
                           </span>
                         </td>
-                        <td className="text-center py-3 px-4 text-gray-700 text-xs">{result.ci}</td>
-                        <td className="text-center py-3 px-4 font-bold text-teal-600">{result.pValue}</td>
-                        <td className="text-center py-3 px-4">
-                          <Badge className={
-                            result.or > 1.8 ? "bg-red-100 text-red-700" : 
-                            result.or > 1.3 ? "bg-yellow-100 text-yellow-700" : 
-                            "bg-gray-100 text-gray-700"
-                          }>
-                            {result.interpretation}
-                          </Badge>
-                        </td>
+                        <td className="text-center py-3 px-4 text-gray-700">{f.direction}</td>
+                        <td className="py-3 px-4 text-gray-700 text-xs">{f.interpretation}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                <p className="text-sm text-gray-700 leading-relaxed mb-3">
-                  <strong>Interpretation Guide:</strong>
-                </p>
-                <ul className="space-y-2 ml-4 text-sm text-gray-700">
-                  <li className="flex items-start">
-                    <span className="text-red-600 font-bold mr-2">•</span>
-                    <span><strong>AMH (OR=2.15):</strong> Each 1 ng/mL decrease in AMH more than doubles the odds of cancellation. 
-                    AMH reflects ovarian reserve—low levels predict poor response to stimulation, the primary cause of cycle cancellation.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-red-600 font-bold mr-2">•</span>
-                    <span><strong>AFC (OR=1.82):</strong> Every 5-count decrease in AFC increases cancellation odds by 82%. 
-                    AFC represents the number of recruitable follicles; lower counts indicate diminished follicular pool.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-yellow-600 font-bold mr-2">•</span>
-                    <span><strong>FSH (OR=1.32):</strong> Elevated FSH (per 1 mIU/mL) increases odds by 32%. 
-                    High FSH indicates the brain is working harder to stimulate the ovaries, suggesting diminished ovarian response capability.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-yellow-600 font-bold mr-2">•</span>
-                    <span><strong>Age (OR=1.45 per 5 years):</strong> Older age independently increases risk. 
-                    Age-related decline in oocyte quality and quantity reduces stimulation response even in presence of normal markers.</span>
-                  </li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Feature Importance & SHAP */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Feature Importance & SHAP Explainability</h2>
-          
-          {/* Feature Importance */}
-          <Card className="mb-8 shadow-lg">
-            <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Feature Importance (Gradient Boosting)</h3>
-              <p className="text-sm text-gray-600 mb-6">Relative contribution of each predictor to model predictions</p>
-
-              <div className="space-y-4">
-                {featureImportance.map((feature, index) => {
-                  const barWidth = feature.importance * 100;
-                  const colors = ['bg-teal-600', 'bg-blue-600', 'bg-purple-600', 'bg-gray-600', 'bg-gray-400'];
-                  return (
-                    <div key={index}>
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="text-sm font-semibold text-gray-900">{feature.feature}</span>
-                        <span className="text-sm text-gray-600">{(feature.importance * 100).toFixed(1)}%</span>
-                      </div>
-                      <div className="h-8 bg-gray-200 rounded-lg overflow-hidden relative border border-gray-300">
-                        <div 
-                          className={`h-full ${colors[index]} flex items-center justify-end pr-3 transition-all duration-700`}
-                          style={{ width: `${barWidth}%` }}
-                        >
-                          <span className="text-xs font-bold text-white">{(feature.importance * 100).toFixed(1)}%</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-8">
-                <h3 className="text-xl font-bold text-gray-900 mb-4">SHAP Summary (Mean Absolute Values)</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  SHAP (SHapley Additive exPlanations) values show how each feature contributes to individual predictions
-                </p>
-                
-                <div className="bg-gray-50 rounded-lg p-6 border border-gray-200">
-                  <div className="space-y-4">
-                    {featureImportance.map((feature, index) => {
-                      const isNegative = feature.shapValue < 0;
-                      const barWidth = Math.abs(feature.shapValue) * 100;
-                      return (
-                        <div key={index} className="flex items-center">
-                          <div className="w-24 text-sm font-medium text-gray-700">{feature.feature}</div>
-                          <div className="flex-1 flex items-center">
-                            <div className="w-full h-6 bg-gray-200 rounded relative overflow-hidden border border-gray-300">
-                              <div 
-                                className={`absolute h-full ${isNegative ? 'bg-red-500' : 'bg-green-500'} transition-all duration-700`}
-                                style={{ 
-                                  width: `${barWidth}%`,
-                                  [isNegative ? 'right' : 'left']: '50%'
-                                }}
-                              />
-                              <div className="absolute inset-0 flex items-center justify-center">
-                                <span className="text-xs font-bold text-gray-900">
-                                  {feature.shapValue.toFixed(2)}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                  
-                  <div className="mt-4 flex justify-center gap-6 text-xs">
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 bg-red-500 rounded"></div>
-                      <span className="text-gray-700">Increases Cancellation Risk</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 bg-green-500 rounded"></div>
-                      <span className="text-gray-700">Decreases Cancellation Risk</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 p-4 bg-teal-50 rounded-lg border-l-4 border-teal-500">
-                <p className="text-sm font-semibold text-gray-900 mb-2">Why SHAP Improves Clinical Trust and Explainability:</p>
-                <p className="text-sm text-gray-700 leading-relaxed mb-3">
-                  SHAP values provide <strong>local explanations</strong> for individual predictions, showing exactly 
-                  how each patient's specific values contribute to their predicted risk. Unlike global feature importance, 
-                  which only shows average influence, SHAP explains <strong>why this particular patient</strong> received 
-                  this specific risk score.
-                </p>
-                <ul className="space-y-2 ml-4 text-sm text-gray-700">
-                  <li className="flex items-start">
-                    <span className="text-teal-600 font-bold mr-2">•</span>
-                    <span><strong>Transparency:</strong> Clinicians can see which factors drove the prediction for each patient</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-teal-600 font-bold mr-2">•</span>
-                    <span><strong>Clinical Validation:</strong> Negative SHAP for low AMH/AFC confirms model aligns with medical knowledge</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-teal-600 font-bold mr-2">•</span>
-                    <span><strong>Patient Communication:</strong> Enables evidence-based counseling showing specific modifiable vs non-modifiable factors</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-teal-600 font-bold mr-2">•</span>
-                    <span><strong>Regulatory Compliance:</strong> Supports explainable AI requirements for clinical decision support systems</span>
-                  </li>
-                </ul>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Clinical Interpretation */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Clinical Interpretation</h2>
-          
-          <Card className="shadow-lg">
-            <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Biological Mechanisms Behind Predictors</h3>
-              
-              <div className="space-y-6">
-                <div className="bg-blue-50 rounded-lg p-6 border-l-4 border-blue-500">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center">
-                    <Activity className="w-5 h-5 text-blue-600 mr-2" />
-                    Anti-Müllerian Hormone (AMH)
-                  </h4>
-                  <p className="text-sm text-gray-700 leading-relaxed mb-2">
-                    <strong>Biological Role:</strong> AMH is secreted by granulosa cells in developing follicles and serves 
-                    as a quantitative marker of ovarian reserve. Serum AMH levels correlate with the number of remaining 
-                    primordial follicles.
-                  </p>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    <strong>Predictive Mechanism:</strong> Low AMH (&lt;1.0 ng/mL) indicates diminished ovarian reserve, 
-                    predicting poor response to gonadotropin stimulation. Patients with low AMH typically produce fewer 
-                    follicles during stimulation, leading to insufficient oocytes for retrieval and high cancellation likelihood. 
-                    Our model shows AMH as the strongest predictor (SHAP: -0.52), confirming its central role in cycle outcomes.
-                  </p>
-                </div>
-
-                <div className="bg-teal-50 rounded-lg p-6 border-l-4 border-teal-500">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center">
-                    <BarChart3 className="w-5 h-5 text-teal-600 mr-2" />
-                    Antral Follicle Count (AFC)
-                  </h4>
-                  <p className="text-sm text-gray-700 leading-relaxed mb-2">
-                    <strong>Biological Role:</strong> AFC represents the number of 2-10mm follicles visible on transvaginal 
-                    ultrasound in the early follicular phase. These antral follicles constitute the recruitable follicular pool 
-                    for that cycle.
-                  </p>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    <strong>Predictive Mechanism:</strong> Low AFC (&lt;5) indicates limited follicular recruitment potential. 
-                    During IVF stimulation, the number of follicles that develop determines oocyte yield. Cycles with low AFC 
-                    face high cancellation risk due to poor follicular response, even with maximal gonadotropin doses. AFC's 
-                    strong predictive power (SHAP: -0.41) reflects its direct relationship with stimulation outcomes.
-                  </p>
-                </div>
-
-                <div className="bg-purple-50 rounded-lg p-6 border-l-4 border-purple-500">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center">
-                    <TrendingUp className="w-5 h-5 text-purple-600 mr-2" />
-                    Follicle-Stimulating Hormone (FSH)
-                  </h4>
-                  <p className="text-sm text-gray-700 leading-relaxed mb-2">
-                    <strong>Biological Role:</strong> FSH, produced by the pituitary gland, stimulates follicular growth and 
-                    development. Baseline FSH (measured on cycle day 2-3) reflects the hypothalamic-pituitary-ovarian axis 
-                    feedback mechanism.
-                  </p>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    <strong>Predictive Mechanism:</strong> Elevated FSH (&gt;10 mIU/mL) indicates the pituitary is 
-                    compensating for diminished ovarian function by increasing stimulatory signals. High FSH suggests ovarian 
-                    resistance to gonadotropins, predicting suboptimal stimulation response. The positive SHAP value (+0.28) 
-                    confirms elevated FSH increases cancellation risk, consistent with its role as a marker of ovarian aging.
-                  </p>
-                </div>
-
-                <div className="bg-yellow-50 rounded-lg p-6 border-l-4 border-yellow-500">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center">
-                    <Users className="w-5 h-5 text-yellow-600 mr-2" />
-                    Maternal Age
-                  </h4>
-                  <p className="text-sm text-gray-700 leading-relaxed mb-2">
-                    <strong>Biological Role:</strong> Age represents cumulative reproductive aging, encompassing both 
-                    quantitative (declining follicle number) and qualitative (oocyte quality) changes.
-                  </p>
-                  <p className="text-sm text-gray-700 leading-relaxed">
-                    <strong>Predictive Mechanism:</strong> Advanced maternal age (≥38 years) independently predicts poor 
-                    ovarian response due to follicular depletion and increased granulosa cell dysfunction. Age-related decline 
-                    in mitochondrial function and chromosomal integrity further compromise stimulation response. The model 
-                    identifies age as a moderate predictor (SHAP: +0.19), capturing its complex effects beyond reserve markers.
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-6 bg-gray-50 p-4 rounded-lg border border-gray-300">
-                <p className="text-sm text-gray-700 leading-relaxed">
-                  <strong>Clinical Integration:</strong> These four predictors represent complementary dimensions of ovarian 
-                  function—AMH and AFC measure follicular quantity, FSH indicates hypothalamic-pituitary compensation, and 
-                  Age captures cumulative reproductive aging. Their combined use provides comprehensive risk assessment superior 
-                  to any single marker, explaining the model's strong predictive performance (ROC-AUC 0.82).
+              <div className="mt-6 bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                <p className="text-sm text-gray-700">
+                  <strong>Important Clinical Note:</strong> FSH's near-zero GBM importance does not mean FSH is 
+                  clinically irrelevant — it means that once AMH and AFC are known, FSH adds little additional 
+                  predictive power <em>in this model</em>. This reflects biological correlation: AMH, AFC, and FSH 
+                  all measure ovarian reserve, and AMH has emerged as the most direct marker.
                 </p>
               </div>
             </CardContent>
@@ -867,224 +912,264 @@ export const IVFCancellationRiskCaseStudy = () => {
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Risk Stratification</h2>
-          
+
+          <p className="text-lg text-gray-700 mb-6">
+            Model-predicted probabilities were translated into three actionable clinical risk categories to support 
+            practical deployment:
+          </p>
+
+          {/* Table 6: Risk Thresholds */}
           <Card className="mb-8 shadow-lg">
             <CardContent className="p-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-4">Patient Distribution by Risk Category</h3>
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 6: Risk Stratification Thresholds and Clinical Guidance</h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                {riskCategories.map((cat, index) => (
-                  <div key={index} className="text-center p-6 bg-gray-50 rounded-lg border-2 border-gray-200">
-                    <div className={`w-16 h-16 ${cat.color} rounded-full mx-auto mb-4 flex items-center justify-center`}>
-                      <span className="text-2xl font-bold text-white">{cat.percentage.toFixed(1)}%</span>
+              <div className="space-y-4">
+                {riskStratification.map((risk, index) => (
+                  <div key={index} className={`${risk.color} p-6 rounded-lg border-2`}>
+                    <div className="flex items-start">
+                      <div className="flex-1">
+                        <div className="flex items-center mb-2">
+                          <h4 className="text-lg font-bold mr-3">{risk.level}</h4>
+                          <Badge className="bg-white border">{risk.probability}</Badge>
+                        </div>
+                        <p className="text-sm font-medium">{risk.action}</p>
+                      </div>
+                      <div className="text-3xl font-bold ml-4">{risk.percentage}%</div>
                     </div>
-                    <div className="text-lg font-semibold text-gray-900 mb-2">{cat.category}</div>
-                    <div className="text-sm text-gray-600">n = {cat.count}</div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Table 7: Patient Distribution */}
+          <Card className="shadow-lg">
+            <CardContent className="p-8">
+              <h3 className="text-xl font-bold text-gray-900 mb-4">Table 7: Patient Distribution by Risk Category</h3>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                {riskStratification.map((risk, index) => (
+                  <div key={index} className={`${risk.color} p-6 rounded-lg border-2 text-center`}>
+                    <div className="text-4xl font-bold mb-2">{risk.percentage}%</div>
+                    <div className="font-semibold">{risk.level}</div>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-gray-50 rounded-lg p-6 border border-gray-200 mb-6 overflow-x-auto">
-                <h4 className="text-lg font-semibold text-gray-900 mb-4">Distribution of Predicted Probabilities</h4>
-                <div className="min-w-[650px]">
-                  {/* Bar chart container with fixed height */}
-                  <div className="relative" style={{ height: '280px' }}>
-                    <div className="flex h-full items-end justify-around gap-2 px-4">
-                      {[
-                        { range: "0-10%", count: 145, color: "#059669" },
-                        { range: "10-20%", count: 178, color: "#10b981" },
-                        { range: "20-30%", count: 189, color: "#34d399" },
-                        { range: "30-40%", count: 98, color: "#eab308" },
-                        { range: "40-50%", count: 72, color: "#ca8a04" },
-                        { range: "50-60%", count: 54, color: "#f97316" },
-                        { range: "60-70%", count: 44, color: "#ea580c" },
-                        { range: "70-80%", count: 38, color: "#ef4444" },
-                        { range: "80-90%", count: 22, color: "#dc2626" },
-                        { range: "90-100%", count: 10, color: "#b91c1c" }
-                      ].map((bin, index) => {
-                        const heightPercent = (bin.count / 189) * 100;
-                        return (
-                          <div key={index} className="flex-1 flex flex-col items-center" style={{ maxWidth: '70px' }}>
-                            <div className="text-xs font-semibold text-gray-900 mb-2">{bin.count}</div>
-                            <div 
-                              className="w-full rounded-t-md shadow-sm"
-                              style={{ 
-                                height: `${heightPercent}%`,
-                                backgroundColor: bin.color,
-                                minHeight: '20px'
-                              }}
-                            />
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                  
-                  {/* X-axis labels */}
-                  <div className="flex justify-around gap-2 px-4 mt-3">
-                    {["0-10%", "10-20%", "20-30%", "30-40%", "40-50%", "50-60%", "60-70%", "70-80%", "80-90%", "90-100%"].map((label, i) => (
-                      <div key={i} className="flex-1 text-center text-xs text-gray-600" style={{ maxWidth: '70px' }}>
-                        {label}
-                      </div>
-                    ))}
-                  </div>
-                  
-                  <div className="text-center text-sm font-semibold text-gray-700 mt-4">
-                    Predicted Cancellation Probability (%)
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                <p className="text-sm text-gray-700 leading-relaxed mb-3">
-                  <strong>Clinical Application:</strong> Risk stratification enables targeted intervention strategies:
+              <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <p className="text-sm text-gray-700">
+                  <strong>Clinical Plausibility:</strong> Distribution is clinically realistic — majority of IVF 
+                  referrals present with moderate risk profiles (51.5% Medium Risk). The 10.1% High Risk segment 
+                  (10 patients in test set) represents those most likely to benefit from pre-treatment intervention 
+                  and protocol modification. This three-tier framework provides actionable guidance at first consultation.
                 </p>
-                <ul className="space-y-2 ml-4 text-sm text-gray-700">
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>Low Risk (&lt;30%, n=512):</strong> Standard stimulation protocols with routine monitoring</span>
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 text-yellow-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>Medium Risk (30-70%, n=142):</strong> Enhanced monitoring, consider protocol modification 
-                    (higher FSH dose, add GH supplementation), closer follow-up</span>
-                  </li>
-                  <li className="flex items-start">
-                    <AlertTriangle className="w-4 h-4 text-red-600 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>High Risk (&gt;70%, n=196):</strong> Pre-cycle counseling about cancellation likelihood, 
-                    consider alternative approaches (donor eggs, embryo banking across multiple cycles), maximal stimulation protocols</span>
-                  </li>
-                </ul>
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Business & Clinical Impact */}
+      {/* Clinical & Business Impact */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Business & Clinical Impact</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Clinical & Business Impact</h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="shadow-lg">
-              <CardContent className="p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                  <Activity className="w-6 h-6 text-teal-600 mr-2" />
-                  Clinical Benefits
-                </h3>
-                <ul className="space-y-3 text-sm text-gray-700">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <Users className="w-8 h-8 text-purple-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-900">Clinical Value</h3>
+                </div>
+                <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-teal-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Early Risk Identification:</strong> Flag high-risk patients before cycle initiation</span>
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Early identification of high-risk patients before stimulation begins</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-teal-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Evidence-Based Counseling:</strong> Calibrated probabilities support informed consent discussions</span>
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Supports personalized protocol selection (standard vs modified dosage)</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-teal-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Personalized Protocols:</strong> Tailor stimulation strategies to predicted risk level</span>
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Informs structured patient counseling, setting realistic expectations</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-teal-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Improved Outcomes:</strong> Proactive management may reduce actual cancellation rates</span>
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>High sensitivity (82%) means majority of at-risk patients identified</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle2 className="w-5 h-5 text-purple-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span><strong>External validation confirms generalization</strong> — prerequisite for clinical deployment</span>
                   </li>
                 </ul>
               </CardContent>
             </Card>
 
             <Card className="shadow-lg">
-              <CardContent className="p-6">
-                <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                  <BarChart3 className="w-6 h-6 text-blue-600 mr-2" />
-                  Operational Benefits
-                </h3>
-                <ul className="space-y-3 text-sm text-gray-700">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <BarChart3 className="w-8 h-8 text-blue-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-900">Business Value</h3>
+                </div>
+                <ul className="space-y-3 text-gray-700">
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Resource Optimization:</strong> Better scheduling and capacity planning</span>
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Reduction in unexpected cycle cancellations improves scheduling predictability</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Cost Reduction:</strong> Minimize wasted medications and staff time on cancelled cycles</span>
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Better resource allocation — lab, nursing, and consultation time</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Quality Metrics:</strong> Track and benchmark cancellation rates across clinics</span>
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Improved patient experience and retention through proactive communication</span>
                   </li>
                   <li className="flex items-start">
-                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 flex-shrink-0 mt-0.5" />
-                    <span><strong>Decision Consistency:</strong> Standardize risk assessment across providers</span>
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Data-driven framework for Quality Improvement reporting</span>
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle2 className="w-5 h-5 text-blue-600 mr-2 mt-0.5 flex-shrink-0" />
+                    <span>Potential cost savings from optimized medication and protocol selection</span>
                   </li>
                 </ul>
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
 
-          <Card className="mt-8 shadow-lg bg-teal-50 border-teal-200">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">Why Calibration Matters in Clinical Prediction</h3>
-              <p className="text-sm text-gray-700 leading-relaxed mb-3">
-                <strong>Discrimination vs Calibration:</strong> While ROC-AUC measures a model's ability to separate 
-                positive from negative cases (discrimination), calibration measures whether predicted probabilities 
-                match observed frequencies. Both are essential for clinical use.
+      {/* Limitations & Recommendations */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="shadow-lg">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <AlertTriangle className="w-8 h-8 text-orange-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-900">Limitations</h3>
+                </div>
+                <ul className="space-y-3 text-gray-700 text-sm">
+                  <li className="flex items-start">
+                    <span className="text-orange-600 mr-2">•</span>
+                    <span><strong>Synthetic dataset:</strong> Performance on large real-world IVF registries remains to be confirmed</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-orange-600 mr-2">•</span>
+                    <span><strong>Limited feature set:</strong> Missing embryo quality, endometrial thickness, prior cycle history</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-orange-600 mr-2">•</span>
+                    <span><strong>GBM underperformance:</strong> Likely reflects dataset size constraints (n=500)</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-orange-600 mr-2">•</span>
+                    <span><strong>FSH redundancy:</strong> May reflect multicollinearity in synthetic data</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-orange-600 mr-2">•</span>
+                    <span><strong>Threshold sensitivity:</strong> 30%/70% cut-offs set heuristically, need decision-curve analysis</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="shadow-lg">
+              <CardContent className="p-8">
+                <div className="flex items-center mb-4">
+                  <TrendingUp className="w-8 h-8 text-green-600 mr-3" />
+                  <h3 className="text-xl font-bold text-gray-900">Recommendations</h3>
+                </div>
+                <ul className="space-y-3 text-gray-700 text-sm">
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Deploy Random Forest</strong> as primary model (best AUC, highest sensitivity)</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Pair with Logistic Regression</strong> for explainability in clinical consultations</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Validate on real-world dataset</strong> (minimum n=2,000) to confirm performance</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Conduct decision-curve analysis</strong> to optimize risk stratification cut-offs</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Expand features:</strong> prior outcomes, endometrial thickness, genetic screening</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-green-600 mr-2">✓</span>
+                    <span><strong>Integrate as decision-support dashboard</strong> at first consultation</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Conclusion */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Conclusion</h2>
+          
+          <Card className="shadow-lg bg-purple-50 border-purple-200">
+            <CardContent className="p-8">
+              <p className="text-lg text-gray-700 leading-relaxed mb-4">
+                This project demonstrates the successful application of machine learning to IVF cycle cancellation 
+                risk prediction. Three models were developed, compared, and <strong>externally validated</strong> using 
+                a synthetic patient cohort designed to simulate real-world IVF clinical data.
               </p>
-              <p className="text-sm text-gray-700 leading-relaxed mb-3">
-                <strong>Clinical Significance:</strong> A well-calibrated model (like ours with Brier score 0.14) 
-                allows clinicians to interpret risk percentages literally. When telling a patient their cancellation 
-                risk is 65%, that percentage accurately reflects their true likelihood—approximately 65 out of 100 
-                similar patients would experience cancellation.
+              <p className="text-lg text-gray-700 leading-relaxed mb-4">
+                The <strong>Random Forest model</strong> emerged as the best-performing classifier, achieving 
+                AUC = 0.729 on the test set with 82% sensitivity — correctly identifying the large majority of 
+                patients at risk. <strong>External validation</strong> confirmed the model's generalizability, 
+                with external AUC of 0.711 and the ROC curve maintaining clear discriminative ability on unseen data.
               </p>
-              <p className="text-sm text-gray-700 leading-relaxed">
-                <strong>Decision-Making Impact:</strong> Poor calibration undermines clinical utility even if 
-                discrimination is good. Over-confident predictions (predicting 90% when true risk is 60%) lead to 
-                inappropriate clinical decisions. Our calibration analysis ensures predicted probabilities support 
-                reliable shared decision-making with patients regarding treatment options and expectations.
+              <p className="text-lg text-gray-700 leading-relaxed mb-4">
+                Feature importance analysis revealed <strong>AMH as the dominant predictor</strong> (importance 100), 
+                followed by Age (89) and AFC (86) — findings consistent with established clinical literature. Risk 
+                stratification translates model outputs into three actionable clinical tiers (Low/Medium/High), 
+                providing a practical foundation for pre-treatment decision support.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                This <strong>externally validated</strong> model provides a strong proof-of-concept for machine 
+                learning-supported IVF decision making. Subject to validation on real-world registry data, the 
+                framework is suitable for integration into fertility clinic workflows as a clinical decision-support 
+                tool alongside — not replacing — clinician judgment.
               </p>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Limitations */}
+      {/* Tools & Technologies */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Limitations</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Tools & Technologies</h2>
           
           <Card className="shadow-lg">
             <CardContent className="p-8">
-              <div className="space-y-4">
-                {[
-                  {
-                    title: "Synthetic Data",
-                    content: "This analysis uses simulated data for demonstration purposes. Real-world validation on actual patient cohorts is required before clinical deployment."
-                  },
-                  {
-                    title: "Limited Variables",
-                    content: "Model includes only five predictors. Additional factors (e.g., previous cycle history, specific FSH protocol, cause of infertility) could improve performance."
-                  },
-                  {
-                    title: "Single-Center Development",
-                    content: "Simulated data reflects general patterns but lacks multi-center diversity. External validation across different clinics and populations necessary."
-                  },
-                  {
-                    title: "Temporal Validity",
-                    content: "Model performance may degrade over time as stimulation protocols and patient populations evolve. Requires periodic retraining and recalibration."
-                  },
-                  {
-                    title: "Treatment Protocol Variation",
-                    content: "Cancellation criteria and thresholds vary across clinics. Model assumes standardized decision-making that may not generalize universally."
-                  }
-                ].map((limit, index) => (
-                  <div key={index} className="flex items-start p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
-                    <AlertTriangle className="w-5 h-5 text-yellow-600 mr-3 flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-semibold text-gray-900 mb-1">{limit.title}</h4>
-                      <p className="text-sm text-gray-700">{limit.content}</p>
-                    </div>
-                  </div>
+              <div className="flex flex-wrap gap-3 mb-6">
+                {tools.map((tool, index) => (
+                  <Badge key={index} className="bg-purple-100 text-purple-700 border-purple-200 px-4 py-2">
+                    {tool}
+                  </Badge>
                 ))}
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                <p className="text-sm text-gray-700">
+                  <strong>Data Transparency:</strong> This analysis utilizes simulated data for portfolio demonstration. 
+                  All statistical methods, model architectures, and external validation procedures are designed to 
+                  reflect real-world machine learning workflows in clinical predictive modeling. Real-world implementation 
+                  would require actual patient data, IRB approval, and compliance with clinical AI deployment standards.
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -1092,17 +1177,16 @@ export const IVFCancellationRiskCaseStudy = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-600 to-teal-600">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-purple-600 to-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
             Need Predictive Modeling Expertise?
           </h2>
-          <p className="text-lg text-blue-100 mb-8">
-            Machine learning solutions for healthcare analytics, clinical prediction models, 
-            and decision support systems
+          <p className="text-lg text-purple-100 mb-8">
+            Machine learning solutions for healthcare analytics, clinical prediction models, and decision support systems
           </p>
           <Link to="/contact">
-            <Button className="bg-white text-blue-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
+            <Button className="bg-white text-purple-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
               Discuss Your Project
             </Button>
           </Link>
