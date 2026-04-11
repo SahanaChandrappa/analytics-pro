@@ -159,27 +159,34 @@ export const caseStudies = [
   {
     id: 6,
     slug: "ivf-cancellation-risk",
-    title: "IVF Cycle Cancellation Risk Analysis",
+    title: "IVF Cycle Cancellation Risk Prediction Using Machine Learning",
     category: "Predictive Modeling & Clinical Decision Support",
-    description: "Machine learning model to predict IVF cycle cancellation risk for early intervention and improved clinical outcomes.",
+    description: "Development and validation of interpretable machine learning models to predict IVF cycle cancellation risk from pre-treatment clinical characteristics.",
     image: "https://images.unsplash.com/photo-1738778344503-f6e0df318895?w=800&q=80",
-    overview: "Development of a predictive risk model for IVF cycle cancellations using clinical parameters. Employs logistic regression, random forest, and gradient boosting with calibration analysis and SHAP explainability to support clinical decision-making.",
-    methodology: "Supervised machine learning with cross-validation, SMOTE for class imbalance, and comprehensive model evaluation including discrimination, calibration, and feature importance analysis.",
-    sampleSize: "850 simulated treatment cycles",
-    duration: "24 months retrospective analysis",
+    overview: "Comprehensive machine learning pipeline employing Logistic Regression, Random Forest, and Gradient Boosting with SHAP explainability, calibration analysis, and external validation on 200 independent patients to predict IVF cycle cancellation risk.",
+    methodology: "Supervised machine learning with 5-fold cross-validation, SMOTE for class imbalance, comprehensive model evaluation including discrimination (ROC-AUC), calibration (Hosmer-Lemeshow, Brier score), SHAP-based interpretation, and external validation. Random Forest selected as optimal model (AUC=0.729 internal, 0.711 external).",
+    sampleSize: "500 training patients + 200 external validation cohort (synthetic dataset)",
+    duration: "Retrospective analysis with external validation",
     statisticalTests: [
-      "Logistic Regression",
-      "Random Forest Classifier",
-      "Gradient Boosting Machine",
-      "ROC-AUC Analysis",
-      "Calibration Curves",
-      "SHAP Explainability"
+      "Logistic Regression with Odds Ratios",
+      "Random Forest Classifier (mtry tuning)",
+      "Gradient Boosting Machine (GBM)",
+      "ROC-AUC Analysis with Bootstrap CI",
+      "SHAP Feature Importance & Individual Explanations",
+      "Calibration Curves (val.prob)",
+      "Hosmer-Lemeshow Goodness-of-Fit",
+      "Brier Score",
+      "External Validation",
+      "SMOTE Sensitivity Analysis",
+      "Feature Ablation Testing"
     ],
     keyFindings: [
-      "Gradient Boosting achieved ROC-AUC of 0.82, indicating strong discriminative performance",
-      "AMH emerged as strongest predictor (SHAP importance: 0.38), followed by AFC (0.29)",
-      "Model well-calibrated (Brier score: 0.14), suitable for risk probability interpretation",
-      "Risk stratification identified 23% of cycles as high-risk (>70% cancellation probability)"
+      "Random Forest achieved best performance (AUC=0.729 internal, 0.711 external, sensitivity=0.821), outperforming Logistic Regression and GBM",
+      "AMH emerged as strongest predictor across all models and SHAP analysis, with low AMH (<1.0 ng/mL) dramatically increasing cancellation risk",
+      "SHAP values provided patient-level explanations, enabling clinician-facing communication ('Your AMH of 0.4 added +0.22 to risk score')",
+      "External validation showed minimal performance drop (0.729→0.711 AUC), confirming model generalizability to independent patient cohorts",
+      "GBM underperformed on this dataset (n=500), demonstrating that model selection is data-dependent and simpler models can outperform complex ones on smaller datasets",
+      "Risk stratification identified 10.1% of cycles as high-risk (>70% cancellation probability), enabling targeted protocol modifications"
     ]
   },
   {
