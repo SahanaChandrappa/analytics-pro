@@ -76,7 +76,7 @@ export const About = () => {
         "Thesis and research methodology support",
         "Statistical modeling and interpretation"
       ],
-      bio: "She works closely with healthcare professionals and researchers to ensure data is analyzed accurately and insights are presented clearly for decision-making and publication."
+      bio: "He works closely with healthcare professionals and researchers to ensure data is analyzed accurately and insights are presented clearly for decision-making and publication."
     }
   ];
 
