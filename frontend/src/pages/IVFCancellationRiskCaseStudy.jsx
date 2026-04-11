@@ -268,7 +268,7 @@ export const IVFCancellationRiskCaseStudy = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50 to-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50 to-slate-100 pt-16 md:pt-20">
       {/* Header */}
       <div className="bg-gradient-to-r from-purple-600 via-blue-600 to-cyan-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
