@@ -25,33 +25,33 @@ export const CaseStudies = () => {
 
       {/* Case Studies Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {caseStudies.map((study) => (
               <Card
                 key={study.id}
-                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group"
+                className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group flex flex-col"
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-56 overflow-hidden">
                   <img
                     src={study.image}
                     alt={study.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-4 left-4">
-                    <Badge className="bg-blue-600 text-white">
+                    <Badge className="bg-blue-600 text-white text-xs px-3 py-1">
                       {study.category}
                     </Badge>
                   </div>
                 </div>
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
+                <CardContent className="p-6 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 leading-snug">
                     {study.title}
                   </h3>
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-gray-600 mb-4 flex-1 line-clamp-3">
                     {study.description}
                   </p>
-                  <Link to={`/case-studies/${study.slug}`}>
+                  <Link to={`/case-studies/${study.slug}`} className="mt-auto">
                     <button className="flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-300">
                       <span>View Details</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -60,31 +60,6 @@ export const CaseStudies = () => {
                 </CardContent>
               </Card>
             ))}
-          </div>
-
-          {/* Placeholder Info */}
-          <div className="mt-16">
-            <Card className="border-2 border-dashed border-blue-300 bg-blue-50">
-              <CardContent className="p-8 text-center">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">
-                  Add Your Research Studies
-                </h3>
-                <p className="text-gray-700 max-w-2xl mx-auto mb-4">
-                  These are placeholder case studies with structured templates. Click "View Details" 
-                  to see the comprehensive layout where you can add:
-                </p>
-                <ul className="text-left max-w-xl mx-auto space-y-2 text-gray-700 mb-6">
-                  <li>• Detailed methodology and study design</li>
-                  <li>• Statistical tests and analysis procedures</li>
-                  <li>• Results tables with descriptive and inferential statistics</li>
-                  <li>• Data visualizations (charts, graphs, plots)</li>
-                  <li>• Key findings and clinical implications</li>
-                </ul>
-                <p className="text-sm text-gray-600 italic">
-                  Each case study page has designated placeholder sections ready for your content
-                </p>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>
