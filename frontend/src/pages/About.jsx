@@ -56,7 +56,7 @@ export const About = () => {
   const teamMembers = [
     {
       name: "Sahana Chandrappa",
-      title: "Biostatistician – Reproductive & IVF Analytics",
+      title: "Biostatistician – Reproductive & IVF Clinical Research Analytics",
       description: "Specializing in reproductive health and fertility research, with extensive clinical research experience working with IVF data and research teams in fertility hospital settings.",
       focus: [
         "IVF outcome analysis and prediction",
