@@ -1216,20 +1216,6 @@ export const IVFDashboardCaseStudy = () => {
         </div>
       </section>
 
-      {/* Disclaimer */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-yellow-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white border-l-4 border-yellow-400 rounded-lg p-6 shadow-sm">
-            <p className="text-gray-700 leading-relaxed">
-              <strong>Disclaimer:</strong> This project uses simulated data and is created for portfolio 
-              demonstration purposes only. All clinical data, performance metrics, and outcomes shown are 
-              synthetic and do not represent actual patient information or real clinical results. The dashboard 
-              showcases analytical capabilities and domain expertise in healthcare analytics.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-600 to-blue-600">
         <div className="max-w-4xl mx-auto text-center">
