@@ -1,6 +1,6 @@
 import React, { useRef, useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3, Download, FileDown, FileSpreadsheet, FileImage, Filter } from 'lucide-react';
+import { ArrowLeft, TrendingUp, Users, Activity, Calendar, CheckCircle2, BarChart3, Download, FileDown, FileSpreadsheet, FileImage, Filter, AlertCircle } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -506,6 +506,19 @@ export const IVFDashboardCaseStudy = () => {
               </span>
             ))}
           </div>
+
+          {/* Simulated Data Disclaimer */}
+          <div className="mt-6 bg-yellow-500/20 border border-yellow-300/30 rounded-lg p-4 backdrop-blur-sm">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="h-5 w-5 text-yellow-700 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm text-yellow-900 font-medium">Simulated Data for Demonstration</p>
+                <p className="text-xs text-yellow-800 mt-1">
+                  All clinical data, performance metrics, and outcomes shown are synthetic and created for portfolio demonstration purposes.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -593,12 +606,6 @@ export const IVFDashboardCaseStudy = () => {
                 ))}
               </div>
 
-              <div className="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
-                <p className="text-sm text-gray-700">
-                  <strong>Note:</strong> All data is simulated for demonstration purposes and does not 
-                  represent actual patient information.
-                </p>
-              </div>
             </CardContent>
           </Card>
         </div>

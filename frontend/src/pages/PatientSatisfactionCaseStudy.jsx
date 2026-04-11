@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, FileText, BarChart3 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, TrendingUp, Users, Activity, FileText, BarChart3, AlertCircle } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Button } from '../components/ui/button';
@@ -137,6 +137,19 @@ export const PatientSatisfactionCaseStudy = () => {
               </span>
             ))}
           </div>
+
+          {/* Simulated Data Disclaimer */}
+          <div className="mt-6 bg-yellow-500/20 border border-yellow-300/30 rounded-lg p-4 backdrop-blur-sm">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="h-5 w-5 text-yellow-700 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm text-yellow-900 font-medium">Simulated Data for Demonstration</p>
+                <p className="text-xs text-yellow-800 mt-1">
+                  All patient satisfaction data and statistical results are synthetically generated for portfolio demonstration purposes.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -235,15 +248,6 @@ export const PatientSatisfactionCaseStudy = () => {
                     <p className="text-sm text-gray-600">{item.vars}</p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
-                <p className="text-sm text-gray-700">
-                  <strong>Note:</strong> All data is simulated for demonstration purposes. The dataset 
-                  incorporates realistic relationships: higher waiting times correlate with lower satisfaction, 
-                  better communication predicts higher satisfaction, and complaint flags cluster among 
-                  dissatisfied respondents.
-                </p>
               </div>
             </CardContent>
           </Card>
@@ -971,21 +975,6 @@ export const PatientSatisfactionCaseStudy = () => {
                 {tool}
               </span>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-yellow-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white border-l-4 border-yellow-400 rounded-lg p-6 shadow-sm">
-            <p className="text-gray-700 leading-relaxed">
-              <strong>Disclaimer:</strong> This case study uses simulated patient satisfaction data created 
-              for portfolio demonstration purposes only. All statistical results, correlations, and findings 
-              are based on synthetic data designed to reflect realistic healthcare survey patterns. No actual 
-              patient information or real hospital data was used. The analysis demonstrates biostatistical 
-              methodology applicable to genuine healthcare quality research.
-            </p>
           </div>
         </div>
       </section>
