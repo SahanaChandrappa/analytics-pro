@@ -57,14 +57,14 @@ export const About = () => {
     {
       name: "Sahana Chandrappa",
       title: "Biostatistician – Reproductive & IVF Analytics",
-      description: "Specializing in reproductive health and fertility research, with hands-on experience in fertility hospital settings.",
+      description: "Specializing in reproductive health and fertility research, with extensive clinical research experience working with IVF data and research teams in fertility hospital settings.",
       focus: [
         "IVF outcome analysis and prediction",
+        "Clinical research in reproductive medicine",
         "Treatment effectiveness evaluation",
-        "Clinical data interpretation",
-        "Performance optimization for fertility clinics"
+        "Clinical data interpretation and research methodology"
       ],
-      bio: "With a strong understanding of IVF workflows and patient-level data, she translates complex statistical findings into actionable insights that support clinicians in improving success rates and patient outcomes."
+      bio: "With strong expertise in clinical research and hands-on experience working with IVF data in research teams, she translates complex statistical findings into actionable insights that support clinicians and researchers in improving success rates, advancing fertility research, and optimizing patient outcomes."
     },
     {
       name: "Naveen Kumar",
