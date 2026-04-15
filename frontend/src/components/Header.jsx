@@ -40,20 +40,53 @@ export const Header = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
             <div className="relative">
-              {/* Zen Circle with Analytics Symbol */}
-              <div className="w-12 h-12 rounded-full border-3 border-blue-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-gradient-to-br from-blue-50 to-cyan-50">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M3 17L7 13L11 17L17 11L21 15" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  <circle cx="12" cy="12" r="10" stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="2 2" opacity="0.5"/>
-                </svg>
-              </div>
+              {/* Premium Zen Circle with Data Nodes */}
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-300 group-hover:scale-105">
+                {/* Main Enso Circle with gradient */}
+                <defs>
+                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style={{stopColor: '#1e3a5f', stopOpacity: 1}} />
+                    <stop offset="100%" style={{stopColor: '#14b8a6', stopOpacity: 1}} />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+                    <feMerge>
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                
+                {/* Zen Enso Circle - incomplete for zen philosophy */}
+                <path 
+                  d="M 8 24 A 16 16 0 1 1 40 24 A 16 16 0 0 1 35 36" 
+                  stroke="url(#logoGradient)" 
+                  strokeWidth="3" 
+                  strokeLinecap="round"
+                  fill="none"
+                  className="transition-all duration-500 group-hover:stroke-[3.5]"
+                />
+                
+                {/* Data Flow Nodes - positioned along circle */}
+                <circle cx="24" cy="8" r="2.5" fill="#1e3a5f" className="animate-pulse" style={{animationDuration: '3s'}}/>
+                <circle cx="40" cy="24" r="2.5" fill="#0891b2" className="animate-pulse" style={{animationDuration: '3.5s', animationDelay: '0.5s'}}/>
+                <circle cx="35" cy="36" r="2.5" fill="#14b8a6" className="animate-pulse" style={{animationDuration: '4s', animationDelay: '1s'}}/>
+                <circle cx="12" cy="35" r="2.5" fill="#0891b2" className="animate-pulse" style={{animationDuration: '3.2s', animationDelay: '1.5s'}}/>
+                <circle cx="8" cy="24" r="2.5" fill="#1e3a5f" className="animate-pulse" style={{animationDuration: '3.8s', animationDelay: '2s'}}/>
+                
+                {/* Connecting lines - subtle data flow */}
+                <path d="M 24 8 L 40 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                <path d="M 40 24 L 35 36" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                <path d="M 35 36 L 12 35" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                <path d="M 12 35 L 8 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+              </svg>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-bold text-gray-900 leading-tight">
+              <span className="text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
                 StatZen Analytics
               </span>
-              <span className="text-xs text-blue-600 font-medium">
-                Statistical Clarity
+              <span className="text-xs font-medium tracking-wide" style={{color: '#14b8a6', letterSpacing: '0.05em'}}>
+                STATISTICAL CLARITY
               </span>
             </div>
           </Link>

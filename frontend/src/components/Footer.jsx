@@ -13,19 +13,44 @@ export const Footer = () => {
           <div>
             <div className="flex items-center space-x-3 mb-4">
               <div className="relative">
-                <div className="w-12 h-12 rounded-full border-3 border-blue-500 flex items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-50">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 17L7 13L11 17L17 11L21 15" stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    <circle cx="12" cy="12" r="10" stroke="#06b6d4" strokeWidth="1.5" strokeDasharray="2 2" opacity="0.5"/>
-                  </svg>
-                </div>
+                {/* Premium Zen Circle with Data Nodes - Footer Version */}
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="logoGradientFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" style={{stopColor: '#1e3a5f', stopOpacity: 1}} />
+                      <stop offset="100%" style={{stopColor: '#14b8a6', stopOpacity: 1}} />
+                    </linearGradient>
+                  </defs>
+                  
+                  {/* Zen Enso Circle */}
+                  <path 
+                    d="M 8 24 A 16 16 0 1 1 40 24 A 16 16 0 0 1 35 36" 
+                    stroke="url(#logoGradientFooter)" 
+                    strokeWidth="3" 
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  
+                  {/* Data Flow Nodes */}
+                  <circle cx="24" cy="8" r="2.5" fill="#14b8a6"/>
+                  <circle cx="40" cy="24" r="2.5" fill="#0891b2"/>
+                  <circle cx="35" cy="36" r="2.5" fill="#14b8a6"/>
+                  <circle cx="12" cy="35" r="2.5" fill="#0891b2"/>
+                  <circle cx="8" cy="24" r="2.5" fill="#14b8a6"/>
+                  
+                  {/* Connecting lines */}
+                  <path d="M 24 8 L 40 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                  <path d="M 40 24 L 35 36" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                  <path d="M 35 36 L 12 35" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                  <path d="M 12 35 L 8 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
+                </svg>
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-bold text-white">
+                <span className="text-xl font-bold text-white tracking-tight">
                   StatZen Analytics
                 </span>
-                <span className="text-xs text-blue-300 font-medium">
-                  Statistical Clarity
+                <span className="text-xs font-medium tracking-wide text-teal-300" style={{letterSpacing: '0.05em'}}>
+                  STATISTICAL CLARITY
                 </span>
               </div>
             </div>
