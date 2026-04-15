@@ -11,13 +11,23 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">SC</span>
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="relative">
+                <div className="w-12 h-12 rounded-full border-3 border-blue-500 flex items-center justify-center bg-gradient-to-br from-blue-50 to-cyan-50">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 17L7 13L11 17L17 11L21 15" stroke="#3b82f6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="12" r="10" stroke="#06b6d4" strokeWidth="1.5" strokeDasharray="2 2" opacity="0.5"/>
+                  </svg>
+                </div>
               </div>
-              <span className="text-xl font-bold text-white">
-                StatConsult
-              </span>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-white">
+                  StatZen Analytics
+                </span>
+                <span className="text-xs text-blue-300 font-medium">
+                  Statistical Clarity
+                </span>
+              </div>
             </div>
             <p className="text-sm text-gray-400">
               Professional statistical consulting services for healthcare and academic research, specializing in IVF research analysis.
@@ -81,7 +91,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start space-x-3">
                 <Mail className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
-                <span className="text-sm">info@statconsult.com</span>
+                <span className="text-sm">statconsultsahana@gmail.com</span>
               </li>
               <li className="flex items-start space-x-3">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
@@ -115,7 +125,7 @@ export const Footer = () => {
         <div className="mt-8 pt-8 border-t border-gray-800">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm text-gray-400">
-              © {currentYear} StatConsult. All rights reserved.
+              © {currentYear} StatZen Analytics. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <Link

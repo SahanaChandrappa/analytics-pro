@@ -38,13 +38,24 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <span className="text-white font-bold text-xl">SC</span>
+          <Link to="/" className="flex items-center space-x-3 group">
+            <div className="relative">
+              {/* Zen Circle with Analytics Symbol */}
+              <div className="w-12 h-12 rounded-full border-3 border-blue-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 bg-gradient-to-br from-blue-50 to-cyan-50">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 17L7 13L11 17L17 11L21 15" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="12" cy="12" r="10" stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="2 2" opacity="0.5"/>
+                </svg>
+              </div>
             </div>
-            <span className="text-xl font-bold text-gray-900">
-              StatConsult
-            </span>
+            <div className="flex flex-col">
+              <span className="text-xl font-bold text-gray-900 leading-tight">
+                StatZen Analytics
+              </span>
+              <span className="text-xs text-blue-600 font-medium">
+                Statistical Clarity
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

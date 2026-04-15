@@ -82,7 +82,7 @@ export const Privacy = () => {
             Data Privacy & Security Commitment
           </h1>
           <p className="text-lg md:text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
-            At <strong>StatConsult</strong>, we understand the sensitivity of clinical and healthcare data. 
+            At <strong>StatZen Analytics</strong>, we understand the sensitivity of clinical and healthcare data. 
             We are committed to maintaining the highest standards of data privacy, confidentiality, 
             and security in all our services.
           </p>
@@ -411,7 +411,7 @@ export const Privacy = () => {
       <section className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm text-gray-600">
-            Last Updated: April 2026 | This privacy policy is reviewed and updated regularly to ensure compliance with evolving regulations
+            Last Updated: April 2026 | StatZen Analytics reviews and updates this privacy policy regularly to ensure compliance with evolving regulations
           </p>
         </div>
       </section>
