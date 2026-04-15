@@ -49,8 +49,8 @@ export const Footer = () => {
                 <span className="text-xl font-bold text-white tracking-tight">
                   StatZen Analytics
                 </span>
-                <span className="text-xs font-medium tracking-wide text-teal-300" style={{letterSpacing: '0.05em'}}>
-                  STATISTICAL CLARITY
+                <span className="text-[10px] font-medium tracking-wide uppercase text-teal-300" style={{letterSpacing: '0.08em'}}>
+                  Transforming Data into Clinical Insight
                 </span>
               </div>
             </div>

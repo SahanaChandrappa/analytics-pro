@@ -85,8 +85,8 @@ export const Header = () => {
               <span className="text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
                 StatZen Analytics
               </span>
-              <span className="text-xs font-medium tracking-wide" style={{color: '#14b8a6', letterSpacing: '0.05em'}}>
-                STATISTICAL CLARITY
+              <span className="text-[10px] font-medium tracking-wide uppercase" style={{color: '#14b8a6', letterSpacing: '0.08em'}}>
+                Transforming Data into Clinical Insight
               </span>
             </div>
           </Link>
