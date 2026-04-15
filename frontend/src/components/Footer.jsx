@@ -118,18 +118,18 @@ export const Footer = () => {
               © {currentYear} StatConsult. All rights reserved.
             </p>
             <div className="flex space-x-6">
-              <a
-                href="#"
+              <Link
+                to="/privacy"
                 className="text-sm text-gray-400 hover:text-blue-400 transition-colors duration-300"
               >
                 Privacy Policy
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                to="/contact"
                 className="text-sm text-gray-400 hover:text-blue-400 transition-colors duration-300"
               >
-                Terms of Service
-              </a>
+                Contact
+              </Link>
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ import PatientSatisfactionCaseStudy from "./pages/PatientSatisfactionCaseStudy";
 import IVFCancellationRiskCaseStudy from "./pages/IVFCancellationRiskCaseStudy";
 import OncologySurvivalCaseStudy from "./pages/OncologySurvivalCaseStudy";
 import Contact from "./pages/Contact";
+import Privacy from "./pages/Privacy";
 import { Toaster } from "./components/ui/sonner";
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
           <Route path="/case-studies/oncology-survival-analysis" element={<OncologySurvivalCaseStudy />} />
           <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
         </Routes>
         <Footer />
         <Toaster />
