@@ -67,7 +67,7 @@ export const About = () => {
       bio: "With strong expertise in clinical research and hands-on experience working with IVF data in research teams, she translates complex statistical findings into actionable insights that support clinicians and researchers in improving success rates, advancing fertility research, and optimizing patient outcomes."
     },
     {
-      name: "Naveen Kumar",
+      name: "Naveenkumar R",
       title: "Biostatistician – Clinical & Research Analytics",
       description: "Experienced in healthcare data analysis across hospitals, oncology datasets, and academic research.",
       focus: [
@@ -293,11 +293,11 @@ export const About = () => {
                           style={{ objectPosition: 'center center' }}
                         />
                       </div>
-                    ) : member.name === "Naveen Kumar" ? (
+                    ) : member.name === "Naveenkumar R" ? (
                       <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-100">
                         <img 
                           src="/naveen-photo.jpg" 
-                          alt="Naveen Kumar" 
+                          alt="Naveenkumar R" 
                           className="w-full h-full object-cover"
                           style={{ objectPosition: 'center center' }}
                         />
