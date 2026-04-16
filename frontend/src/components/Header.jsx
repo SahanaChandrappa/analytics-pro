@@ -42,13 +42,13 @@ export const Header = () => {
             <img 
               src="/logo.png" 
               alt="StatZen Analytics Logo" 
-              className="h-24 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-12 md:h-16 w-auto transition-transform duration-300 group-hover:scale-105"
             />
             <div className="flex flex-col">
-              <span className="text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
+              <span className="text-lg md:text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
                 StatZen Analytics
               </span>
-              <span className="text-[10px] font-medium tracking-wide uppercase" style={{color: '#14b8a6', letterSpacing: '0.08em'}}>
+              <span className="text-[9px] md:text-[10px] font-medium tracking-wide uppercase" style={{color: '#14b8a6', letterSpacing: '0.08em'}}>
                 Transforming Data into Clinical Insight
               </span>
             </div>
