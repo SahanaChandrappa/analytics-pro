@@ -284,9 +284,19 @@ export const About = () => {
               <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
-                    <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <User className="w-10 h-10 text-blue-600" />
-                    </div>
+                    {member.name === "Sahana Chandrappa" ? (
+                      <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-100">
+                        <img 
+                          src="/sahana-photo.jpg" 
+                          alt="Sahana Chandrappa" 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <User className="w-10 h-10 text-blue-600" />
+                      </div>
+                    )}
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">
                       {member.name}
                     </h3>
