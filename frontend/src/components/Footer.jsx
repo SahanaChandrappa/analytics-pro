@@ -11,20 +11,12 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
-            <div className="flex items-center space-x-3 mb-4">
+            <div className="mb-4">
               <img 
                 src="/logo.png" 
-                alt="StatZen Analytics Logo" 
-                className="h-12 w-auto"
+                alt="StatZen Analytics - Transforming Data into Clinical Insight" 
+                className="h-14 w-auto"
               />
-              <div className="flex flex-col">
-                <span className="text-xl font-bold text-white tracking-tight">
-                  StatZen Analytics
-                </span>
-                <span className="text-[10px] font-medium tracking-wide uppercase text-teal-300" style={{letterSpacing: '0.08em'}}>
-                  Transforming Data into Clinical Insight
-                </span>
-              </div>
             </div>
             <p className="text-sm text-gray-400">
               Professional statistical consulting services for healthcare and academic research, specializing in IVF research analysis.
