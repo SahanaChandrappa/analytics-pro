@@ -293,6 +293,15 @@ export const About = () => {
                           style={{ objectPosition: 'center center' }}
                         />
                       </div>
+                    ) : member.name === "Naveen Kumar" ? (
+                      <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-100">
+                        <img 
+                          src="/naveen-photo.jpg" 
+                          alt="Naveen Kumar" 
+                          className="w-full h-full object-cover"
+                          style={{ objectPosition: 'center center' }}
+                        />
+                      </div>
                     ) : (
                       <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                         <User className="w-10 h-10 text-blue-600" />
