@@ -395,10 +395,10 @@ export const Privacy = () => {
           <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20 inline-block">
             <p className="text-lg mb-2">Email:</p>
             <a 
-              href="mailto:statconsultsahana@gmail.com" 
+              href="mailto:info@statzenanalytics.com" 
               className="text-2xl font-bold hover:text-blue-200 transition-colors"
             >
-              statconsultsahana@gmail.com
+              info@statzenanalytics.com
             </a>
           </div>
           <p className="text-blue-100 mt-6">
