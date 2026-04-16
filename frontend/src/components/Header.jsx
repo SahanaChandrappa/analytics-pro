@@ -42,7 +42,7 @@ export const Header = () => {
             <img 
               src="/logo.png" 
               alt="StatZen Analytics Logo" 
-              className="h-20 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-24 w-auto transition-transform duration-300 group-hover:scale-105"
             />
             <div className="flex flex-col">
               <span className="text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
