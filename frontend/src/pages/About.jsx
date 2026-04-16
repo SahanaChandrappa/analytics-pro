@@ -290,7 +290,7 @@ export const About = () => {
                           src="/sahana-photo.jpg" 
                           alt="Sahana Chandrappa" 
                           className="w-full h-full object-cover"
-                          style={{ objectPosition: 'center 35%' }}
+                          style={{ objectPosition: 'center center' }}
                         />
                       </div>
                     ) : (
