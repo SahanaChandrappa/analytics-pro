@@ -20,19 +20,21 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<Services />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
-          <Route path="/case-studies/ivf-performance-dashboard" element={<IVFDashboardCaseStudy />} />
-          <Route path="/case-studies/patient-satisfaction-analysis" element={<PatientSatisfactionCaseStudy />} />
-          <Route path="/case-studies/ivf-cancellation-risk" element={<IVFCancellationRiskCaseStudy />} />
-          <Route path="/case-studies/oncology-survival-analysis" element={<OncologySurvivalCaseStudy />} />
-          <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Privacy />} />
-        </Routes>
+        <div className="pt-32 md:pt-36">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="/case-studies/ivf-performance-dashboard" element={<IVFDashboardCaseStudy />} />
+            <Route path="/case-studies/patient-satisfaction-analysis" element={<PatientSatisfactionCaseStudy />} />
+            <Route path="/case-studies/ivf-cancellation-risk" element={<IVFCancellationRiskCaseStudy />} />
+            <Route path="/case-studies/oncology-survival-analysis" element={<OncologySurvivalCaseStudy />} />
+            <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+          </Routes>
+        </div>
         <Footer />
         <Toaster />
       </BrowserRouter>
