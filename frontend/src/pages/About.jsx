@@ -279,9 +279,9 @@ export const About = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
             {teamMembers.map((member, index) => (
-              <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <Card key={index} className="border-gray-200 hover:shadow-lg transition-shadow duration-300 w-full lg:w-[calc(50%-1rem)] max-w-lg">
                 <CardContent className="p-8">
                   <div className="text-center mb-6">
                     {member.name === "Sahana Chandrappa" ? (
