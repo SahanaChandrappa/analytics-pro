@@ -128,7 +128,7 @@ export const Contact = () => {
                           <p className="text-gray-600">+91 9535569056</p>
                         </div>
                         <p className="text-sm text-gray-500 mt-2">
-                          Mon-Fri, 9:00 AM - 6:00 PM EST
+                          Mon-Fri, 9:00 AM - 6:00 PM GST (UAE)
                         </p>
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export const Contact = () => {
               <div className="mt-8">
                 <h3 className="font-semibold text-gray-900 mb-4">Availability</h3>
                 <div className="space-y-2 text-gray-600">
-                  <p><span className="font-medium">Monday - Friday:</span> 9:00 AM - 6:00 PM EST</p>
+                  <p><span className="font-medium">Monday - Friday:</span> 9:00 AM - 6:00 PM GST (UAE)</p>
                   <p><span className="font-medium">Weekend:</span> By appointment</p>
                   <p className="text-sm text-gray-500 mt-3">
                     Flexible scheduling available for international clients
