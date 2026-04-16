@@ -20,7 +20,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Header />
-        <div className="pt-32 md:pt-36">
+        <div className="pt-20 md:pt-24">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
