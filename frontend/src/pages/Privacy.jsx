@@ -396,7 +396,7 @@ export const Privacy = () => {
             <p className="text-lg mb-2">Email:</p>
             <a 
               href="mailto:info@statzenanalytics.com" 
-              className="text-2xl font-bold hover:text-blue-200 transition-colors"
+              className="text-xl font-bold hover:text-blue-200 transition-colors"
             >
               info@statzenanalytics.com
             </a>
