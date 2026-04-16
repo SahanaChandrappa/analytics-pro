@@ -107,7 +107,9 @@ export const Footer = () => {
             {/* Social Links */}
             <div className="flex space-x-4 mt-4">
               <a
-                href="#"
+                href="https://www.linkedin.com/company/statzen-analytics/about/?viewAsMember=true"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-8 h-8 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-blue-600 transition-colors duration-300"
               >
                 <Linkedin className="w-4 h-4" />
