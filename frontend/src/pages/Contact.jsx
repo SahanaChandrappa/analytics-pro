@@ -105,7 +105,7 @@ export const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                        <p className="text-gray-600">statconsultsahana@gmail.com</p>
+                        <p className="text-gray-600">info@statzenanalytics.com</p>
                         <p className="text-sm text-gray-500 mt-1">
                           Response time: Within 24 hours
                         </p>
@@ -122,8 +122,12 @@ export const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                        <p className="text-gray-600">+1 (555) 123-4567</p>
-                        <p className="text-sm text-gray-500 mt-1">
+                        <div className="space-y-1">
+                          <p className="text-gray-600">+971 504139859</p>
+                          <p className="text-gray-600">+91 8197628396</p>
+                          <p className="text-gray-600">+91 9535569056</p>
+                        </div>
+                        <p className="text-sm text-gray-500 mt-2">
                           Mon-Fri, 9:00 AM - 6:00 PM EST
                         </p>
                       </div>
