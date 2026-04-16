@@ -38,7 +38,7 @@ export const Header = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-40 md:h-44">
           {/* Logo */}
-          <Link to="/" className="flex items-center group">
+          <Link to="/" className="flex items-center group ml-8">
             <img 
               src="/logo.png" 
               alt="StatZen Analytics - Transforming Data into Clinical Insight" 
