@@ -36,19 +36,19 @@ export const Header = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-24 md:h-28">
+        <div className="flex justify-between items-center h-28 md:h-32">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
             <img 
               src="/logo.png" 
               alt="StatZen Analytics Logo" 
-              className="h-20 md:h-24 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-24 md:h-28 w-auto transition-transform duration-300 group-hover:scale-105"
             />
             <div className="flex flex-col">
               <span className="text-xl md:text-2xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
                 StatZen Analytics
               </span>
-              <span className="text-[10px] md:text-[11px] font-medium tracking-wide uppercase" style={{color: '#14b8a6', letterSpacing: '0.08em'}}>
+              <span className="text-[10px] md:text-[12px] font-medium tracking-wide uppercase" style={{color: '#14b8a6', letterSpacing: '0.08em'}}>
                 Transforming Data into Clinical Insight
               </span>
             </div>
