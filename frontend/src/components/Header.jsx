@@ -39,48 +39,11 @@ export const Header = () => {
         <div className="flex justify-between items-center h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
-            <div className="relative">
-              {/* Premium Zen Circle with Data Nodes */}
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="transition-transform duration-300 group-hover:scale-105">
-                {/* Main Enso Circle with gradient */}
-                <defs>
-                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style={{stopColor: '#1e3a5f', stopOpacity: 1}} />
-                    <stop offset="100%" style={{stopColor: '#14b8a6', stopOpacity: 1}} />
-                  </linearGradient>
-                  <filter id="glow">
-                    <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
-                    <feMerge>
-                      <feMergeNode in="coloredBlur"/>
-                      <feMergeNode in="SourceGraphic"/>
-                    </feMerge>
-                  </filter>
-                </defs>
-                
-                {/* Zen Enso Circle - incomplete for zen philosophy */}
-                <path 
-                  d="M 8 24 A 16 16 0 1 1 40 24 A 16 16 0 0 1 35 36" 
-                  stroke="url(#logoGradient)" 
-                  strokeWidth="3" 
-                  strokeLinecap="round"
-                  fill="none"
-                  className="transition-all duration-500 group-hover:stroke-[3.5]"
-                />
-                
-                {/* Data Flow Nodes - positioned along circle */}
-                <circle cx="24" cy="8" r="2.5" fill="#1e3a5f" className="animate-pulse" style={{animationDuration: '3s'}}/>
-                <circle cx="40" cy="24" r="2.5" fill="#0891b2" className="animate-pulse" style={{animationDuration: '3.5s', animationDelay: '0.5s'}}/>
-                <circle cx="35" cy="36" r="2.5" fill="#14b8a6" className="animate-pulse" style={{animationDuration: '4s', animationDelay: '1s'}}/>
-                <circle cx="12" cy="35" r="2.5" fill="#0891b2" className="animate-pulse" style={{animationDuration: '3.2s', animationDelay: '1.5s'}}/>
-                <circle cx="8" cy="24" r="2.5" fill="#1e3a5f" className="animate-pulse" style={{animationDuration: '3.8s', animationDelay: '2s'}}/>
-                
-                {/* Connecting lines - subtle data flow */}
-                <path d="M 24 8 L 40 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                <path d="M 40 24 L 35 36" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                <path d="M 35 36 L 12 35" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                <path d="M 12 35 L 8 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-              </svg>
-            </div>
+            <img 
+              src="/logo.png" 
+              alt="StatZen Analytics Logo" 
+              className="h-12 w-auto transition-transform duration-300 group-hover:scale-105"
+            />
             <div className="flex flex-col">
               <span className="text-xl font-bold text-gray-900 leading-tight tracking-tight" style={{fontFamily: 'system-ui, -apple-system, sans-serif'}}>
                 StatZen Analytics

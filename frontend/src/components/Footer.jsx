@@ -12,39 +12,11 @@ export const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="relative">
-                {/* Premium Zen Circle with Data Nodes - Footer Version */}
-                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <linearGradient id="logoGradientFooter" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" style={{stopColor: '#1e3a5f', stopOpacity: 1}} />
-                      <stop offset="100%" style={{stopColor: '#14b8a6', stopOpacity: 1}} />
-                    </linearGradient>
-                  </defs>
-                  
-                  {/* Zen Enso Circle */}
-                  <path 
-                    d="M 8 24 A 16 16 0 1 1 40 24 A 16 16 0 0 1 35 36" 
-                    stroke="url(#logoGradientFooter)" 
-                    strokeWidth="3" 
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                  
-                  {/* Data Flow Nodes */}
-                  <circle cx="24" cy="8" r="2.5" fill="#14b8a6"/>
-                  <circle cx="40" cy="24" r="2.5" fill="#0891b2"/>
-                  <circle cx="35" cy="36" r="2.5" fill="#14b8a6"/>
-                  <circle cx="12" cy="35" r="2.5" fill="#0891b2"/>
-                  <circle cx="8" cy="24" r="2.5" fill="#14b8a6"/>
-                  
-                  {/* Connecting lines */}
-                  <path d="M 24 8 L 40 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                  <path d="M 40 24 L 35 36" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                  <path d="M 35 36 L 12 35" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                  <path d="M 12 35 L 8 24" stroke="#14b8a6" strokeWidth="0.5" opacity="0.3"/>
-                </svg>
-              </div>
+              <img 
+                src="/logo.png" 
+                alt="StatZen Analytics Logo" 
+                className="h-12 w-auto"
+              />
               <div className="flex flex-col">
                 <span className="text-xl font-bold text-white tracking-tight">
                   StatZen Analytics
