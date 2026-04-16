@@ -15,7 +15,7 @@ export const Footer = () => {
               <img 
                 src="/logo.png" 
                 alt="StatZen Analytics - Transforming Data into Clinical Insight" 
-                className="h-20 w-auto"
+                className="h-28 w-auto"
               />
             </div>
             <p className="text-sm text-gray-400">

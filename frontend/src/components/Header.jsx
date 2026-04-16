@@ -36,13 +36,13 @@ export const Header = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20 md:h-24">
+        <div className="flex justify-between items-center h-24 md:h-28">
           {/* Logo */}
           <Link to="/" className="flex items-center group">
             <img 
               src="/logo.png" 
               alt="StatZen Analytics - Transforming Data into Clinical Insight" 
-              className="h-16 md:h-20 w-auto transition-transform duration-300 group-hover:scale-105"
+              className="h-20 md:h-24 w-auto transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
