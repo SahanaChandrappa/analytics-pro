@@ -12,6 +12,7 @@ class ContactFormSubmission(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
     phone: str = Field(..., min_length=1, max_length=20)
+    subject: str = Field(default="General Inquiry")
     message: str = Field(..., min_length=1, max_length=2000)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     status: str = Field(default="new")  # new, read, responded
@@ -22,6 +23,7 @@ class ContactFormCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
     phone: str = Field(..., min_length=1, max_length=20)
+    subject: str = Field(default="General Inquiry")
     message: str = Field(..., min_length=1, max_length=2000)
 
 

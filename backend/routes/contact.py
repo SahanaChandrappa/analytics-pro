@@ -27,6 +27,7 @@ def init_db(client: AsyncIOMotorClient):
 async def send_notification_email(form_data: ContactFormCreate, submission_id: str):
     """Send notification email to business"""
     sender_email = os.environ.get('SENDER_EMAIL', 'onboarding@resend.dev')
+    subject = getattr(form_data, 'subject', 'General Inquiry')
     
     html_content = f"""
     <!DOCTYPE html>
@@ -67,7 +68,7 @@ async def send_notification_email(form_data: ContactFormCreate, submission_id: s
                 
                 <div class="field">
                     <span class="label">Subject:</span>
-                    <span class="value">{form_data.subject}</span>
+                    <span class="value">{subject}</span>
                 </div>
                 
                 <div class="field">
@@ -91,7 +92,7 @@ async def send_notification_email(form_data: ContactFormCreate, submission_id: s
         params = {
             "from": sender_email,
             "to": ["info@statzenanalytics.com"],
-            "subject": f"New Contact Form: {form_data.subject}",
+            "subject": f"New Contact Form: {subject}",
             "html": html_content
         }
         await asyncio.to_thread(resend.Emails.send, params)
