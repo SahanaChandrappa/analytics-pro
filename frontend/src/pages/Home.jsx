@@ -18,42 +18,45 @@ export const Home = () => {
       icon: Heart,
       emoji: "🧬",
       title: "Reproductive & IVF Analytics",
-      description: "Improve fertility outcomes and optimize clinic performance through advanced analytics.",
+      description: "Specialized statistical support for fertility clinics to improve clinical outcomes, reporting, and decision-making.",
       features: [
-        "IVF outcome analysis and prediction",
-        "Treatment effectiveness evaluation",
-        "Clinical KPI dashboards"
+        "IVF outcome and cycle analysis",
+        "KPI dashboards for clinic and lab performance",
+        "Predictive modelling for treatment success",
+        "Annual success rate reports (regulatory-ready)"
       ]
     },
     {
       icon: Building2,
       emoji: "🏥",
       title: "Clinical & Healthcare Analytics",
-      description: "Transform hospital and patient data into meaningful insights for better decision-making.",
+      description: "Advanced analytics to improve patient outcomes, operational efficiency, and data-driven healthcare management.",
       features: [
-        "Survey and questionnaire data analysis",
-        "Oncology and clinical data analysis",
-        "Performance dashboards and reporting"
+        "Clinical data audit and quality assessment",
+        "Patient outcome analysis and benchmarking",
+        "KPI dashboards for departments",
+        "Survey and patient satisfaction analysis"
       ]
     },
     {
       icon: GraduationCap,
       emoji: "📊",
       title: "Research & Academic Support",
-      description: "End-to-end statistical support for research, thesis, and publications.",
+      description: "End-to-end statistical support for research, thesis, and publication success.",
       features: [
-        "Study design and methodology support",
-        "Statistical analysis and interpretation",
-        "Manuscript and publication support"
+        "Study design and sample size calculation",
+        "Data analysis using R, SPSS, STATA, Python",
+        "Manuscript statistical review (journal-ready)",
+        "Systematic review and meta-analysis (PRISMA)"
       ]
     }
   ];
 
   const whyChoosePoints = [
-    'Hands-on experience in fertility hospitals and healthcare analytics',
-    'Strong expertise in IVF outcome analysis and clinical data interpretation',
+    'Specialized expertise in fertility hospitals and healthcare analytics',
+    'Strong focus on IVF outcome analysis and clinical data interpretation',
     'Advanced statistical modeling and predictive analytics capabilities',
-    'Experience in survey, oncology, and research data analysis',
+    'Aligned with regulatory frameworks (DHA, DOH, MOH, NABH, JCI, NARI)',
     'Clear, actionable reporting tailored for clinicians and stakeholders'
   ];
 
@@ -132,16 +135,16 @@ export const Home = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            Data-Driven Biostatistical Solutions
+            Data-Driven Biostatistics & Healthcare Analytics
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            We deliver data-driven biostatistical solutions across reproductive medicine, 
-            clinical care, and healthcare research.
+            At <strong>StatZen Analytics</strong>, we transform complex clinical and healthcare data into{' '}
+            <strong>clear, actionable, and decision-ready insights</strong>.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            With real-world experience in fertility clinics and healthcare data environments, 
-            we bridge the gap between statistical analysis and practical application—ensuring 
-            insights are accurate, actionable, and aligned with clinical needs.
+            We support <strong>fertility clinics, hospitals, healthcare organizations, and research teams</strong>{' '}
+            in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the{' '}
+            <strong>UAE and India</strong>.
           </p>
         </div>
       </section>
@@ -154,8 +157,8 @@ export const Home = () => {
               Our Core Services
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Comprehensive statistical consulting tailored for fertility clinics, hospitals, 
-              and research teams
+              Comprehensive statistical consulting tailored to fertility clinics, hospitals, 
+              research teams, and healthcare organizations
             </p>
           </div>
 
