@@ -192,16 +192,13 @@ export const Services = () => {
               Data-Driven Biostatistics & Healthcare Analytics
             </h2>
             <p className="text-lg text-gray-700 max-w-4xl mx-auto mb-4">
-              At <strong>StatZen Analytics</strong>, we transform complex clinical and healthcare data into{' '}
-              <strong>clear, actionable, and decision-ready insights</strong>.
+              At StatZen Analytics, we transform complex clinical and healthcare data into clear, actionable, and decision-ready insights.
             </p>
             <p className="text-lg text-gray-600 max-w-4xl mx-auto mb-4">
-              We support <strong>fertility clinics, hospitals, healthcare organizations, and research teams</strong>{' '}
-              in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the{' '}
-              <strong>UAE and India</strong>.
+              We support fertility clinics, hospitals, healthcare organizations, and research teams in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the UAE and India.
             </p>
             <p className="text-base text-gray-600 max-w-4xl mx-auto">
-              Aligned with healthcare frameworks such as <strong>DHA, DOH, MOH (UAE), NABH (India), JCI, and NARI requirements</strong>.
+              Aligned with healthcare frameworks such as DHA, DOH, MOH (UAE), NABH (India), JCI, and NARI requirements.
             </p>
           </div>
         </div>
@@ -227,7 +224,7 @@ export const Services = () => {
 
           <div className="text-center mt-8">
             <p className="text-lg text-gray-700">
-              👉 <strong>Not sure where to start? Book a free consultation.</strong>
+              Not sure where to start? Book a free consultation to discuss your specific needs.
             </p>
           </div>
         </div>
@@ -310,8 +307,8 @@ export const Services = () => {
                       )}
 
                       {/* Helps With */}
-                      <div className="border-l-4 border-teal-500 pl-4">
-                        <p className="text-gray-700 italic">👉 {service.helpsWith}</p>
+                      <div className="border-l-4 border-teal-500 pl-4 py-2">
+                        <p className="text-gray-700 italic">{service.helpsWith}</p>
                       </div>
                     </div>
                   </div>
@@ -469,19 +466,18 @@ export const Services = () => {
             Ready to Get Started?
           </h2>
           <p className="text-lg text-blue-50 mb-8">
-            Whether you need support with <strong>IVF analytics, clinical data insights, or research analysis</strong>, 
+            Whether you need support with IVF analytics, clinical data insights, or research analysis, 
             we help you turn data into confident decisions.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/contact">
-              <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center space-x-2">
-                <span>Book a Free Consultation</span>
-                <span className="text-xl">👉</span>
+              <button className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300">
+                Book a Free Consultation
               </button>
             </Link>
             <Link to="/contact">
               <button className="bg-teal-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-teal-600 transition-colors duration-300">
-                Discuss Your Project Today
+                Discuss Your Project
               </button>
             </Link>
           </div>

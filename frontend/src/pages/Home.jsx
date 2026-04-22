@@ -138,13 +138,10 @@ export const Home = () => {
             Data-Driven Biostatistics & Healthcare Analytics
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            At <strong>StatZen Analytics</strong>, we transform complex clinical and healthcare data into{' '}
-            <strong>clear, actionable, and decision-ready insights</strong>.
+            At StatZen Analytics, we transform complex clinical and healthcare data into clear, actionable, and decision-ready insights.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We support <strong>fertility clinics, hospitals, healthcare organizations, and research teams</strong>{' '}
-            in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the{' '}
-            <strong>UAE and India</strong>.
+            We support fertility clinics, hospitals, healthcare organizations, and research teams in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the UAE and India.
           </p>
         </div>
       </section>
