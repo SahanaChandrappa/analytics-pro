@@ -28,6 +28,16 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Add root-level health check FIRST for Kubernetes (without /api prefix)
+# This must be defined early before any middleware or routing complexity
+@app.get("/health")
+async def root_health_check():
+    """
+    Health check endpoint for Kubernetes liveness and readiness probes.
+    Returns immediately without database checks for fast response.
+    """
+    return {"status": "healthy"}
+
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
@@ -81,15 +91,6 @@ api_router.include_router(case_studies.router)
 
 # Include the router in the main app
 app.include_router(api_router)
-
-# Add root-level health check for Kubernetes (without /api prefix)
-@app.get("/health")
-async def root_health_check():
-    """
-    Health check endpoint for Kubernetes liveness and readiness probes.
-    This must be at the root level (not under /api) to match K8s health check configuration.
-    """
-    return {"status": "healthy"}
 
 app.add_middleware(
     CORSMiddleware,
