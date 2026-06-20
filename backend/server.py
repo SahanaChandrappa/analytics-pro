@@ -2,6 +2,9 @@ from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 import os
 import logging
 from pathlib import Path
@@ -9,12 +12,26 @@ from models import StatusCheck, StatusCheckCreate
 from typing import List
 from datetime import datetime
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
 # Import route modules
 from routes import contact, case_studies, auth
 
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+
+# Initialize rate limiter
+limiter = Limiter(key_func=get_remote_address)
 
 # MongoDB connection
 mongo_url = os.environ['MONGO_URL']
@@ -27,6 +44,10 @@ app = FastAPI(
     description="Backend API for Statistical Consultancy Website",
     version="1.0.0"
 )
+
+# Add rate limiter to app state and exception handler
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 # Add root-level health check FIRST for Kubernetes (without /api prefix)
 # This must be defined early before any middleware or routing complexity

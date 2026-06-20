@@ -214,12 +214,36 @@ async def submit_contact_form(form_data: ContactFormCreate):
 
 
 @router.get("/submissions")
-async def get_submissions(limit: int = 100):
+async def get_submissions(limit: int = 100, skip: int = 0):
     """
-    Get all contact form submissions (admin endpoint)
+    Get contact form submissions with pagination and optimized field projection.
+    
+    - **limit**: Number of submissions to return (default: 100, max: 500)
+    - **skip**: Number of submissions to skip for pagination (default: 0)
     """
     try:
-        submissions = await db.contact_submissions.find({}, {"_id": 0}).sort("created_at", -1).to_list(limit)
+        # Validate limit
+        if limit > 500:
+            limit = 500
+        
+        # Fetch submissions with explicit field projection (optimized)
+        submissions = await db.contact_submissions.find(
+            {},
+            {
+                "_id": 0,  # Exclude MongoDB internal ID
+                "id": 1,
+                "name": 1,
+                "email": 1,
+                "phone": 1,
+                "subject": 1,
+                "message": 1,
+                "created_at": 1,
+                "status": 1
+            }
+        ).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
+        
+        # Get total count for pagination info
+        total_count = await db.contact_submissions.count_documents({})
         
         # Convert ISO string timestamps back to datetime objects
         for submission in submissions:
@@ -227,7 +251,14 @@ async def get_submissions(limit: int = 100):
                 from datetime import datetime
                 submission['created_at'] = datetime.fromisoformat(submission['created_at'])
         
-        return {"success": True, "count": len(submissions), "submissions": submissions}
+        return {
+            "success": True,
+            "count": len(submissions),
+            "total": total_count,
+            "limit": limit,
+            "skip": skip,
+            "submissions": submissions
+        }
         
     except Exception as e:
         logger.error(f"Error fetching submissions: {str(e)}")

@@ -1,8 +1,10 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Request
 from pydantic import BaseModel
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 from datetime import datetime, timedelta, timezone
+from slowapi import Limiter
+from slowapi.util import get_remote_address
 import os
 from typing import Optional
 
@@ -10,6 +12,9 @@ router = APIRouter(prefix="/auth", tags=["authentication"])
 
 # Password hashing context
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# Rate limiter - 5 login attempts per minute per IP
+limiter = Limiter(key_func=get_remote_address)
 
 # Models
 class LoginRequest(BaseModel):
@@ -60,9 +65,12 @@ def authenticate_admin(username: str, password: str) -> bool:
 
 # Routes
 @router.post("/login", response_model=LoginResponse)
-async def login(credentials: LoginRequest):
+@limiter.limit("5/minute")  # Rate limit: 5 login attempts per minute per IP
+async def login(request: Request, credentials: LoginRequest):
     """
     Authenticate admin user and return JWT token.
+    
+    Rate Limited: 5 attempts per minute per IP address
     
     - **username**: Admin username (from environment variables)
     - **password**: Admin password (verified against hashed password)

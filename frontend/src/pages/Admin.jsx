@@ -16,6 +16,9 @@ const Admin = () => {
   const [loading, setLoading] = useState(false);
   const [selectedSubmission, setSelectedSubmission] = useState(null);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [totalSubmissions, setTotalSubmissions] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage] = useState(20);
   const navigate = useNavigate();
 
   const API_URL = process.env.REACT_APP_BACKEND_URL || '';
@@ -111,13 +114,36 @@ const Admin = () => {
     navigate('/');
   };
 
+  // Fetch submissions when page changes
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchSubmissions();
+    }
+  }, [currentPage, isAuthenticated]);
+
+  const totalPages = Math.ceil(totalSubmissions / itemsPerPage);
+
+  const goToNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const goToPreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
   const fetchSubmissions = async () => {
     setLoading(true);
     try {
-      const response = await fetch(`${API_URL}/api/contact/submissions`);
+      const skip = (currentPage - 1) * itemsPerPage;
+      const response = await fetch(`${API_URL}/api/contact/submissions?limit=${itemsPerPage}&skip=${skip}`);
       const data = await response.json();
       if (data.success) {
         setSubmissions(data.submissions);
+        setTotalSubmissions(data.total || data.count);
       }
     } catch (error) {
       console.error('Error fetching submissions:', error);
@@ -378,6 +404,61 @@ const Admin = () => {
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+            )}
+
+            {/* Pagination Controls */}
+            {!loading && submissions.length > 0 && totalPages > 1 && (
+              <div className="mt-8 flex items-center justify-between border-t border-gray-200 pt-6">
+                <div className="text-sm text-gray-600">
+                  Showing {((currentPage - 1) * itemsPerPage) + 1} to {Math.min(currentPage * itemsPerPage, totalSubmissions)} of {totalSubmissions} submissions
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Button
+                    onClick={goToPreviousPage}
+                    disabled={currentPage === 1}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Previous
+                  </Button>
+                  <div className="flex items-center space-x-1">
+                    {[...Array(Math.min(5, totalPages))].map((_, idx) => {
+                      let pageNum;
+                      if (totalPages <= 5) {
+                        pageNum = idx + 1;
+                      } else if (currentPage <= 3) {
+                        pageNum = idx + 1;
+                      } else if (currentPage >= totalPages - 2) {
+                        pageNum = totalPages - 4 + idx;
+                      } else {
+                        pageNum = currentPage - 2 + idx;
+                      }
+                      
+                      return (
+                        <button
+                          key={idx}
+                          onClick={() => setCurrentPage(pageNum)}
+                          className={`px-3 py-1 rounded ${
+                            currentPage === pageNum
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          }`}
+                        >
+                          {pageNum}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <Button
+                    onClick={goToNextPage}
+                    disabled={currentPage === totalPages}
+                    variant="outline"
+                    size="sm"
+                  >
+                    Next
+                  </Button>
+                </div>
               </div>
             )}
           </CardContent>
