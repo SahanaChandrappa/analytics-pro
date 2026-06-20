@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Card, CardContent } from '../components/ui/card';
 import { CheckCircle2, Users, Heart, Building2, GraduationCap, Shield, TrendingUp, Activity, Brain, ClipboardList, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -181,6 +182,10 @@ export const Services = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>Our Services - StatZen Analytics</title>
+        <meta name="description" content="Expert biostatistics and healthcare analytics services for IVF clinics and hospitals in the UAE. Data-driven insights for better clinical outcomes." />
+      </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto">

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Heart, Building2, GraduationCap } from 'lucide-react';
 import { Button } from '../components/ui/button';
@@ -70,6 +71,10 @@ export const Home = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>StatZen Analytics - Transforming Data into Clinical Insight</title>
+        <meta name="description" content="Statzen Analytics, Healthcare data consultancy in Abu Dhabi, UAE. Specialized in IVF clinic analytics, biostatistics, and clinical research data solutions." />
+      </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto">
