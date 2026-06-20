@@ -82,6 +82,15 @@ api_router.include_router(case_studies.router)
 # Include the router in the main app
 app.include_router(api_router)
 
+# Add root-level health check for Kubernetes (without /api prefix)
+@app.get("/health")
+async def root_health_check():
+    """
+    Health check endpoint for Kubernetes liveness and readiness probes.
+    This must be at the root level (not under /api) to match K8s health check configuration.
+    """
+    return {"status": "healthy"}
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
