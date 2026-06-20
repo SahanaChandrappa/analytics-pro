@@ -74,6 +74,22 @@ export const Home = () => {
       <Helmet>
         <title>StatZen Analytics - Transforming Data into Clinical Insight</title>
         <meta name="description" content="Statzen Analytics, Healthcare data consultancy in Abu Dhabi, UAE. Specialized in IVF clinic analytics, biostatistics, and clinical research data solutions." />
+        <script type="application/ld+json">
+          {`
+            {
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              "name": "Statzen Analytics",
+              "url": "https://statzenanalytics.com",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Abu Dhabi",
+                "addressCountry": "AE"
+              },
+              "description": "Healthcare data and biostatistics consultancy specializing in IVF clinic analytics in the UAE."
+            }
+          `}
+        </script>
       </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
