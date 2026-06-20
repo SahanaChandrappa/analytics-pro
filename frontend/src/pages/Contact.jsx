@@ -71,6 +71,7 @@ export const Contact = () => {
       <Helmet>
         <title>Contact Us - StatZen Analytics</title>
         <meta name="description" content="Get in touch with Statzen Analytics. Partner with Abu Dhabi's leading healthcare data and IVF statistics consultancy." />
+        <link rel="canonical" href="https://statzenanalytics.com/contact" />
       </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">

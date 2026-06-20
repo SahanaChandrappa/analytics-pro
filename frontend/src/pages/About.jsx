@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { CheckCircle2, Award, Target, Briefcase, Eye, Code, User } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 
@@ -89,6 +90,10 @@ export const About = () => {
 
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>About Us - StatZen Analytics</title>
+        <link rel="canonical" href="https://statzenanalytics.com/about" />
+      </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto">

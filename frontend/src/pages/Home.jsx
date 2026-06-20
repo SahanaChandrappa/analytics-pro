@@ -74,6 +74,7 @@ export const Home = () => {
       <Helmet>
         <title>StatZen Analytics - Transforming Data into Clinical Insight</title>
         <meta name="description" content="Statzen Analytics, Healthcare data consultancy in Abu Dhabi, UAE. Specialized in IVF clinic analytics, biostatistics, and clinical research data solutions." />
+        <link rel="canonical" href="https://statzenanalytics.com/" />
         <script type="application/ld+json">
           {`
             {

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Shield, Lock, Database, FileCheck, Trash2, FileText, Mail, CheckCircle2, Eye } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -70,6 +71,10 @@ export const Privacy = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100">
+      <Helmet>
+        <title>Privacy Policy - StatZen Analytics</title>
+        <link rel="canonical" href="https://statzenanalytics.com/privacy" />
+      </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 via-blue-700 to-cyan-700 text-white">
         <div className="max-w-7xl mx-auto text-center">

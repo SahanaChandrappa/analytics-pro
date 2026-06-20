@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
@@ -8,6 +9,10 @@ import { caseStudies } from '../mockData';
 export const CaseStudies = () => {
   return (
     <div className="min-h-screen">
+      <Helmet>
+        <title>Case Studies - StatZen Analytics</title>
+        <link rel="canonical" href="https://statzenanalytics.com/case-studies" />
+      </Helmet>
       {/* Hero Section */}
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto">
