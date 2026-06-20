@@ -1,36 +1,53 @@
-# Admin Credentials
+# Admin Authentication Credentials
 
-## Admin Dashboard Access
+## ⚠️ IMPORTANT: This file is for development reference only
 
-**URL:** https://your-domain.com/admin
+### Admin Login Credentials
 
-**Username:** admin
+**Username:** `admin`
+**Password:** `AqSwDeFrGtHyJuKiLop@123`
 
-**Password:** AqSwDeFrGtHyJuKiLop@123
+### Security Implementation
 
----
+The admin authentication system now uses:
+- **Backend JWT Authentication**: Secure token-based authentication
+- **Password Hashing**: Passwords stored as bcrypt hashes (not plaintext)
+- **Environment Variables**: Credentials stored in backend .env file
+- **Token Storage**: JWT tokens stored in browser localStorage
+- **Token Expiration**: Tokens expire after 24 hours (1440 minutes)
 
-## Email Configuration
+### How It Works
 
-**Service:** Resend
+1. **Login**: User submits username/password to `/api/auth/login`
+2. **Verification**: Backend verifies credentials against hashed password
+3. **Token Generation**: Backend creates JWT token with 24-hour expiration
+4. **Storage**: Frontend stores token in localStorage
+5. **Authentication**: Token is validated on each protected request
 
-**Notification Email:** info@statzenanalytics.com
+### Backend Configuration
 
-**Note:** You need to obtain a Resend API key from https://resend.com and update it in `/app/backend/.env`
+The following environment variables are set in `/app/backend/.env`:
 
-Current placeholder: `RESEND_API_KEY=your_resend_api_key_here`
+```
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD_HASH=$2b$12$RKj9/o5L0K6LXi/xe/vWZeQJBpak50GumH315UUmPjzQk2LeNVO6a
+JWT_SECRET_KEY=statzen_super_secret_jwt_key_change_in_production_2024
+JWT_ALGORITHM=HS256
+JWT_EXPIRATION_MINUTES=1440
+```
 
----
+### Important Notes
 
-## How to Get Resend API Key:
+- **Never expose these credentials in frontend code**
+- **Change JWT_SECRET_KEY in production** to a randomly generated secure key
+- **Password hash** corresponds to the password: `AqSwDeFrGtHyJuKiLop@123`
+- All authentication logic is on the backend (not in frontend)
 
-1. Go to https://resend.com
-2. Sign up for a free account
-3. Verify your email
-4. Go to Dashboard → API Keys
-5. Click "Create API Key"
-6. Copy the key (starts with `re_...`)
-7. Update `/app/backend/.env` with your actual key
-8. Restart backend: `sudo supervisorctl restart backend`
+### Accessing Admin Dashboard
 
-**Free Tier:** 100 emails/day, 3,000 emails/month
+1. Navigate to: `https://statzenanalytics.com/admin`
+2. Enter username: `admin`
+3. Enter password: `AqSwDeFrGtHyJuKiLop@123`
+4. Click "Login"
+
+The system will authenticate via the backend API and provide access to view contact form submissions.

@@ -10,7 +10,7 @@ from typing import List
 from datetime import datetime
 
 # Import route modules
-from routes import contact, case_studies
+from routes import contact, case_studies, auth
 
 
 ROOT_DIR = Path(__file__).parent
@@ -86,6 +86,7 @@ async def get_status_checks():
     return status_checks
 
 # Include route modules
+api_router.include_router(auth.router)
 api_router.include_router(contact.router)
 api_router.include_router(case_studies.router)
 
