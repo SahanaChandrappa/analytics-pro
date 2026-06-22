@@ -12,6 +12,8 @@ import IVFDashboardCaseStudy from "./pages/IVFDashboardCaseStudy";
 import PatientSatisfactionCaseStudy from "./pages/PatientSatisfactionCaseStudy";
 import IVFCancellationRiskCaseStudy from "./pages/IVFCancellationRiskCaseStudy";
 import OncologySurvivalCaseStudy from "./pages/OncologySurvivalCaseStudy";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Admin from "./pages/Admin";
@@ -34,6 +36,8 @@ function App() {
               <Route path="/case-studies/ivf-cancellation-risk" element={<IVFCancellationRiskCaseStudy />} />
               <Route path="/case-studies/oncology-survival-analysis" element={<OncologySurvivalCaseStudy />} />
               <Route path="/case-studies/:slug" element={<CaseStudyDetail />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/admin" element={<Admin />} />

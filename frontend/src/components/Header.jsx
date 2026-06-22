@@ -21,7 +21,7 @@ export const Header = () => {
     { path: '/about', label: 'About' },
     { path: '/services', label: 'Services' },
     { path: '/case-studies', label: 'Case Studies' },
-    { path: '/privacy', label: 'Privacy' },
+    { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' }
   ];
 
