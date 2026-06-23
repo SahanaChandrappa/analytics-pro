@@ -19,7 +19,7 @@ export const Footer = () => {
               />
             </div>
             <p className="text-sm text-gray-400">
-              Professional statistical consulting services for healthcare and academic research, specializing in IVF research analysis.
+              Healthcare analytics and biostatistics consultancy serving IVF clinics, hospitals, polyclinics, and research teams across the UAE.
             </p>
           </div>
 
@@ -84,11 +84,7 @@ export const Footer = () => {
               </li>
               <li className="flex items-start space-x-3">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
-                <div className="flex flex-col space-y-1">
-                  <span className="text-sm">+971 504139859</span>
-                  <span className="text-sm">+91 8197628396</span>
-                  <span className="text-sm">+91 9535569056</span>
-                </div>
+                <span className="text-sm">+971 504139859</span>
               </li>
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400 flex-shrink-0 mt-0.5" />
