@@ -522,6 +522,154 @@ export const IVFDashboardCaseStudy = () => {
         </div>
       </section>
 
+      {/* At a Glance */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">At a Glance</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="border-2 border-blue-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The Situation</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  A fertility group operating 4 UAE centers had a 7.4% cycle cancellation rate — but no way to identify where in the patient journey cancellations were happening or which patients were at risk before treatment began.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-teal-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What We Built</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  An interactive multi-center analytics dashboard combined with a machine learning cancellation risk model — giving clinical teams both a rear-view mirror (what happened) and a windscreen (what is about to happen).
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-green-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What Changed</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Center-level performance gaps of 5.5 percentage points were identified and attributed. The ML model detected 82% of at-risk cycles before treatment began — enabling protocol adjustment before cancellation occurred.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* The Situation */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">The Situation</h2>
+          <div className="space-y-4 text-gray-700 leading-relaxed">
+            <p>
+              A fertility group operating four centers across the UAE — Abu Dhabi, Dubai, Sharjah, and Al Ain — was running approximately 687 IVF cycles per year. Each center generated its own cycle data, but there was no centralised system to compare performance, track cancellations, or identify which protocols were driving outcomes and which were not.
+            </p>
+            <p>
+              The medical director knew that performance varied across centers. What she didn&apos;t know was by how much, why, and — most critically — which patients were at highest risk of cycle cancellation before treatment even began.
+            </p>
+            <p className="font-semibold text-gray-900">
+              Two questions sat at the centre of this engagement:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Where in the patient journey are cycles being lost — and what is causing it?</li>
+              <li>Can we identify high-risk patients before the cycle starts, so we can intervene rather than react?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* The Business Problem */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">The Business Problem</h2>
+          <div className="space-y-4 text-gray-700 leading-relaxed mb-6">
+            <p>
+              A 7.4% cycle cancellation rate sounds like a clinical statistic. It is also a business problem.
+            </p>
+            <p>
+              Every cancelled cycle represents medication costs already incurred, monitoring appointments already used, clinical staff time already spent — and a patient who leaves without the outcome they came for. At a clinic running 687 cycles per year, a 7.4% cancellation rate means approximately 51 cancelled cycles annually.
+            </p>
+            <p>
+              The deeper problem was that nobody knew where in the cycle those cancellations were happening. Without that information:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Clinical teams couldn&apos;t identify whether the issue was patient selection, stimulation protocols, lab performance, or a combination</li>
+              <li>Protocol adjustments were made retrospectively — after the cancellation — rather than proactively</li>
+              <li>Center-level performance differences were visible only as headline numbers, not as actionable clinical intelligence</li>
+              <li>High-risk patients received the same consultation and the same protocol as low-risk patients, because there was no system to distinguish them</li>
+            </ul>
+          </div>
+          
+          <Card className="border-2 border-amber-400 bg-amber-50">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-3">The core insight that drove this engagement:</h3>
+              <p className="text-gray-700 leading-relaxed">
+                A cancellation rate is a lagging indicator. By the time it appears in a report, the cycle has already been lost. What the clinic needed was a leading indicator — a way to identify which patients were heading toward cancellation before it happened, so the clinical team could change course.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Where Cancellations Were Happening */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Where in the Journey Were Cycles Being Lost?</h2>
+          <p className="text-gray-700 leading-relaxed mb-8">
+            The first step was to stop treating cancellation as a single event and start mapping it to the specific stage of the cycle where it occurred. An IVF cycle can be cancelled at four distinct points — each with a different cause, a different clinical fix, and a different cost.
+          </p>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full bg-white rounded-lg shadow-sm">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Cancellation Stage</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">What Happened</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">What the Data Showed</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Clinical Implication</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">During Stimulation</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Poor ovarian response — too few follicles developing to proceed to egg retrieval</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">AMH and AFC were the strongest predictors of poor stimulation response. Patients with AMH below 1.0 ng/mL had dramatically higher cancellation risk — identifiable at first consultation</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Protocol adjustment before stimulation begins — not after poor response is observed mid-cycle. AMH-guided dosing decisions at first consultation change outcomes before any medication is administered</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Pre-Retrieval</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Hyperstimulation risk (OHSS) — cycle stopped to protect the patient before egg retrieval</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Younger patients with high AFC and high AMH were disproportionately represented in this cancellation type — a high-responder profile that can be identified before stimulation</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">OHSS risk identification at stimulation planning stage — modified protocols and trigger decisions for high-responder patient profiles reduce this category of cancellation</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Post-Retrieval</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">No viable embryos available for transfer — fertilisation failure or embryo quality failure</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Fertilisation rate (89.7%), blastulation rate (70.7%), and maturation rate (80.5%) tracked at embryologist level revealed performance variation that was not previously benchmarked</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Embryology lab quality monitoring and blastulation rate benchmarking — identifying protocol or equipment gaps at the lab level rather than attributing all outcomes to patient factors</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Administrative</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Cycle stopped for non-clinical reasons — scheduling conflicts, financial decisions, or patient choice to withdraw</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Tracked separately from clinical cancellations — lower percentage but a distinct pattern that varied by center and consultation process</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Operational and patient communication review — this category requires a different intervention from clinical cancellation and should not be aggregated with it in reporting</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <p className="text-sm text-gray-600 italic mt-4">
+            Stage-level cancellation breakdown is the analytical output this dashboard is designed to produce. Identifying which stage cancellations are occurring at is the prerequisite for any meaningful reduction strategy.
+          </p>
+        </div>
+      </section>
+
+      {/* PHASE 1 Label + Business Problem */}
+      <section className="py-2 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-sm font-semibold text-teal-600 mb-2">PHASE 1 OF 2</p>
+        </div>
+      </section>
+
       {/* Business Problem */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
@@ -1142,6 +1290,69 @@ export const IVFDashboardCaseStudy = () => {
         </div>
       </section>
 
+      {/* Key Findings From the Dashboard */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">Key Findings From the Dashboard</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-2 border-blue-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Center Performance Gap — 5.5 Percentage Points</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Clinical pregnancy rates ranged from 41.1% at Al Ain to 46.6% at Abu Dhabi — a 5.5 percentage point difference across the same clinic group using the same broad protocols. This gap was not visible before centralised analytics existed. Once identified, Abu Dhabi&apos;s clinical and embryology practices became the reference standard for improvement planning across all other centers.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-teal-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Cancellation Rate Surfaced as a Trackable KPI for the First Time</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  A 7.4% cancellation rate — approximately 51 cycles per year at this volume — had not previously been tracked as a performance KPI. The dashboard broke this down by center, protocol, age group, embryo quality, and doctor, making it possible for the first time to identify patterns rather than just react to a headline number.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-green-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Embryo Quality as the Strongest Outcome Predictor</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Embryo quality emerged as the highest-impact clinical variable across all analysis — &apos;Good&apos; quality embryos showed 58% higher success rates than lower quality embryos. This directed quality improvement focus toward embryology lab protocols specifically rather than stimulation protocols broadly.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-purple-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Seasonal Variation Identified and Now Actioned</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Monthly trend analysis revealed significant seasonal variation in both cycle volume and clinical outcomes — a pattern that had not previously been captured or acted on. This now informs capacity planning, staffing decisions, and protocol review cycles across all four centers.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Navigation Bridge to Part 2 */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-teal-50 to-blue-50">
+        <div className="max-w-4xl mx-auto">
+          <Card className="border-2 border-teal-400 bg-white">
+            <CardContent className="p-8">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">This Is Part 1 of 2</h2>
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                The dashboard shows where cycles are being lost across centers, protocols, and patient profiles. Part 2 takes the next step — a machine learning model that predicts which patients are heading toward cancellation before treatment even begins, using data collected at first consultation.
+              </p>
+              <Link to="/case-studies/ivf-cancellation-risk">
+                <Button className="bg-teal-600 hover:bg-teal-700 text-white transition-colors duration-300" size="lg">
+                  Continue to Part 2 → Predicting Who Will Cancel
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* Methodology */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
@@ -1220,16 +1431,26 @@ export const IVFDashboardCaseStudy = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-600 to-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Interested in Healthcare Analytics Solutions?
+            Does Your Clinic Know Where Its Cycles Are Being Lost?
           </h2>
-          <p className="text-lg text-teal-100 mb-8">
-            Let's discuss how data-driven insights can support your clinical operations and research goals
+          <p className="text-lg text-teal-100 mb-4">
+            If you have cycle-level data and a cancellation rate that is not broken down by stage, patient profile, or protocol — you have the same blind spot this clinic had.
           </p>
-          <Link to="/contact">
-            <Button className="bg-white text-teal-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
-              Get in Touch
-            </Button>
-          </Link>
+          <p className="text-lg text-teal-100 mb-8">
+            We start with a free 30-minute consultation: we look at what data you have, identify where the gaps are, and show you what is possible with what already exists.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contact">
+              <Button className="bg-white text-teal-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
+                Book a Free Consultation
+              </Button>
+            </Link>
+            <Link to="/services">
+              <Button className="bg-teal-500 text-white hover:bg-teal-400 transition-colors duration-300" size="lg">
+                View Our IVF Analytics Services
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

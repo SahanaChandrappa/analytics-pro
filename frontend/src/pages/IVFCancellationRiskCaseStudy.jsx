@@ -326,6 +326,54 @@ export const IVFCancellationRiskCaseStudy = () => {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
+        {/* Part 2 Navigation Card */}
+        <Card className="mb-8 border-2 border-teal-400 bg-gradient-to-r from-teal-50 to-blue-50">
+          <CardContent className="p-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">This Is Part 2 of 2</h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-6">
+              This model was built on the same clinic group featured in Part 1. The dashboard identified where cancellations were happening. This model predicts who will cancel — before the cycle begins.
+            </p>
+            <button
+              onClick={() => navigate('/case-studies/ivf-performance-dashboard')}
+              className="flex items-center gap-2 text-teal-600 hover:text-teal-700 font-semibold transition-colors group"
+            >
+              <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
+              Back to Part 1: The Performance Dashboard
+            </button>
+          </CardContent>
+        </Card>
+
+        {/* At a Glance */}
+        <section className="mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">At a Glance</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="border-2 border-purple-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The Situation</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  The dashboard showed where cancellations were happening — but the clinic needed a way to identify which patients were heading toward cancellation before treatment began.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-blue-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What We Built</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  A machine learning cancellation risk model built entirely on variables collected at first consultation — no additional testing required. Three models tested, Random Forest selected.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-green-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Model Performance</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  AUC 0.729 internal, 0.711 external validation. Sensitivity 82.1% — meaning the model detected 82% of at-risk cycles before treatment began. AMH emerged as the single strongest predictor.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         {/* Problem Statement */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur border-l-4 border-purple-600">
           <CardContent className="p-8">
