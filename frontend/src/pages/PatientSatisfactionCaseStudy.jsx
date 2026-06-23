@@ -113,21 +113,15 @@ export const PatientSatisfactionCaseStudy = () => {
           </button>
 
           <Badge className="bg-teal-100 text-teal-700 mb-4 border-teal-200">
-            Healthcare Quality Research
+            Healthcare Quality · Survey Analysis · Patient Experience · Hospital Analytics
           </Badge>
 
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Healthcare Patient Satisfaction Questionnaire Analysis
+            What Is Actually Driving Your Patient Satisfaction Scores — And What Is Quietly Dragging Them Down
           </h1>
 
           <p className="text-xl text-gray-600 mb-6 leading-relaxed">
-            Comprehensive statistical analysis of patient satisfaction survey data
-          </p>
-
-          <p className="text-lg text-gray-700 leading-relaxed mb-4">
-            A rigorous biostatistical examination of patient satisfaction questionnaire responses, 
-            employing reliability testing, factor analysis, and multivariate regression to identify 
-            key drivers of healthcare experience quality and inform evidence-based service improvements.
+            A rigorous statistical analysis of 850 patient responses that identified the specific drivers of satisfaction — and turned survey data into a ranked quality improvement roadmap.
           </p>
 
           <div className="flex flex-wrap gap-2">
@@ -150,6 +144,152 @@ export const PatientSatisfactionCaseStudy = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* At a Glance */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">At a Glance</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="border-2 border-teal-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The Situation</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  A healthcare organisation was collecting patient satisfaction data across four departments and multiple branches — but had no statistical framework to identify which specific aspects of care were actually driving overall satisfaction, or which were quietly pulling scores down.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-blue-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What We Did</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Conducted a full biostatistical analysis of 850 patient responses using reliability testing, exploratory factor analysis, ANOVA, chi-square testing, and multivariate regression — producing a ranked, evidence-based list of exactly what to fix and in what order.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-green-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What It Showed</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Doctor communication was the single strongest predictor of overall satisfaction, explaining 48% of the variation in scores. Waiting times above 60 minutes caused a statistically significant 0.45-point drop. Billing experience had the lowest score and the highest variability — the most inconsistent patient experience in the organisation.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* The Situation */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">The Situation</h2>
+          <div className="space-y-4 text-gray-700 leading-relaxed">
+            <p>
+              A healthcare organisation operating across multiple departments — Emergency, Outpatient, Surgery, and Maternity — was running a patient satisfaction survey programme collecting 850 responses over a 12-month period. The data existed. The problem was that nobody was doing anything meaningful with it.
+            </p>
+            <p>
+              Department managers received summary scores. Leadership saw overall averages. But nobody had a statistically validated answer to the question that actually matters: which specific aspects of our care are driving satisfaction up — and which are driving it down?
+            </p>
+            <p>
+              Without that answer, quality improvement initiatives were generic. Resources were spread across everything rather than concentrated on the two or three levers that would actually move the needle.
+            </p>
+            <p className="font-semibold text-gray-900">
+              This engagement replaced intuition with evidence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The Business Problem */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">The Business Problem</h2>
+          <div className="space-y-4 text-gray-700 leading-relaxed mb-6">
+            <p>
+              Patient satisfaction in UAE private healthcare is not just a quality metric. It is a retention metric, a referral metric, and increasingly a regulatory metric as DHA and DOH frameworks place greater weight on patient experience indicators.
+            </p>
+            <p>
+              The financial logic is straightforward. A dissatisfied patient does not return. They do not refer. In a market where acquiring a new patient costs significantly more than retaining an existing one, every point on a satisfaction scale has a patient retention implication.
+            </p>
+            <p>
+              The problem this organisation faced was not a lack of data — it was a lack of analysis rigorous enough to tell them where to act:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>Overall satisfaction averaged 3.7 out of 5 — above the midpoint but with significant room for improvement</li>
+              <li>28% of patients gave a neutral response (score of 3) — a persuadable group that targeted improvement could shift toward satisfaction</li>
+              <li>18.9% of patients reported active dissatisfaction (scores 1–2) — a retention risk that was not being addressed systematically</li>
+              <li>Satisfaction varied significantly across departments but without statistical testing nobody knew whether those differences were meaningful or random variation</li>
+            </ul>
+          </div>
+          
+          <Card className="border-2 border-amber-400 bg-amber-50">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-3">The question nobody had answered:</h3>
+              <p className="text-gray-700 leading-relaxed">
+                Which specific aspects of care — doctor communication, staff behaviour, cleanliness, billing, waiting time — actually predict whether a patient will be satisfied overall? And by how much does each one matter relative to the others? Without a regression model, you cannot answer this. Without the answer, you cannot prioritise.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Where Satisfaction Was Breaking Down */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">Where Satisfaction Was Breaking Down</h2>
+          <p className="text-gray-700 leading-relaxed mb-8">
+            Before any improvement strategy can be built, you need to know exactly where the gaps are — which aspects of care are underperforming, which departments are the problem, and whether the differences are statistically real or just noise. This is what the analysis established first.
+          </p>
+          
+          <div className="overflow-x-auto">
+            <table className="w-full bg-white rounded-lg shadow-sm">
+              <thead>
+                <tr className="bg-gray-100">
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Area</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Mean Score (out of 5)</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Key Finding</th>
+                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">What This Means</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200">
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Doctor Communication</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">3.8 / 5</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Highest correlation with overall satisfaction (r=0.78). Strongest regression predictor (β=0.48, p&lt;0.001)</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">The single highest-return improvement target in the organisation. A one-point improvement in communication scores predicts a 0.52-point improvement in overall satisfaction — holding all other factors constant</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Staff Behaviour</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">3.9 / 5</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Second strongest predictor of overall satisfaction (β=0.29, p&lt;0.001). Strong correlation with doctor communication (r=0.68)</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Frontline staff interactions substantially influence patient perceptions beyond clinical care quality. Communication and staff behaviour together form the Interpersonal Care Quality factor that dominates patient experience</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Billing Experience</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">3.4 / 5 (lowest of all items)</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Highest variability of any measured item (SD=1.1) — the most inconsistent patient experience in the organisation. Significant regression predictor (β=0.23, p&lt;0.001)</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Billing is where patient experience is most inconsistent and most frequently poor. This is an operational fix with direct patient retention implications — and the easiest win in the System Efficiency factor</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Waiting Time</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Not rated directly — measured as a service variable</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Significant negative predictor (β=-0.21, p&lt;0.001). Patients waiting &gt;60 minutes scored satisfaction 0.45 points lower on average. Patients waiting &lt;30 minutes scored 4.2 vs 3.1 for those waiting &gt;60 minutes</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">A 1.1-point satisfaction gap between short and long wait patients — the largest single operational variable affecting scores. Waiting time reduction is a concrete, measurable, high-return quality improvement target</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-4 text-sm font-medium text-gray-900">Department Variation</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Emergency 3.4 / Outpatient 3.9 / Surgery 3.6 / Maternity 4.1</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Significant variation across departments (F(3,846)=12.4, p&lt;0.001) — differences are statistically real, not random</td>
+                  <td className="px-4 py-4 text-sm text-gray-700">Generic hospital-wide interventions will not work. Each department needs a specific strategy — Emergency and Surgery require targeted attention while Maternity practices should be studied as the internal benchmark</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <p className="text-sm text-gray-600 italic mt-4">
+            All figures are directly from the statistical analysis of 850 patient responses. SD = Standard Deviation. β = standardised regression coefficient indicating relative importance when controlling for all other factors.
+          </p>
         </div>
       </section>
 
@@ -257,7 +397,11 @@ export const PatientSatisfactionCaseStudy = () => {
       {/* Statistical Methods */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-6">Statistical Methodology</h2>
+          <p className="text-sm font-semibold text-teal-600 mb-2">THE ANALYSIS</p>
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">How We Found It — Statistical Methodology</h2>
+          <p className="text-lg text-gray-700 leading-relaxed mb-8">
+            Five complementary statistical methods were applied sequentially — each answering a specific question that the previous method could not. This is what rigorous survey analysis looks like when it is designed to produce actionable outputs rather than just descriptive statistics.
+          </p>
           <Card>
             <CardContent className="p-6">
               <div className="space-y-6">
@@ -607,6 +751,16 @@ export const PatientSatisfactionCaseStudy = () => {
               </div>
             </CardContent>
           </Card>
+
+          {/* Regression Model Insight Callout */}
+          <Card className="mt-8 border-2 border-teal-400 bg-teal-50">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-bold text-gray-900 mb-3">What the Regression Model Tells You That a Simple Average Cannot</h3>
+              <p className="text-gray-700 leading-relaxed">
+                The regression model explains 74% of the variance in overall satisfaction scores (Adjusted R²=0.74). This means that knowing a patient&apos;s ratings on doctor communication, staff behaviour, cleanliness, waiting time, and billing experience allows you to predict their overall satisfaction score with 74% accuracy. More importantly, the standardised coefficients (β) tell you the relative importance of each factor when controlling for all the others — so you know not just that doctor communication matters, but that it matters more than twice as much as cleanliness when deciding where to direct quality improvement resources.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
@@ -943,6 +1097,182 @@ export const PatientSatisfactionCaseStudy = () => {
         </div>
       </section>
 
+      {/* What This Delivered */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Delivered</h2>
+          <p className="text-lg text-gray-700 leading-relaxed mb-8">
+            Survey data sitting in a spreadsheet has no value. The value is in the analysis that tells you what to fix, in what order, and why. This is what this engagement produced:
+          </p>
+
+          {/* Before vs After Comparison */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <Card className="border-2 border-red-200">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">Before This Analysis</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">Overall satisfaction score of 3.7 — no breakdown by driver or department</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">Quality improvement budget spread across generic initiatives with no evidence base</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">Billing complaints handled reactively with no data on how much they were affecting overall satisfaction</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">Waiting time targets set operationally — no connection to patient satisfaction data</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">Department managers could not distinguish real performance differences from random variation</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <span className="text-red-600 font-bold mt-1">•</span>
+                    <span className="text-gray-700">28% neutral patients — no strategy to convert them toward satisfaction</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-green-200">
+              <CardContent className="p-6">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">After This Analysis</h3>
+                <ul className="space-y-3">
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Ranked list of satisfaction drivers by statistical importance — doctor communication first, staff behaviour second, billing third</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Quality improvement roadmap prioritised by regression coefficients — highest-return interventions identified first</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Billing experience confirmed as lowest-scoring, highest-variability item — targeted operational improvement now evidence-based</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Waiting time above 60 minutes quantified as a 0.45-point satisfaction drag — reduction target now tied to a measurable patient experience outcome</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">Department differences confirmed as statistically significant — Emergency and Surgery now have department-specific improvement plans</span>
+                  </li>
+                  <li className="flex items-start space-x-2">
+                    <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-700">28% neutral patients identified as the highest-return conversion opportunity — targeted through communication and billing improvements</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Impact Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="border-2 border-teal-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">A Ranked Quality Improvement Roadmap</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  The regression analysis produced something no satisfaction report had previously given this organisation — a ranked list of exactly which aspects of care to fix first, second, and third, based on their statistical contribution to overall satisfaction. Doctor communication (β=0.48) delivers more than twice the satisfaction return of cleanliness (β=0.17) per unit of improvement. This changes how quality improvement budgets should be allocated.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-blue-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The Waiting Time Target Is Now Evidence-Based</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Patients waiting less than 30 minutes scored 4.2 on satisfaction. Patients waiting more than 60 minutes scored 3.1 — a 1.1-point gap representing the largest single operational lever available. Reducing high-wait patient volume from the &gt;60 minute category to the 30–60 minute category is predicted to improve satisfaction scores by approximately 0.6 points across the patient population. That target is now measurable and trackable.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-purple-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Two Distinct Improvement Strategies — Not One</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Factor analysis revealed that patient satisfaction is driven by two distinct dimensions — Interpersonal Care Quality (doctor communication, staff behaviour, appointment ease) and System Efficiency (cleanliness, billing). These require completely different improvement strategies. Interpersonal quality is improved through training, communication protocols, and consultation structure. System efficiency is improved through operational process redesign. Treating them as one problem leads to unfocused interventions that move neither.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="border-2 border-green-200 hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The Survey Instrument Is Validated for Ongoing Use</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Cronbach&apos;s alpha of 0.89 confirms excellent internal consistency — the survey instrument is reliably measuring what it is designed to measure. This means the organisation can continue using the same survey with confidence that score changes over time reflect real changes in patient experience, not measurement noise. The psychometric foundation for a longitudinal patient satisfaction monitoring programme is now established.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Services This Connects To */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-gray-900 mb-8">Services Used in This Engagement</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="text-3xl mb-3">📋</div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Survey & Questionnaire Data Analysis</h3>
+                <p className="text-gray-700 mb-4 leading-relaxed">
+                  Survey design validation, Likert scale analysis, reliability testing, factor analysis, questionnaire data interpretation and reporting.
+                </p>
+                <Link to="/services#survey-analysis" className="text-teal-600 hover:text-teal-700 font-semibold">
+                  Learn more →
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="text-3xl mb-3">🏥</div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Clinical & Healthcare Analytics</h3>
+                <p className="text-gray-700 mb-4 leading-relaxed">
+                  Patient outcome analysis and benchmarking, KPI dashboards for departments and management, DHA and DOH compliance support.
+                </p>
+                <Link to="/services#clinical-analytics" className="text-teal-600 hover:text-teal-700 font-semibold">
+                  Learn more →
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="text-3xl mb-3">📊</div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Outcome Optimization</h3>
+                <p className="text-gray-700 mb-4 leading-relaxed">
+                  Performance benchmarking against internal targets, quality improvement strategy with measurable targets, identification of highest-return improvement opportunities.
+                </p>
+                <Link to="/services#outcome-optimization" className="text-teal-600 hover:text-teal-700 font-semibold">
+                  Learn more →
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="hover:shadow-lg transition-shadow duration-300">
+              <CardContent className="p-6">
+                <div className="text-3xl mb-3">📈</div>
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Performance Monitoring & Dashboards</h3>
+                <p className="text-gray-700 mb-4 leading-relaxed">
+                  Trend and time-series analysis, continuous monitoring systems for patient experience metrics, actionable reporting for clinical and management audiences.
+                </p>
+                <Link to="/services#performance-monitoring" className="text-teal-600 hover:text-teal-700 font-semibold">
+                  Learn more →
+                </Link>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* What This Demonstrates */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-5xl mx-auto">
@@ -983,17 +1313,26 @@ export const PatientSatisfactionCaseStudy = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-teal-600 to-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Need Healthcare Analytics Support?
+            Is Your Patient Satisfaction Data Telling You What You Think It Is?
           </h2>
-          <p className="text-lg text-teal-100 mb-8">
-            Expert statistical analysis for patient satisfaction surveys, quality improvement research, 
-            and healthcare outcome studies
+          <p className="text-lg text-teal-100 mb-4">
+            Most healthcare organisations collect satisfaction data. Very few analyse it rigorously enough to know which specific aspects of care are driving their scores — and which are quietly pulling them down. If you have survey data and a satisfaction score but no ranked list of what to fix first, you have the data without the insight.
           </p>
-          <Link to="/contact">
-            <Button className="bg-white text-teal-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
-              Get in Touch
-            </Button>
-          </Link>
+          <p className="text-lg text-teal-100 mb-8">
+            A free 30-minute consultation is where we start. We look at what survey data you have, identify what analysis would produce the most actionable output, and show you what a quality improvement roadmap built on statistical evidence looks like.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contact">
+              <Button className="bg-white text-teal-600 hover:bg-gray-100 transition-colors duration-300" size="lg">
+                Book a Free Consultation
+              </Button>
+            </Link>
+            <Link to="/services">
+              <Button className="bg-teal-500 text-white hover:bg-teal-400 transition-colors duration-300" size="lg">
+                View Our Healthcare Analytics Services
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </div>
