@@ -377,7 +377,7 @@ export const IVFCancellationRiskCaseStudy = () => {
         {/* Problem Statement */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur border-l-4 border-purple-600">
           <CardContent className="p-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Problem Statement & Clinical Context</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">The Business and Clinical Problem</h2>
             <div className="space-y-4">
               <p className="text-lg text-gray-700 leading-relaxed">
                 <strong>IVF cycle cancellation</strong> occurs when ovarian stimulation results in a poor response (too few follicles) 
@@ -1054,6 +1054,16 @@ export const IVFCancellationRiskCaseStudy = () => {
           </CardContent>
         </Card>
 
+        {/* AMH Callout */}
+        <Card className="mb-8 border-2 border-teal-400 bg-teal-50">
+          <CardContent className="p-6">
+            <h3 className="text-lg font-bold text-gray-900 mb-3">The Most Important Variable: AMH</h3>
+            <p className="text-gray-700 leading-relaxed">
+              AMH (Anti-Müllerian Hormone) was the single strongest predictor of cancellation risk across all three models. Removing AMH from the model caused the largest performance drop of any variable — an AUC decrease of 0.095 (from 0.729 to 0.634). This confirms AMH is not an optional data point at first consultation. It is the foundation of individual risk assessment. Clinics not routinely collecting AMH before stimulation are making protocol decisions with their most important predictive variable missing.
+            </p>
+          </CardContent>
+        </Card>
+
         {/* Feature Ablation */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
@@ -1212,6 +1222,124 @@ export const IVFCancellationRiskCaseStudy = () => {
           </CardContent>
         </Card>
 
+        {/* What This Delivered */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Delivered</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <Card className="border-2 border-purple-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">82% Detection Rate Before Treatment</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    The model detected 82.1% of patients who would go on to cancel — before their cycle even began. This shifts the clinical team from reactive (responding after cancellation) to proactive (adjusting protocols before stimulation).
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Patient-Level Risk Explanations</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    SHAP values transform a black-box prediction into a transparent clinical tool. When a patient is flagged as high-risk, the model shows exactly why — AMH contributed this much, age contributed this much, AFC contributed this much. This enables evidence-based patient conversations.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-teal-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">AMH Confirmed as Critical Variable</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    Feature ablation analysis confirmed AMH is irreplaceable — removing it caused the largest performance drop (AUC 0.729 → 0.634). Clinics not routinely collecting AMH at first consultation are making protocol decisions without their most important predictive variable.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-green-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Externally Validated on Independent Cohort</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    The model maintained AUC 0.711 on 200 patients not seen during training — demonstrating real-world generalizability. Models that perform well only on training data fail in clinical practice. External validation proves this model works on new patients.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Services This Connects To */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Services Used in This Engagement</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">🔬</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Reproductive & IVF Analytics</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Cycle-level outcome analysis, KPI dashboard development, cancellation rate tracking by stage, protocol benchmarking, DHA/DOH/ESHRE regulatory reporting.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#ivf-analytics')}
+                    className="text-purple-600 hover:text-purple-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">📈</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Performance Monitoring & Dashboards</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Multi-center KPI dashboard, embryologist performance metrics, seasonal trend analysis, center-level comparison reporting, on-demand export.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#performance-monitoring')}
+                    className="text-purple-600 hover:text-purple-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">🤖</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Predictive Modelling & Advanced Analytics</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Machine learning cancellation risk model, SHAP explainability, three-tier risk stratification framework, external validation on independent cohort.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#predictive-modelling')}
+                    className="text-purple-600 hover:text-purple-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">📊</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Outcome Optimization</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Drop-out and cancellation root cause analysis by stage, protocol effectiveness evaluation by patient segment, embryo quality impact assessment.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#outcome-optimization')}
+                    className="text-purple-600 hover:text-purple-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Conclusion */}
         <Card className="mb-8 border-0 shadow-lg bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-600 text-white">
           <CardContent className="p-8">
@@ -1247,19 +1375,32 @@ export const IVFCancellationRiskCaseStudy = () => {
         {/* CTA */}
         <Card className="border-0 shadow-lg bg-gradient-to-r from-purple-50 to-blue-50">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Need Predictive Modeling for Clinical Decision Support?
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Does Your Clinic Know Where Its Cycles Are Being Lost?
             </h3>
-            <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
-              Our statistical consultancy specializes in machine learning for healthcare, with emphasis on interpretability, calibration, and validation.
+            <p className="text-gray-700 mb-4 max-w-2xl mx-auto">
+              If you have cycle-level data and a cancellation rate that is not broken down by stage, patient profile, or protocol — you have the same blind spot this clinic had.
             </p>
-            <Button 
-              onClick={() => navigate('/contact')}
-              size="lg"
-              className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8"
-            >
-              Get Started Today
-            </Button>
+            <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
+              We start with a free 30-minute consultation: we look at what data you have, identify where the gaps are, and show you what is possible with what already exists.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => navigate('/contact')}
+                size="lg"
+                className="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white px-8"
+              >
+                Book a Free Consultation
+              </Button>
+              <Button 
+                onClick={() => navigate('/services')}
+                size="lg"
+                variant="outline"
+                className="border-2 border-purple-600 text-purple-600 hover:bg-purple-50 px-8"
+              >
+                View Our IVF Analytics Services
+              </Button>
+            </div>
           </CardContent>
         </Card>
 
