@@ -416,7 +416,7 @@ export const Privacy = () => {
       <section className="py-8 px-4 sm:px-6 lg:px-8 bg-gray-50">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-sm text-gray-600">
-            Last Updated: April 2026 | StatZen Analytics reviews and updates this privacy policy regularly to ensure compliance with evolving regulations
+            Last Updated: June 2026 | StatZen Analytics reviews and updates this privacy policy regularly to ensure compliance with evolving regulations
           </p>
         </div>
       </section>
