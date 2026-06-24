@@ -81,8 +81,7 @@ export const Contact = () => {
               Get in Touch
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Have a project in mind? Let's discuss how we can help you achieve 
-              your research goals with expert statistical consulting
+              Whether you have cycle data you've never properly analysed, a retention rate you can't explain, or a research study that needs statistical support — this is where the conversation starts.
             </p>
           </div>
         </div>
@@ -98,8 +97,7 @@ export const Contact = () => {
                 Contact Information
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Reach out to discuss your statistical consulting needs. 
-                I'm available for remote consultations and project collaborations.
+                Every engagement starts with a 30-minute conversation about your data, your questions, and what you actually need from the analysis. There's no obligation and no pitch — just an honest conversation about whether we're the right fit for your project.
               </p>
 
               <div className="space-y-6">
@@ -128,11 +126,7 @@ export const Contact = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
-                        <div className="space-y-1">
-                          <p className="text-gray-600">+971 504139859</p>
-                          <p className="text-gray-600">+91 8197628396</p>
-                          <p className="text-gray-600">+91 9535569056</p>
-                        </div>
+                        <p className="text-gray-600">+971 504139859</p>
                         <p className="text-sm text-gray-500 mt-2">
                           Mon-Fri, 9:00 AM - 6:00 PM GST (UAE)
                         </p>
@@ -222,7 +216,7 @@ export const Contact = () => {
                         required
                         value={formData.phone}
                         onChange={handleChange}
-                        placeholder="+1 (555) 123-4567"
+                        placeholder="+971 50 000 0000"
                         className="w-full"
                       />
                     </div>
@@ -271,12 +265,10 @@ export const Contact = () => {
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-              Ready to Start Your Project?
+              Not Sure Where to Start?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Whether you're planning a fertility research study, need support with IVF outcome analysis, 
-              or have questions about statistical methods, I'm here to help. Get in touch to discuss 
-              how specialized biostatistical consulting can support your project.
+              That's fine — most conversations begin with "I have this data and I don't know what to do with it." If you have clinical data, appointment records, survey results, or a research dataset, book a free 30-minute call. We'll look at what you have, identify what questions it can answer, and tell you honestly what the analysis would involve and whether it's the right fit.
             </p>
           </div>
         </div>
