@@ -193,10 +193,10 @@ export const IVFSuccessEstimator = () => {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8">
           <h3 className="text-3xl font-bold text-gray-900 mb-3">
-            Interactive IVF Success Estimator (Demo)
+            See Predictive Analytics in Action
           </h3>
           <p className="text-gray-600 mb-2">
-            👉 Demonstrating how biostatistical models can translate clinical variables into actionable insights
+            👉 This is a simplified demonstration of the type of predictive model we build for IVF clinics — using the same clinical variables collected at first consultation. Enter patient parameters to see how pre-treatment data translates into risk stratification.
           </p>
           <p className="text-sm text-gray-500 italic">
             This dashboard uses simulated data for demonstration purposes

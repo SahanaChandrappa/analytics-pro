@@ -54,11 +54,11 @@ export const Home = () => {
   ];
 
   const whyChoosePoints = [
-    'Specialized expertise in fertility hospitals and healthcare analytics',
-    'Strong focus on IVF outcome analysis and clinical data interpretation',
-    'Advanced statistical modeling and predictive analytics capabilities',
-    'Aligned with regulatory frameworks (DHA, DOH, MOH, NABH, JCI, NARI)',
-    'Clear, actionable reporting tailored for clinicians and stakeholders'
+    '3+ years working inside UAE fertility hospitals — we understand IVF data because we\'ve lived in it, not just analysed it from the outside',
+    'Every engagement is anchored to a measurable outcome — not a report, a recommendation, or a methodology document',
+    'We work across the full analytical stack — R, Python, SPSS, STATA, dashboard development, predictive modelling — so you get the right tool for your specific question',
+    'Aligned with DHA, DOH, MOH, and JCI frameworks — your outputs are regulatory-ready from day one',
+    'Plain language reporting for clinical and management audiences — the findings land with the people who need to act on them, not just the people who commissioned the analysis'
   ];
 
   const whoWeWorkWith = [
@@ -101,24 +101,25 @@ export const Home = () => {
             }`}
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
-              Expert Biostatistical Consulting
-              <span className="block text-blue-600 mt-2">for IVF, Healthcare & Research</span>
+              Your Clinical Data
+              <span className="block mt-2">Is Telling You Something.</span>
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 mb-4 max-w-3xl mx-auto">
-              We provide specialized biostatistical consulting with hands-on experience in 
-              fertility hospitals, clinical research, and healthcare analytics.
+            <p className="text-2xl md:text-3xl font-semibold mb-6 max-w-3xl mx-auto">
+              <span className="text-blue-600">Are You Listening to It?</span>
+            </p>
+            <p className="text-lg text-gray-600 mb-4 max-w-3xl mx-auto">
+              Most healthcare clinics and fertility centers collect more data than they know what to do with. We turn that data into decisions — identifying where revenue is leaking, which patients are at risk, and what your numbers are actually telling you.
             </p>
             <p className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
-              Transforming complex data into actionable insights that support clinical decisions, 
-              improve patient outcomes, and strengthen research.
+              StatZen Analytics specialises in healthcare biostatistics and clinical analytics for IVF clinics, hospitals, polyclinics, and research teams across the UAE.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/services">
+              <Link to="/case-studies">
                 <Button
                   size="lg"
                   className="bg-blue-600 hover:bg-blue-700 text-white transition-colors duration-300"
                 >
-                  Explore Services
+                  See What We've Built
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
@@ -128,7 +129,7 @@ export const Home = () => {
                   variant="outline"
                   className="border-blue-600 text-blue-600 hover:bg-blue-50 transition-colors duration-300"
                 >
-                  Get in Touch
+                  Book a Free Consultation
                 </Button>
               </Link>
             </div>
@@ -157,13 +158,16 @@ export const Home = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            Data-Driven Biostatistics & Healthcare Analytics
+            We Find What Your Data Is Costing You
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            At StatZen Analytics, we transform complex clinical and healthcare data into clear, actionable, and decision-ready insights.
+            Every clinic has performance gaps. Most of them are invisible — not because the data doesn't exist, but because nobody has structured it into a question worth answering.
+          </p>
+          <p className="text-lg text-gray-700 leading-relaxed mb-6">
+            A 7% cycle cancellation rate sounds like a clinical statistic. It's also approximately 50 cycles per year that didn't reach retrieval. A 57% first-visit non-return rate sounds like a patient behaviour problem. It's actually a scheduling problem — and the data shows exactly where.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We support fertility clinics, hospitals, healthcare organizations, and research teams in improving outcomes, ensuring data quality, and aligning with regulatory and accreditation expectations across the UAE and India.
+            We work with fertility clinics, hospitals, specialty clinics, polyclinics, and research teams across the UAE to find those gaps — and quantify what closing them is worth.
           </p>
         </div>
       </section>
@@ -176,8 +180,7 @@ export const Home = () => {
               Our Core Services
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Comprehensive statistical consulting tailored to fertility clinics, hospitals, 
-              research teams, and healthcare organizations
+              Each engagement starts with your data and ends with a decision. Here's what that looks like across our three core service areas.
             </p>
           </div>
 
@@ -268,6 +271,9 @@ export const Home = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               Who We Work With
             </h2>
+            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              Every segment has different data, different regulatory requirements, and different questions worth answering. We work across all of them.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -288,18 +294,17 @@ export const Home = () => {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-blue-600">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Ready to Transform Your Healthcare Data into Insights?
+            Ready to See What Your Data Is Actually Telling You?
           </h2>
           <p className="text-lg text-blue-100 mb-8">
-            Let's discuss how biostatistical expertise can support your clinical, operational, 
-            or research goals
+            Most clinics have more useful data than they realise — and more performance gaps than their current reporting shows. A free 30-minute consultation is where we start: your data, your questions, your numbers.
           </p>
           <Link to="/contact">
             <Button
               size="lg"
               className="bg-white text-blue-600 hover:bg-gray-100 transition-colors duration-300 flex items-center justify-center mx-auto space-x-2"
             >
-              <span>Schedule a Consultation</span>
+              <span>Book a Free Consultation</span>
               <span className="text-xl">👉</span>
             </Button>
           </Link>

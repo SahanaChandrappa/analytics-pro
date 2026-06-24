@@ -258,10 +258,10 @@ export const consultantInfo = {
 };
 
 export const stats = [
-  { number: "3+", label: "Years Experience in Fertility Hospital Analytics" },
-  { number: "Multiple", label: "Clinical Projects across IVF and patient data analysis" },
-  { number: "Specialized", label: "Expertise in reproductive health data" },
-  { number: "Advanced", label: "Analytics for IVF outcomes and reporting" }
+  { number: "3+", label: "Years in UAE Healthcare Analytics" },
+  { number: "Multiple", label: "Clinical Projects Across IVF and Patient Data" },
+  { number: "Specialized", label: "Expertise in Reproductive Health and Clinical Data" },
+  { number: "Advanced", label: "Statistical Methods Applied to Real Clinical Problems" }
 ];
 
 export const blogPosts = [
