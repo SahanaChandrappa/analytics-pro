@@ -81,7 +81,7 @@ export const Contact = () => {
               Get in Touch
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
-              Whether you have cycle data you've never properly analysed, a retention rate you can't explain, or a research study that needs statistical support — this is where the conversation starts.
+              Whether you have cycle data you've never properly analysed, a retention rate you can't explain, or a research study that needs statistical support, this is where the conversation starts.
             </p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export const Contact = () => {
                 Contact Information
               </h2>
               <p className="text-lg text-gray-600 mb-8">
-                Every engagement starts with a 30-minute conversation about your data, your questions, and what you actually need from the analysis. There's no obligation and no pitch — just an honest conversation about whether we're the right fit for your project.
+                Every engagement starts with a 30-minute conversation about your data, your questions, and what you actually need from the analysis. There's no obligation and no pitch, just an honest conversation about whether we're the right fit for your project.
               </p>
 
               <div className="space-y-6">

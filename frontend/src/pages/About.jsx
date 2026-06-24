@@ -7,7 +7,7 @@ export const About = () => {
   const stats = [
     { number: "3+", label: "Years Experience in fertility hospital analytics, clinical data analysis, and healthcare research" },
     { number: "Clinical", label: "Project experience spanning IVF cycle analysis, hospital performance data, oncology datasets, and patient-level operational analytics" },
-    { number: "Specialized", label: "Domain expertise in UAE healthcare — DHA, DOH, and MOH regulatory frameworks, IVF clinical workflows, and fertility hospital data environments" },
+    { number: "Specialized", label: "Domain expertise in UAE healthcare: DHA, DOH, and MOH regulatory frameworks, IVF clinical workflows, and fertility hospital data environments" },
     { number: "Advanced", label: "Statistical toolkit covering R, Python, SPSS, STATA, machine learning, predictive modelling, and interactive dashboard development" }
   ];
 
@@ -36,22 +36,22 @@ export const About = () => {
     {
       icon: Target,
       title: 'Precision',
-      description: 'Every analysis is built on the right method for the specific question — not the most familiar method, or the quickest one. Statistical rigour is non-negotiable because the decisions that follow from it are clinical ones.'
+      description: 'Every analysis is built on the right method for the specific question, not the most familiar method, or the quickest one. Statistical rigour is non-negotiable because the decisions that follow from it are clinical ones.'
     },
     {
       icon: Briefcase,
       title: 'Clinical Understanding',
-      description: 'We have worked inside UAE fertility hospitals and healthcare settings — not just analysed data from them. That means we understand clinical workflows, regulatory expectations, and what decision-makers actually need from an analytics output.'
+      description: 'We have worked inside UAE fertility hospitals and healthcare settings, not just analysed data from them. That means we understand clinical workflows, regulatory expectations, and what decision-makers actually need from an analytics output.'
     },
     {
       icon: Eye,
       title: 'Clarity',
-      description: 'The output of every engagement is something a clinician or manager can act on. Not a methodology document. Not a statistical appendix. A clear, specific answer to the question that was asked — presented in language that lands with the people who need to use it.'
+      description: 'The output of every engagement is something a clinician or manager can act on. Not a methodology document. Not a statistical appendix. A clear, specific answer to the question that was asked, presented in language that lands with the people who need to use it.'
     },
     {
       icon: Award,
       title: 'Excellence',
-      description: 'High standards at every stage — from data cleaning and validation through to final reporting. Because an insight built on poor data quality is not an insight. It is a risk.'
+      description: 'High standards at every stage, from data cleaning and validation through to final reporting. Because an insight built on poor data quality is not an insight. It is a risk.'
     }
   ];
 
@@ -66,7 +66,7 @@ export const About = () => {
         "Treatment effectiveness evaluation",
         "Clinical data interpretation and research methodology"
       ],
-      bio: "Sahana founded StatZen Analytics after 3+ years working as a biostatistician inside a UAE fertility hospital — building outcome reports, supporting clinical teams with cycle-level data analysis, and developing the regulatory reporting infrastructure that IVF clinics in the UAE are required to maintain. She has worked directly with IVF cycle data, patient-level records, and clinical research teams in a hospital setting — not in a consultancy looking in from the outside. That experience is the foundation of everything StatZen delivers."
+      bio: "Sahana founded StatZen Analytics after 3+ years working as a biostatistician inside a UAE fertility hospital, building outcome reports, supporting clinical teams with cycle-level data analysis, and developing the regulatory reporting infrastructure that IVF clinics in the UAE are required to maintain. She has worked directly with IVF cycle data, patient-level records, and clinical research teams in a hospital setting, not in a consultancy looking in from the outside. That experience is the foundation of everything StatZen delivers."
     },
     {
       name: "Naveenkumar R",
@@ -78,7 +78,7 @@ export const About = () => {
         "Thesis and research methodology support",
         "Statistical modeling and interpretation"
       ],
-      bio: "Naveen brings clinical and research analytics experience spanning hospital data, oncology datasets, and academic research support. He works with healthcare professionals and research teams to ensure that data is structured correctly, analysed rigorously, and presented in a form that supports decision-making and publication. His background in questionnaire analysis, survival methods, and statistical modelling complements Sahana's IVF and fertility domain expertise — giving StatZen the coverage to work across the full range of UAE healthcare and research contexts."
+      bio: "Naveen brings clinical and research analytics experience spanning hospital data, oncology datasets, and academic research support. He works with healthcare professionals and research teams to ensure that data is structured correctly, analysed rigorously, and presented in a form that supports decision-making and publication. His background in questionnaire analysis, survival methods, and statistical modelling complements Sahana's IVF and fertility domain expertise, giving StatZen the coverage to work across the full range of UAE healthcare and research contexts."
     }
   ];
 
@@ -103,10 +103,10 @@ export const About = () => {
               About StatZen Analytics
             </h1>
             <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-4">
-              StatZen Analytics was built on a simple observation: most healthcare clinics in the UAE collect more data than they know what to do with — and very few have the statistical infrastructure to turn that data into decisions that actually change outcomes.
+              StatZen Analytics was built on a simple observation: most healthcare clinics in the UAE collect more data than they know what to do with, and very few have the statistical infrastructure to turn that data into decisions that actually change outcomes.
             </p>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-              We are a UAE-based healthcare analytics consultancy founded by a biostatistician with over 3 years of hands-on experience working inside a UAE fertility hospital — analysing real cycle data, supporting real clinical teams, and understanding firsthand what the gap between data and decision-making actually costs a clinic. We work with IVF clinics, hospitals, polyclinics, and research teams across the UAE to close that gap.
+              We are a UAE-based healthcare analytics consultancy founded by a biostatistician with over 3 years of hands-on experience working inside a UAE fertility hospital, analysing real cycle data, supporting real clinical teams, and understanding firsthand what the gap between data and decision-making actually costs a clinic. We work with IVF clinics, hospitals, polyclinics, and research teams across the UAE to close that gap.
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export const About = () => {
                 Our Mission
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
-                To help UAE healthcare providers and research teams find what their data is actually telling them — and act on it.
+                To help UAE healthcare providers and research teams find what their data is actually telling them and act on it.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed mb-6">
                 We believe the gap between clinical data and clinical decision-making is one of the most underleveraged problems in UAE healthcare. Most clinics have the data. Very few have the analytical infrastructure to turn it into a ranked list of what to fix, in what order, and why.
@@ -164,13 +164,13 @@ export const About = () => {
           </h2>
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              StatZen Analytics was founded after 3+ years of working inside a UAE fertility hospital — not as a consultant looking in from the outside, but as part of the clinical analytics team. That experience involved working directly with IVF cycle data, supporting clinical decision-making with outcome analysis, building reporting systems for regulatory submissions, and understanding how clinical teams actually use — and often don't use — the data available to them.
+              StatZen Analytics was founded after 3+ years of working inside a UAE fertility hospital, not as a consultant looking in from the outside, but as part of the clinical analytics team. That experience involved working directly with IVF cycle data, supporting clinical decision-making with outcome analysis, building reporting systems for regulatory submissions, and understanding how clinical teams actually use (and often don't use) the data available to them.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              That insider perspective is what makes StatZen different from a general statistics consultancy. We don't need to be briefed on what AMH is, why cycle cancellation rate matters, or what a DHA compliance report requires. We've built them. We know where the gaps are in how most clinics currently manage their data — because we've sat inside those gaps.
+              That insider perspective is what makes StatZen different from a general statistics consultancy. We don't need to be briefed on what AMH is, why cycle cancellation rate matters, or what a DHA compliance report requires. We've built them. We know where the gaps are in how most clinics currently manage their data because we've sat inside those gaps.
             </p>
             <p className="text-lg text-gray-700 leading-relaxed mb-4">
-              The work since then has extended across hospital performance analytics, patient satisfaction research, oncology survival analysis, predictive modelling, and KPI dashboard development — across UAE clinic types and patient populations.
+              The work since then has extended across hospital performance analytics, patient satisfaction research, oncology survival analysis, predictive modelling, and KPI dashboard development across UAE clinic types and patient populations.
             </p>
             <p className="text-lg text-gray-700 mb-4">Our work has involved:</p>
             <ul className="space-y-3 mb-6">
@@ -182,7 +182,7 @@ export const About = () => {
               ))}
             </ul>
             <p className="text-lg text-gray-700 leading-relaxed">
-              Every engagement starts with your data and your question. The statistical method follows from both — not the other way around.
+              Every engagement starts with your data and your question. The statistical method follows from both, not the other way around.
             </p>
           </div>
         </div>
@@ -253,10 +253,10 @@ export const About = () => {
             There is a meaningful difference between a statistician who analyses healthcare data and one who has worked inside a healthcare environment.
           </p>
           <p className="text-lg text-blue-100 leading-relaxed mb-6">
-            The first knows how to run the analysis. The second knows why the cancellation happened at day 8 rather than day 6, what an AMH of 0.4 ng/mL means for stimulation planning, and why the compliance report needs to be structured the way the DHA expects it — not the way the analysis software produces it by default.
+            The first knows how to run the analysis. The second knows why the cancellation happened at day 8 rather than day 6, what an AMH of 0.4 ng/mL means for stimulation planning, and why the compliance report needs to be structured the way the DHA expects it, not the way the analysis software produces it by default.
           </p>
           <p className="text-lg text-blue-100 leading-relaxed">
-            StatZen Analytics brings both. The statistical rigour to execute analyses that hold up to peer review or regulatory scrutiny. The clinical domain knowledge to ask the right questions before the analysis begins — and interpret the answers in a way that is useful to the people who need to act on them.
+            StatZen Analytics brings both. The statistical rigour to execute analyses that hold up to peer review or regulatory scrutiny. The clinical domain knowledge to ask the right questions before the analysis begins and interpret the answers in a way that is useful to the people who need to act on them.
           </p>
         </div>
       </section>
@@ -346,9 +346,9 @@ export const About = () => {
           </h2>
           <div className="bg-white p-8 rounded-lg shadow-sm border border-gray-200">
             <p className="text-lg text-gray-700 leading-relaxed text-center">
-              Sahana brings deep IVF and fertility hospital domain expertise — the kind that comes from working inside a clinical environment rather than consulting into one. Naveen brings broad healthcare and research analytics experience across hospitals, oncology, and academic settings.
+              Sahana brings deep IVF and fertility hospital domain expertise, the kind that comes from working inside a clinical environment rather than consulting into one. Naveen brings broad healthcare and research analytics experience across hospitals, oncology, and academic settings.
               <br/><br/>
-              Together that means StatZen Analytics can take on the full range of UAE healthcare analytics work — from cycle-level IVF outcome analysis and regulatory reporting through to hospital performance dashboards, patient satisfaction research, survival analysis for clinical publications, and predictive modelling for risk stratification — without losing the domain depth that makes the analysis meaningful.
+              Together that means StatZen Analytics can take on the full range of UAE healthcare analytics work, from cycle-level IVF outcome analysis and regulatory reporting through to hospital performance dashboards, patient satisfaction research, survival analysis for clinical publications, and predictive modelling for risk stratification, without losing the domain depth that makes the analysis meaningful.
               <br/><br/>
               We are not a generalist statistics firm that happens to serve healthcare. We are a healthcare analytics consultancy that happens to be exceptionally good at statistics.
             </p>
@@ -395,7 +395,7 @@ export const About = () => {
           {/* Additional Info */}
           <div className="mt-12 text-center">
             <p className="text-gray-600 max-w-3xl mx-auto">
-              We work across the complete data workflow — from raw data cleaning and validation through statistical modelling, visualisation, and reporting. Every output is built to the standard required by the audience it is going to: regulatory-ready for DHA and DOH submissions, publication-ready for peer-reviewed journals, and management-ready for clinic directors and hospital COOs.
+              We work across the complete data workflow, from raw data cleaning and validation through statistical modelling, visualisation, and reporting. Every output is built to the standard required by the audience it is going to: regulatory-ready for DHA and DOH submissions, publication-ready for peer-reviewed journals, and management-ready for clinic directors and hospital COOs.
             </p>
           </div>
         </div>

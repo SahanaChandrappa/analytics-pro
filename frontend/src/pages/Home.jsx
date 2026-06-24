@@ -54,11 +54,11 @@ export const Home = () => {
   ];
 
   const whyChoosePoints = [
-    '3+ years working inside UAE fertility hospitals — we understand IVF data because we\'ve lived in it, not just analysed it from the outside',
-    'Every engagement is anchored to a measurable outcome — not a report, a recommendation, or a methodology document',
-    'We work across the full analytical stack — R, Python, SPSS, STATA, dashboard development, predictive modelling — so you get the right tool for your specific question',
-    'Aligned with DHA, DOH, MOH, and JCI frameworks — your outputs are regulatory-ready from day one',
-    'Plain language reporting for clinical and management audiences — the findings land with the people who need to act on them, not just the people who commissioned the analysis'
+    '3+ years working inside UAE fertility hospitals. We understand IVF data because we\'ve lived in it, not just analysed it from the outside',
+    'Every engagement is anchored to a measurable outcome. Not a report, a recommendation, or a methodology document',
+    'We work across the full analytical stack: R, Python, SPSS, STATA, dashboard development, predictive modelling. You get the right tool for your specific question',
+    'Aligned with DHA, DOH, MOH, and JCI frameworks. Your outputs are regulatory-ready from day one',
+    'Plain language reporting for clinical and management audiences. The findings land with the people who need to act on them, not just the people who commissioned the analysis'
   ];
 
   const whoWeWorkWith = [
@@ -108,7 +108,7 @@ export const Home = () => {
               <span className="text-blue-600">Are You Listening to It?</span>
             </p>
             <p className="text-lg text-gray-600 mb-4 max-w-3xl mx-auto">
-              Most healthcare clinics and fertility centers collect more data than they know what to do with. We turn that data into decisions — identifying where revenue is leaking, which patients are at risk, and what your numbers are actually telling you.
+              Most healthcare clinics and fertility centers collect more data than they know what to do with. We turn that data into decisions, identifying where revenue is leaking, which patients are at risk, and what your numbers are actually telling you.
             </p>
             <p className="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
               StatZen Analytics specialises in healthcare biostatistics and clinical analytics for IVF clinics, hospitals, polyclinics, and research teams across the UAE.
@@ -161,13 +161,13 @@ export const Home = () => {
             We Find What Your Data Is Costing You
           </h2>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            Every clinic has performance gaps. Most of them are invisible — not because the data doesn't exist, but because nobody has structured it into a question worth answering.
+            Every clinic has performance gaps. Most of them are invisible, not because the data doesn't exist, but because nobody has structured it into a question worth answering.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed mb-6">
-            A 7% cycle cancellation rate sounds like a clinical statistic. It's also approximately 50 cycles per year that didn't reach retrieval. A 57% first-visit non-return rate sounds like a patient behaviour problem. It's actually a scheduling problem — and the data shows exactly where.
+            A 7% cycle cancellation rate sounds like a clinical statistic. It's also approximately 50 cycles per year that didn't reach retrieval. A 57% first-visit non-return rate sounds like a patient behaviour problem. It's actually a scheduling problem, and the data shows exactly where.
           </p>
           <p className="text-lg text-gray-700 leading-relaxed">
-            We work with fertility clinics, hospitals, specialty clinics, polyclinics, and research teams across the UAE to find those gaps — and quantify what closing them is worth.
+            We work with fertility clinics, hospitals, specialty clinics, polyclinics, and research teams across the UAE to find those gaps and quantify what closing them is worth.
           </p>
         </div>
       </section>

@@ -196,7 +196,7 @@ export const IVFSuccessEstimator = () => {
             See Predictive Analytics in Action
           </h3>
           <p className="text-gray-600 mb-2">
-            👉 This is a simplified demonstration of the type of predictive model we build for IVF clinics — using the same clinical variables collected at first consultation. Enter patient parameters to see how pre-treatment data translates into risk stratification.
+            👉 This is a simplified demonstration of the type of predictive model we build for IVF clinics, using the same clinical variables collected at first consultation. Enter patient parameters to see how pre-treatment data translates into risk stratification.
           </p>
           <p className="text-sm text-gray-500 italic">
             This dashboard uses simulated data for demonstration purposes
