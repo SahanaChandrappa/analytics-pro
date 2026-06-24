@@ -215,6 +215,31 @@ export const caseStudies = [
       "Time-varying biomarker analysis showed rising CA 15-3 independently predicted subsequent death (HR=1.04 per U/mL, p<0.001)",
       "Combined treatment significantly altered biomarker trajectories with 40% greater decline vs untreated patients (treatment×time interaction p<0.001)"
     ]
+  },
+  {
+    id: 8,
+    slug: "clinic-patient-retention",
+    title: "Why Patients Don't Come Back",
+    category: "Clinical Analytics",
+    description: "How operational analytics identified that patients waiting >45 minutes had 67% lower odds of returning — and built the monitoring system to fix it.",
+    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+    overview: "Patient retention analytics for a UAE multi-specialty clinic analyzing 1,200 visits across 4 departments to identify operational factors driving patient non-return.",
+    methodology: "Descriptive analytics, patient satisfaction regression analysis, logistic regression for retention prediction, and KPI dashboard development with monthly monitoring.",
+    sampleSize: "1,200 patient visits over 12 months",
+    duration: "12 months retrospective analysis + ongoing monitoring",
+    statisticalTests: [
+      "Descriptive Analytics",
+      "Multiple Regression (Satisfaction Drivers)",
+      "Logistic Regression (Return Prediction)",
+      "Chi-square Tests",
+      "Performance Benchmarking"
+    ],
+    keyFindings: [
+      "Patients waiting >45 minutes on first visit had 67% lower odds of returning (OR=0.33, p<0.001)",
+      "Physiotherapy department retention (31.3%) was 11.7 percentage points below clinic average",
+      "Evening appointment no-show rate (23.6%) vs morning (11.0%) generated 220 empty slots monthly",
+      "Wait time experience was strongest satisfaction predictor (β=0.38) in polyclinic setting"
+    ]
   }
 ];
 
@@ -240,213 +265,5 @@ export const stats = [
 ];
 
 export const blogPosts = [
-  {
-    id: 1,
-    slug: "understanding-ivf-success-rates",
-    title: "Understanding IVF Success Rates: A Statistical Perspective",
-    date: "2024-12-15",
-    author: "StatZen Analytics Team",
-    category: "IVF Research",
-    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
-    summary: "Explore how statistical analysis reveals the true factors behind IVF success rates and what clinics should measure to improve patient outcomes.",
-    content: `
-      <p>IVF success rates are often reported as a single percentage, but the reality is far more nuanced. Understanding these rates from a statistical perspective can help clinics improve outcomes and set realistic expectations for patients.</p>
-      
-      <h2>The Challenge with Simple Success Rates</h2>
-      <p>A clinic reporting a "40% success rate" may sound promising, but this number can be misleading without proper context. Statistical analysis shows that success rates vary dramatically based on:</p>
-      <ul>
-        <li>Patient age (the strongest predictor)</li>
-        <li>Ovarian reserve markers (AMH, AFC)</li>
-        <li>Previous treatment history</li>
-        <li>Embryo quality and stage</li>
-        <li>Diagnosis and infertility factors</li>
-      </ul>
-      
-      <h2>Age-Stratified Analysis</h2>
-      <p>Our analysis of multi-center data reveals that age-stratified success rates provide far more accurate predictions. Women under 35 may see success rates above 50%, while those over 40 typically see rates below 20%. Reporting aggregated numbers masks these critical differences.</p>
-      
-      <h2>The Role of Predictive Modeling</h2>
-      <p>Modern statistical techniques, including logistic regression and machine learning models, can predict individual patient success probabilities with greater accuracy than population averages. By incorporating multiple clinical and demographic factors, these models help clinicians provide personalized counseling.</p>
-      
-      <h2>Key Recommendations for Clinics</h2>
-      <ul>
-        <li>Report success rates stratified by age groups</li>
-        <li>Include cumulative live birth rates across multiple cycles</li>
-        <li>Track and report cycle cancellation rates</li>
-        <li>Implement predictive models for patient counseling</li>
-        <li>Regularly audit data quality and outcome definitions</li>
-      </ul>
-      
-      <p>At StatZen Analytics, we help fertility clinics implement robust statistical frameworks for outcome tracking and reporting. Contact us to learn how data-driven insights can improve your clinical practice.</p>
-    `
-  },
-  {
-    id: 2,
-    slug: "predictive-analytics-fertility-treatment",
-    title: "Predictive Analytics in Fertility Treatment: Beyond Traditional Methods",
-    date: "2024-12-08",
-    author: "StatZen Analytics Team",
-    category: "Predictive Modeling",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-    summary: "Discover how machine learning and advanced statistical models are transforming fertility treatment planning and improving patient counseling.",
-    content: `
-      <p>Traditional fertility treatment planning relies heavily on clinical experience and basic demographic factors. However, advanced predictive analytics is revolutionizing how clinicians approach treatment decisions and patient counseling.</p>
-      
-      <h2>The Evolution of Fertility Prediction</h2>
-      <p>Historically, fertility specialists used simple scoring systems or clinical judgment to predict treatment success. While valuable, these approaches have limitations in capturing complex interactions between multiple factors.</p>
-      
-      <h2>Machine Learning Approaches</h2>
-      <p>Modern predictive models leverage machine learning algorithms that can identify subtle patterns in large datasets:</p>
-      <ul>
-        <li><strong>Random Forest Models:</strong> Excel at capturing non-linear relationships between clinical variables</li>
-        <li><strong>Gradient Boosting:</strong> Provides high accuracy for outcome prediction</li>
-        <li><strong>Neural Networks:</strong> Can model highly complex interactions in large datasets</li>
-      </ul>
-      
-      <h2>Real-World Applications</h2>
-      <p>We've successfully implemented predictive models for:</p>
-      <ul>
-        <li>IVF cycle cancellation risk assessment</li>
-        <li>Optimal embryo transfer timing</li>
-        <li>Ovarian response prediction</li>
-        <li>Live birth probability estimation</li>
-        <li>Treatment protocol optimization</li>
-      </ul>
-      
-      <h2>Interpreting Model Predictions</h2>
-      <p>One challenge with machine learning is interpretability. We use SHAP (SHapley Additive exPlanations) values to explain individual predictions, allowing clinicians to understand which factors drive each patient's risk score.</p>
-      
-      <h2>Implementation Considerations</h2>
-      <p>Successful deployment of predictive models requires:</p>
-      <ul>
-        <li>High-quality, consistently collected data</li>
-        <li>Regular model validation and recalibration</li>
-        <li>Clinical integration and staff training</li>
-        <li>Patient-friendly communication tools</li>
-        <li>Ongoing monitoring of model performance</li>
-      </ul>
-      
-      <p>Predictive analytics represents the future of personalized fertility medicine. Our team specializes in developing, validating, and implementing these tools in clinical practice.</p>
-    `
-  },
-  {
-    id: 3,
-    slug: "data-quality-clinical-research",
-    title: "Data Quality in Clinical Research: Why It Matters More Than You Think",
-    date: "2024-12-01",
-    author: "StatZen Analytics Team",
-    category: "Data Quality",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
-    summary: "Poor data quality can undermine even the best research studies. Learn the critical steps to ensure your clinical data is accurate, complete, and reliable.",
-    content: `
-      <p>In clinical research, data quality is often overlooked until problems arise during analysis. However, poor data quality can compromise study validity, delay publications, and lead to incorrect conclusions.</p>
-      
-      <h2>The Hidden Cost of Bad Data</h2>
-      <p>Research shows that data quality issues account for significant delays in clinical trials and research projects. Common problems include:</p>
-      <ul>
-        <li>Missing or incomplete records</li>
-        <li>Inconsistent variable definitions</li>
-        <li>Data entry errors and typos</li>
-        <li>Outliers and implausible values</li>
-        <li>Lack of standardization across sites</li>
-      </ul>
-      
-      <h2>Data Quality Dimensions</h2>
-      <p>We assess data quality across six key dimensions:</p>
-      <ul>
-        <li><strong>Completeness:</strong> Are all required fields populated?</li>
-        <li><strong>Accuracy:</strong> Do values reflect true measurements?</li>
-        <li><strong>Consistency:</strong> Are definitions uniform across the dataset?</li>
-        <li><strong>Validity:</strong> Do values fall within acceptable ranges?</li>
-        <li><strong>Timeliness:</strong> Is data entered promptly and updated regularly?</li>
-        <li><strong>Integrity:</strong> Are relationships between data points maintained?</li>
-      </ul>
-      
-      <h2>Our Data Audit Process</h2>
-      <p>A comprehensive data quality audit includes:</p>
-      <ol>
-        <li><strong>Initial Assessment:</strong> Overview of database structure and completeness</li>
-        <li><strong>Validation Rules:</strong> Check for out-of-range values and logical inconsistencies</li>
-        <li><strong>Cross-Field Validation:</strong> Verify relationships between related variables</li>
-        <li><strong>Duplicate Detection:</strong> Identify potential duplicate records</li>
-        <li><strong>Missing Data Analysis:</strong> Assess patterns and implications of missing values</li>
-        <li><strong>Recommendations Report:</strong> Prioritized action items for improvement</li>
-      </ol>
-      
-      <h2>Best Practices for Data Collection</h2>
-      <ul>
-        <li>Implement real-time validation rules in data entry systems</li>
-        <li>Use standardized coding systems (ICD-10, SNOMED CT)</li>
-        <li>Provide clear data dictionaries and training materials</li>
-        <li>Schedule regular data quality reviews</li>
-        <li>Establish audit trails for data modifications</li>
-      </ul>
-      
-      <h2>Regulatory Requirements</h2>
-      <p>For clinical trials and regulatory submissions, data quality is not optional. FDA and EMA guidelines require documented data verification processes and audit trails.</p>
-      
-      <p>Our Clinical Data Audit service helps research teams identify and resolve data quality issues before they impact study outcomes or regulatory submissions.</p>
-    `
-  },
-  {
-    id: 4,
-    slug: "survival-analysis-oncology-research",
-    title: "Survival Analysis in Oncology: Statistical Methods That Save Lives",
-    date: "2024-11-24",
-    author: "StatZen Analytics Team",
-    category: "Biostatistics",
-    image: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&q=80",
-    summary: "From Kaplan-Meier curves to competing risks models, learn how survival analysis methods provide critical insights for cancer treatment research.",
-    content: `
-      <p>Survival analysis is the cornerstone of oncology research, providing essential tools for understanding treatment effectiveness, patient prognosis, and disease progression. Modern survival methods go far beyond simple Kaplan-Meier curves.</p>
-      
-      <h2>Why Standard Statistical Methods Fall Short</h2>
-      <p>Cancer outcomes involve time-to-event data with unique characteristics:</p>
-      <ul>
-        <li>Not all patients experience the event during study follow-up (censoring)</li>
-        <li>Follow-up times vary across patients</li>
-        <li>Multiple competing outcomes may occur</li>
-        <li>Biomarker values change over time</li>
-      </ul>
-      <p>Traditional statistical tests like t-tests or chi-square cannot properly handle these complexities.</p>
-      
-      <h2>Essential Survival Analysis Methods</h2>
-      
-      <h3>1. Kaplan-Meier Analysis</h3>
-      <p>The foundational method for estimating survival probabilities over time. Kaplan-Meier curves provide intuitive visualizations of treatment differences and identify critical time points where survival curves diverge.</p>
-      
-      <h3>2. Cox Proportional Hazards Regression</h3>
-      <p>The workhorse of multivariable survival analysis. Cox models estimate adjusted hazard ratios while controlling for confounding factors like age, stage, and comorbidities.</p>
-      
-      <h3>3. Competing Risks Analysis</h3>
-      <p>Cancer patients may die from treatment complications, other diseases, or the cancer itself. Competing risks methods (Fine-Gray models) properly account for these multiple outcomes, preventing overestimation of cancer-specific mortality.</p>
-      
-      <h3>4. Time-Varying Covariates</h3>
-      <p>Many clinical factors change during follow-up (biomarker levels, treatment adherence, disease progression). Time-varying Cox models incorporate these dynamic measurements to improve risk prediction.</p>
-      
-      <h3>5. Longitudinal Data Analysis</h3>
-      <p>Mixed-effects models analyze repeated measurements of biomarkers or quality of life scores over time, helping identify treatment effects on disease trajectories.</p>
-      
-      <h2>Real-World Impact</h2>
-      <p>Our oncology survival analyses have enabled:</p>
-      <ul>
-        <li>Identification of stage-specific treatment benefits</li>
-        <li>Development of prognostic nomograms for patient counseling</li>
-        <li>Evaluation of biomarker trajectories predicting outcomes</li>
-        <li>Accurate risk stratification for clinical trial enrollment</li>
-      </ul>
-      
-      <h2>Reporting Guidelines</h2>
-      <p>High-quality survival analysis reporting should include:</p>
-      <ul>
-        <li>Clear definition of time zero and event of interest</li>
-        <li>Censoring mechanism and follow-up procedures</li>
-        <li>Assessment of proportional hazards assumption</li>
-        <li>Multivariable model building strategy</li>
-        <li>Model discrimination (C-statistic) and calibration</li>
-      </ul>
-      
-      <p>Whether you're conducting clinical trials, registry studies, or retrospective analyses, rigorous survival analysis methods are essential for generating reliable evidence that informs cancer treatment decisions.</p>
-    `
-  }
+  // Blog posts removed - empty array
 ];
