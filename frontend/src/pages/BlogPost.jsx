@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Calendar, User, Tag } from 'lucide-react';
+import { ArrowLeft, Calendar, Clock, Tag, ArrowRight } from 'lucide-react';
 import { Badge } from '../components/ui/badge';
 import { blogPosts } from '../mockData';
 
@@ -35,7 +35,7 @@ export const BlogPost = () => {
     <div className="min-h-screen bg-white">
       <Helmet>
         <title>{`${post.title} - StatZen Analytics Blog`}</title>
-        <meta name="description" content={post.summary} />
+        <meta name="description" content={post.seoDescription} />
         <link rel="canonical" href={`https://statzenanalytics.com/blog/${post.slug}`} />
       </Helmet>
 
@@ -58,28 +58,42 @@ export const BlogPost = () => {
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-6 text-gray-600 mb-8">
+          {/* Meta Info Bar */}
+          <div className="flex flex-wrap items-center gap-6 text-gray-600 mb-6">
             <div className="flex items-center space-x-2">
               <Calendar className="w-5 h-5" />
               <span>{formatDate(post.date)}</span>
             </div>
             <div className="flex items-center space-x-2">
-              <User className="w-5 h-5" />
-              <span>{post.author}</span>
+              <Clock className="w-5 h-5" />
+              <span>{post.readTime}</span>
             </div>
+          </div>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 items-center">
+            <Tag className="w-4 h-4 text-gray-500" />
+            {post.tags.map((tag, index) => (
+              <Badge
+                key={index}
+                variant="outline"
+                className="text-xs bg-white border-gray-300 text-gray-700 px-3 py-1"
+              >
+                {tag}
+              </Badge>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Image */}
+      {/* Featured Image Placeholder */}
       <section className="px-4 sm:px-6 lg:px-8 mb-12">
         <div className="max-w-4xl mx-auto">
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <img
-              src={post.image}
-              alt={post.title}
-              className="w-full h-96 object-cover"
-            />
+          <div className="rounded-xl overflow-hidden shadow-lg bg-gradient-to-br from-blue-500 via-teal-500 to-blue-600 h-96 flex items-center justify-center">
+            <div className="text-center text-white p-8">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">{post.category}</h2>
+              <div className="w-24 h-1 bg-white/50 mx-auto"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -94,53 +108,61 @@ export const BlogPost = () => {
             />
           </div>
 
-          {/* Author & Share Section */}
-          <div className="mt-16 pt-8 border-t border-gray-200">
-            <div className="bg-blue-50 p-6 rounded-lg">
+          {/* CTA Box */}
+          <div className="mt-16 bg-gradient-to-r from-blue-50 to-teal-50 border-l-4 border-blue-600 p-8 rounded-lg">
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">
+              {post.ctaHeading}
+            </h3>
+            <p className="text-gray-700 mb-6 leading-relaxed">
+              {post.ctaBody}
+            </p>
+            <Link to={post.ctaLink}>
+              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 flex items-center space-x-2">
+                <span>{post.ctaButton}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </Link>
+          </div>
+
+          {/* Author Bio Card */}
+          <div className="mt-12 pt-8 border-t border-gray-200">
+            <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
               <h3 className="text-xl font-bold text-gray-900 mb-3">
                 About {post.author}
               </h3>
-              <p className="text-gray-700">
-                The StatZen Analytics team brings specialized expertise in healthcare research,
-                IVF data analysis, and biostatistics. We&apos;re dedicated to transforming complex
-                data into actionable clinical insights.
+              <p className="text-gray-700 leading-relaxed">
+                {post.authorBio}
               </p>
             </div>
           </div>
 
           {/* Related Posts */}
-          <div className="mt-16">
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Posts</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {blogPosts
-                .filter((p) => p.id !== post.id)
-                .slice(0, 2)
-                .map((relatedPost) => (
+          {post.relatedPosts && post.relatedPosts.length > 0 && (
+            <div className="mt-16">
+              <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Reading</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {post.relatedPosts.map((relatedPost, index) => (
                   <Link
-                    key={relatedPost.id}
-                    to={`/blog/${relatedPost.slug}`}
-                    className="group block bg-gray-50 rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-300"
+                    key={index}
+                    to={relatedPost.link}
+                    className="group block bg-gradient-to-br from-blue-50 to-teal-50 rounded-lg p-6 hover:shadow-lg transition-all duration-300 border border-gray-200"
                   >
-                    <img
-                      src={relatedPost.image}
-                      alt={relatedPost.title}
-                      className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <div className="p-4">
-                      <Badge className="bg-blue-600 text-white text-xs px-2 py-1 mb-2">
-                        {relatedPost.category}
-                      </Badge>
-                      <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300">
-                        {relatedPost.title}
-                      </h4>
-                      <p className="text-sm text-gray-600 mt-2">
-                        {formatDate(relatedPost.date)}
-                      </p>
+                    <div className="flex items-start space-x-4">
+                      <ArrowRight className="w-5 h-5 text-blue-600 mt-1 group-hover:translate-x-1 transition-transform duration-300" />
+                      <div>
+                        <h4 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors duration-300 mb-2">
+                          {relatedPost.title}
+                        </h4>
+                        <span className="text-sm text-blue-600 font-medium">
+                          Learn more →
+                        </span>
+                      </div>
                     </div>
                   </Link>
                 ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </article>
 

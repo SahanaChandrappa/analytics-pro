@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
-import { ArrowRight, Calendar, User } from 'lucide-react';
+import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import { blogPosts } from '../mockData';
 
 export const Blog = () => {
@@ -46,14 +46,16 @@ export const Blog = () => {
                 key={post.id}
                 className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group flex flex-col"
               >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={post.image}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                {/* Featured Image Placeholder */}
+                <div className="relative h-56 overflow-hidden bg-gradient-to-br from-blue-500 via-teal-500 to-blue-600">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="text-center text-white p-6">
+                      <h4 className="text-xl font-bold mb-2">{post.category}</h4>
+                      <div className="w-16 h-1 bg-white/50 mx-auto"></div>
+                    </div>
+                  </div>
                   <div className="absolute top-4 left-4">
-                    <Badge className="bg-blue-600 text-white text-xs px-3 py-1">
+                    <Badge className="bg-white/90 text-blue-700 text-xs px-3 py-1 font-semibold">
                       {post.category}
                     </Badge>
                   </div>
@@ -65,16 +67,27 @@ export const Blog = () => {
                       <span>{formatDate(post.date)}</span>
                     </div>
                     <div className="flex items-center space-x-1">
-                      <User className="w-4 h-4" />
-                      <span>{post.author}</span>
+                      <Clock className="w-4 h-4" />
+                      <span>{post.readTime}</span>
                     </div>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-3 leading-snug">
                     {post.title}
                   </h3>
-                  <p className="text-gray-600 mb-4 flex-1 line-clamp-3">
-                    {post.summary}
+                  <p className="text-gray-600 mb-4 flex-1 line-clamp-2">
+                    {post.excerpt}
                   </p>
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {post.tags.slice(0, 3).map((tag, index) => (
+                      <span
+                        key={index}
+                        className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                   <Link to={`/blog/${post.slug}`} className="mt-auto">
                     <button className="flex items-center space-x-2 text-blue-600 font-semibold hover:text-blue-700 transition-colors duration-300">
                       <span>Read More</span>
