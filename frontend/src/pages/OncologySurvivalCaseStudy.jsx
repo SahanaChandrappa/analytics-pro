@@ -348,13 +348,13 @@ export const OncologySurvivalCaseStudy = () => {
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <Badge className="mb-4 bg-cyan-500 hover:bg-cyan-600 text-white border-0">
-                Biostatistics & Clinical Research
+                Hospital Research Support · Advanced Biostatistics · Survival Analysis · Clinical Research
               </Badge>
               <h1 className="text-4xl sm:text-5xl font-bold mb-4 leading-tight">
-                Advanced Oncology Survival and Longitudinal Biomarker Analysis
+                Publication-Ready Oncology Research: A Complete Biostatistical Framework for UAE Hospital Research Teams
               </h1>
               <p className="text-lg sm:text-xl text-blue-100 mb-6 leading-relaxed max-w-4xl">
-                Kaplan-Meier · Cox PH · Competing Risks · Time-varying Covariates · Mixed Effects
+                Five advanced statistical methods applied to a 600-patient oncology cohort — demonstrating the analytical framework that gets clinical research published in peer-reviewed journals.
               </p>
               <div className="flex flex-wrap gap-4 text-sm">
                 <div className="flex items-center gap-2 bg-blue-800/30 px-4 py-2 rounded-lg backdrop-blur-sm">
@@ -391,6 +391,122 @@ export const OncologySurvivalCaseStudy = () => {
       {/* Main Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         
+        {/* At a Glance */}
+        <section className="mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">At a Glance</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <Card className="border-2 border-cyan-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Who This Is For</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Hospital research teams, clinical investigators, oncology departments, and academic researchers in the UAE preparing studies for peer-reviewed publication — who need advanced survival analysis executed at international journal standard.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-blue-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">What This Demonstrates</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  A five-method analytical framework — Kaplan-Meier estimation, multivariable Cox regression, competing risks analysis, time-varying covariate modelling, and linear mixed-effects modelling — applied sequentially to a 600-patient cohort with 10-year follow-up. The complete biostatistics toolkit for rigorous oncology research.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="border-2 border-purple-200">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">Why It Matters for Your Research</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Peer reviewers reject oncology papers most frequently for statistical reasons — inadequate handling of competing risks, baseline-only biomarker models, missing proportional hazards validation. This framework addresses every one of these proactively, before submission.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* The Research Context */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur border-l-4 border-cyan-600">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">The Research Context</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed">
+              <p>
+                UAE hospitals are generating increasingly rich clinical datasets — oncology registries, longitudinal patient follow-up data, biomarker measurement series, treatment outcome records. The clinical expertise to generate this data exists within hospital research teams. What is frequently missing is the statistical methodology to turn it into publication-ready research.
+              </p>
+              <p>
+                The gap is specific and consistent: clinical teams know what questions they want to answer. They do not always have access to the advanced biostatistical methods — competing risks analysis, time-varying covariates, longitudinal mixed-effects modelling — that peer-reviewed journals in oncology now expect as standard.
+              </p>
+              <p>
+                The consequence is research that stalls before publication, or reaches peer review and is returned with statistical revision requests that delay publication by months.
+              </p>
+              <p className="font-semibold text-gray-900">
+                This case study demonstrates the complete analytical framework StatZen Analytics applies to oncology survival research — using a synthetic dataset of 600 early-stage oncology patients with 10-year follow-up — showing exactly what becomes possible when clinical data meets rigorous biostatistical methodology.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* The Research Problem */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Why Standard Statistical Approaches Are Not Enough</h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-6">
+              Oncology research has specific statistical challenges that standard approaches handle poorly. Each challenge has a methodological solution — and using the wrong method produces biased estimates that peer reviewers will identify and reject.
+            </p>
+
+            <div className="overflow-x-auto mb-6">
+              <table className="w-full bg-white rounded-lg shadow-sm">
+                <thead>
+                  <tr className="bg-gray-100">
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">The Challenge</th>
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">Why Standard Methods Fail</th>
+                    <th className="px-4 py-3 text-left text-sm font-semibold text-gray-900">The Correct Approach</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-4 py-4 text-sm text-gray-700">Patients can die from causes other than cancer — cardiovascular disease, other malignancies, complications</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Standard Cox regression treats non-cancer deaths as censored observations — as if the patient simply left the study. This systematically overestimates cancer-specific mortality, particularly in older cohorts</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Competing risks analysis (Fine-Gray model) explicitly accounts for the fact that a patient who dies of cardiovascular disease can no longer die of cancer — producing accurate absolute risk estimates</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-4 text-sm text-gray-700">Biomarkers like CA 15-3 change dynamically during treatment — rising before recurrence, falling with successful therapy</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Baseline-only Cox models fix biomarker values at the start of follow-up and ignore subsequent changes. This misses the dynamic information that often most strongly predicts outcomes</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Time-varying covariate analysis splits follow-up into intervals and updates biomarker values at each measurement — capturing the predictive signal in biomarker trajectories rather than just baseline values</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-4 text-sm text-gray-700">Repeated measurements from the same patient over time are correlated — not independent observations</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Standard linear regression assumes all observations are independent. Applying it to repeated measures underestimates standard errors and inflates statistical significance — producing findings that will not replicate</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Linear mixed-effects models account for within-patient correlation through random effects — allowing each patient to have their own baseline and trajectory while estimating population-level treatment effects correctly</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-4 text-sm text-gray-700">Survival curves need to be compared across groups while controlling for confounding factors</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Kaplan-Meier curves show unadjusted survival differences — they cannot control for age, stage, grade, and treatment simultaneously</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Multivariable Cox proportional hazards regression adjusts for all covariates simultaneously — producing hazard ratios that represent the independent effect of each factor</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <Card className="border-2 border-amber-400 bg-amber-50">
+              <CardContent className="p-6">
+                <h3 className="text-lg font-bold text-gray-900 mb-3">The methodological standard peer reviewers expect:</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  High-impact oncology journals now expect competing risks analysis whenever non-cancer deaths are a realistic outcome, time-varying analysis when biomarkers are measured longitudinally, and proportional hazards assumption testing for every Cox model. Submitting without these — or using standard Cox regression when Fine-Gray is appropriate — is one of the most common reasons for statistical rejection at the revision stage.
+                </p>
+              </CardContent>
+            </Card>
+          </CardContent>
+        </Card>
+
+        {/* The Analytical Framework */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <p className="text-sm font-semibold text-cyan-600 mb-2">THE ANALYSIS</p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Five Methods — Five Clinical Questions</h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-6">
+              Each method in this framework was chosen to answer a specific clinical question that the other methods cannot. They are applied sequentially — each building on the previous — to produce a complete, multi-layered picture of survival, prognosis, treatment efficacy, and biomarker dynamics.
+            </p>
+          </CardContent>
+        </Card>
+
         {/* Problem Statement */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur border-l-4 border-blue-600">
           <CardContent className="p-8">
@@ -1550,6 +1666,127 @@ export const OncologySurvivalCaseStudy = () => {
           </CardContent>
         </Card>
 
+        {/* What This Delivers for Your Research Team */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Framework Delivers for UAE Hospital Research Teams</h2>
+            <p className="text-lg text-gray-700 leading-relaxed mb-8">
+              Statistical methodology is not the goal — publication is. Here is what this analytical framework produces that moves research from data to journal:
+            </p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="border-2 border-cyan-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">A Methods Section That Passes Peer Review</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    Every analysis in this framework is documented with the statistical tests applied, assumptions checked, R packages used, and interpretation language required for a Methods section that meets international journal standards. The proportional hazards assumption is tested. The competing risks rationale is stated. The mixed-effects model hierarchy is documented. These are the details reviewers look for — and the details that separate a revision request from an acceptance.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-blue-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Competing Risks Handled Correctly From the Start</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    The Fine-Gray model for competing risks is not a niche technique — it is now expected in any oncology survival analysis where non-cancer deaths are a realistic outcome. Applying standard Cox regression in this setting produces biased estimates that reviewers at oncology journals will identify. Building competing risks analysis into the framework from the start eliminates one of the most common reasons for statistical rejection.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-purple-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Biomarker Dynamics Captured — Not Just Baseline Values</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    CA 15-3 as a time-varying covariate produced an independent mortality hazard ratio of 1.04 per U/mL (95% CI: 1.02–1.06, p&lt;0.001) — a finding invisible to baseline-only models. If your research involves biomarkers measured at multiple timepoints, this is the method that extracts the full predictive value of your longitudinal data rather than reducing it to a single baseline measurement.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="border-2 border-green-200 hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Treatment Efficacy Confirmed at the Biomarker Level</h3>
+                  <p className="text-gray-700 leading-relaxed text-sm">
+                    The mixed-effects model confirmed that CA 15-3 declines by approximately 60% over 24 months in combined therapy patients — and rises by approximately 25% in untreated patients. The treatment x time interaction (F=18.4, p&lt;0.001) validates the biomarker as a treatment monitoring tool, not just a prognostic marker. This level of evidence — biomarker trajectory analysis by treatment group — is what elevates a clinical paper from descriptive to mechanistically informative.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Services This Connects To */}
+        <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
+          <CardContent className="p-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Services Used in This Engagement</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">📊</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Research & Academic Support</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Study design and statistical methodology, data analysis using R, SPSS, STATA, and Python, manuscript statistical review for journal submission, results interpretation for non-technical co-authors.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#research-support')}
+                    className="text-cyan-600 hover:text-cyan-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">🔬</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Clinical & Healthcare Analytics</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Patient outcome analysis and benchmarking, survival analysis, longitudinal data modelling, clinical data audit and quality assessment.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#clinical-analytics')}
+                    className="text-cyan-600 hover:text-cyan-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">🤖</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Predictive Modelling & Advanced Analytics</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Multivariable risk modelling, competing risks analysis, time-varying covariate modelling, model discrimination and calibration assessment.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#predictive-modelling')}
+                    className="text-cyan-600 hover:text-cyan-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+
+              <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardContent className="p-6">
+                  <div className="text-3xl mb-3">📋</div>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Publications & Research Support</h3>
+                  <p className="text-gray-700 mb-4 leading-relaxed text-sm">
+                    Systematic review and meta-analysis support, manuscript statistical review, results interpretation in journal-ready language, statistical methodology documentation for Methods sections.
+                  </p>
+                  <button
+                    onClick={() => navigate('/services#publications-support')}
+                    className="text-cyan-600 hover:text-cyan-700 font-semibold text-sm"
+                  >
+                    Learn more →
+                  </button>
+                </CardContent>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Conclusion */}
         <Card className="mb-8 border-0 shadow-lg bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 text-white">
           <CardContent className="p-8">
@@ -1583,19 +1820,32 @@ export const OncologySurvivalCaseStudy = () => {
         {/* CTA */}
         <Card className="border-0 shadow-lg bg-gradient-to-r from-blue-50 to-cyan-50">
           <CardContent className="p-8 text-center">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Interested in Advanced Statistical Analysis for Your Research?
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+              Is Your Research Team Ready to Publish?
             </h3>
-            <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
-              Our biostatistics consultancy specializes in survival analysis, longitudinal modeling, and advanced clinical research methodologies.
+            <p className="text-gray-700 mb-4 max-w-2xl mx-auto">
+              If your hospital has clinical data and a research question but lacks the statistical capacity to execute at peer review standard — that is exactly the gap we fill. Whether you need a complete analytical framework from scratch, a methodology review before submission, or statistical support at the revision stage — we work with your data and your clinical team to get the research to publication.
             </p>
-            <Button 
-              onClick={() => navigate('/contact')}
-              size="lg"
-              className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-8"
-            >
-              Get Started Today
-            </Button>
+            <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
+              Book a free 30-minute consultation. Bring your research question, your dataset structure, and your target journal. We will tell you exactly what the analysis requires and what the timeline looks like.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                onClick={() => navigate('/contact')}
+                size="lg"
+                className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white px-8"
+              >
+                Book a Free Consultation
+              </Button>
+              <Button 
+                onClick={() => navigate('/services')}
+                size="lg"
+                variant="outline"
+                className="border-2 border-cyan-600 text-cyan-600 hover:bg-cyan-50 px-8"
+              >
+                View Our Research Support Services
+              </Button>
+            </div>
           </CardContent>
         </Card>
 
