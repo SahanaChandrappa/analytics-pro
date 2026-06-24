@@ -296,27 +296,27 @@ export const OncologySurvivalCaseStudy = () => {
   // Table 9: Integrated clinical narrative
   const integratedNarrative = [
     {
-      analysis: "KM — OS by Stage",
+      analysis: "KM. OS by Stage",
       clinicalAnswer: "Stage II patients have meaningfully lower 5- and 10-year OS. Survival curves diverge from ~18 months. Log-rank p quantifies significance."
     },
     {
-      analysis: "KM — DFS by ER Status",
+      analysis: "KM. DFS by ER Status",
       clinicalAnswer: "ER-positive patients show longer disease-free intervals, consistent with hormone therapy benefit. ER status is the single strongest prognostic binary marker."
     },
     {
-      analysis: "Cox PH — Multivariable OS",
+      analysis: "Cox PH. Multivariable OS",
       clinicalAnswer: "After adjusting for all covariates, Stage II, Grade 3, HER2+, and positive nodes independently increase hazard. Chemo+Hormone significantly reduces hazard vs no treatment."
     },
     {
       analysis: "Competing Risks",
-      clinicalAnswer: "CIF analysis shows the proportion of deaths attributable to cancer vs other causes. Fine-Gray sHR for Stage II on cancer death may differ from Cox HR — illustrating the risk of misclassifying competing events as censored."
+      clinicalAnswer: "CIF analysis shows the proportion of deaths attributable to cancer vs other causes. Fine-Gray sHR for Stage II on cancer death may differ from Cox HR. illustrating the risk of misclassifying competing events as censored."
     },
     {
       analysis: "Time-varying Cox (CA 15-3)",
       clinicalAnswer: "Rising CA 15-3 during follow-up is an independent predictor of subsequent death, over and above baseline clinical characteristics. This validates CA 15-3 as a dynamic monitoring marker."
     },
     {
-      analysis: "LME — CA 15-3 Trajectories",
+      analysis: "LME. CA 15-3 Trajectories",
       clinicalAnswer: "CA 15-3 declines over 24 months in patients receiving Chemo+Hormone, rises in untreated patients. The treatment × time interaction is statistically significant, confirming differential biomarker response."
     }
   ];
@@ -354,7 +354,7 @@ export const OncologySurvivalCaseStudy = () => {
                 Publication-Ready Oncology Research: A Complete Biostatistical Framework for UAE Hospital Research Teams
               </h1>
               <p className="text-lg sm:text-xl text-blue-100 mb-6 leading-relaxed max-w-4xl">
-                Five advanced statistical methods applied to a 600-patient oncology cohort — demonstrating the analytical framework that gets clinical research published in peer-reviewed journals.
+                Five advanced statistical methods applied to a 600-patient oncology cohort. demonstrating the analytical framework that gets clinical research published in peer-reviewed journals.
               </p>
               <div className="flex flex-wrap gap-4 text-sm">
                 <div className="flex items-center gap-2 bg-blue-800/30 px-4 py-2 rounded-lg backdrop-blur-sm">
@@ -399,7 +399,7 @@ export const OncologySurvivalCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">Who This Is For</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  Hospital research teams, clinical investigators, oncology departments, and academic researchers in the UAE preparing studies for peer-reviewed publication — who need advanced survival analysis executed at international journal standard.
+                  Hospital research teams, clinical investigators, oncology departments, and academic researchers in the UAE preparing studies for peer-reviewed publication. who need advanced survival analysis executed at international journal standard.
                 </p>
               </CardContent>
             </Card>
@@ -407,7 +407,7 @@ export const OncologySurvivalCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">What This Demonstrates</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  A five-method analytical framework — Kaplan-Meier estimation, multivariable Cox regression, competing risks analysis, time-varying covariate modelling, and linear mixed-effects modelling — applied sequentially to a 600-patient cohort with 10-year follow-up. The complete biostatistics toolkit for rigorous oncology research.
+                  A five-method analytical framework. Kaplan-Meier estimation, multivariable Cox regression, competing risks analysis, time-varying covariate modelling, and linear mixed-effects modelling. applied sequentially to a 600-patient cohort with 10-year follow-up. The complete biostatistics toolkit for rigorous oncology research.
                 </p>
               </CardContent>
             </Card>
@@ -415,7 +415,7 @@ export const OncologySurvivalCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">Why It Matters for Your Research</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  Peer reviewers reject oncology papers most frequently for statistical reasons — inadequate handling of competing risks, baseline-only biomarker models, missing proportional hazards validation. This framework addresses every one of these proactively, before submission.
+                  Peer reviewers reject oncology papers most frequently for statistical reasons. inadequate handling of competing risks, baseline-only biomarker models, missing proportional hazards validation. This framework addresses every one of these proactively, before submission.
                 </p>
               </CardContent>
             </Card>
@@ -428,16 +428,16 @@ export const OncologySurvivalCaseStudy = () => {
             <h2 className="text-3xl font-bold text-gray-900 mb-6">The Research Context</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
-                UAE hospitals are generating increasingly rich clinical datasets — oncology registries, longitudinal patient follow-up data, biomarker measurement series, treatment outcome records. The clinical expertise to generate this data exists within hospital research teams. What is frequently missing is the statistical methodology to turn it into publication-ready research.
+                UAE hospitals are generating increasingly rich clinical datasets. oncology registries, longitudinal patient follow-up data, biomarker measurement series, treatment outcome records. The clinical expertise to generate this data exists within hospital research teams. What is frequently missing is the statistical methodology to turn it into publication-ready research.
               </p>
               <p>
-                The gap is specific and consistent: clinical teams know what questions they want to answer. They do not always have access to the advanced biostatistical methods — competing risks analysis, time-varying covariates, longitudinal mixed-effects modelling — that peer-reviewed journals in oncology now expect as standard.
+                The gap is specific and consistent: clinical teams know what questions they want to answer. They do not always have access to the advanced biostatistical methods. competing risks analysis, time-varying covariates, longitudinal mixed-effects modelling. that peer-reviewed journals in oncology now expect as standard.
               </p>
               <p>
                 The consequence is research that stalls before publication, or reaches peer review and is returned with statistical revision requests that delay publication by months.
               </p>
               <p className="font-semibold text-gray-900">
-                This case study demonstrates the complete analytical framework StatZen Analytics applies to oncology survival research — using a synthetic dataset of 600 early-stage oncology patients with 10-year follow-up — showing exactly what becomes possible when clinical data meets rigorous biostatistical methodology.
+                This case study demonstrates the complete analytical framework StatZen Analytics applies to oncology survival research. using a synthetic dataset of 600 early-stage oncology patients with 10-year follow-up. showing exactly what becomes possible when clinical data meets rigorous biostatistical methodology.
               </p>
             </div>
           </CardContent>
@@ -448,7 +448,7 @@ export const OncologySurvivalCaseStudy = () => {
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Why Standard Statistical Approaches Are Not Enough</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              Oncology research has specific statistical challenges that standard approaches handle poorly. Each challenge has a methodological solution — and using the wrong method produces biased estimates that peer reviewers will identify and reject.
+              Oncology research has specific statistical challenges that standard approaches handle poorly. Each challenge has a methodological solution. and using the wrong method produces biased estimates that peer reviewers will identify and reject.
             </p>
 
             <div className="overflow-x-auto mb-6">
@@ -462,24 +462,24 @@ export const OncologySurvivalCaseStudy = () => {
                 </thead>
                 <tbody className="divide-y divide-gray-200">
                   <tr>
-                    <td className="px-4 py-4 text-sm text-gray-700">Patients can die from causes other than cancer — cardiovascular disease, other malignancies, complications</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Standard Cox regression treats non-cancer deaths as censored observations — as if the patient simply left the study. This systematically overestimates cancer-specific mortality, particularly in older cohorts</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Competing risks analysis (Fine-Gray model) explicitly accounts for the fact that a patient who dies of cardiovascular disease can no longer die of cancer — producing accurate absolute risk estimates</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Patients can die from causes other than cancer. cardiovascular disease, other malignancies, complications</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Standard Cox regression treats non-cancer deaths as censored observations. as if the patient simply left the study. This systematically overestimates cancer-specific mortality, particularly in older cohorts</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Competing risks analysis (Fine-Gray model) explicitly accounts for the fact that a patient who dies of cardiovascular disease can no longer die of cancer. producing accurate absolute risk estimates</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-4 text-sm text-gray-700">Biomarkers like CA 15-3 change dynamically during treatment — rising before recurrence, falling with successful therapy</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Biomarkers like CA 15-3 change dynamically during treatment. rising before recurrence, falling with successful therapy</td>
                     <td className="px-4 py-4 text-sm text-gray-700">Baseline-only Cox models fix biomarker values at the start of follow-up and ignore subsequent changes. This misses the dynamic information that often most strongly predicts outcomes</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Time-varying covariate analysis splits follow-up into intervals and updates biomarker values at each measurement — capturing the predictive signal in biomarker trajectories rather than just baseline values</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Time-varying covariate analysis splits follow-up into intervals and updates biomarker values at each measurement. capturing the predictive signal in biomarker trajectories rather than just baseline values</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-4 text-sm text-gray-700">Repeated measurements from the same patient over time are correlated — not independent observations</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Standard linear regression assumes all observations are independent. Applying it to repeated measures underestimates standard errors and inflates statistical significance — producing findings that will not replicate</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Linear mixed-effects models account for within-patient correlation through random effects — allowing each patient to have their own baseline and trajectory while estimating population-level treatment effects correctly</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Repeated measurements from the same patient over time are correlated. not independent observations</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Standard linear regression assumes all observations are independent. Applying it to repeated measures underestimates standard errors and inflates statistical significance. producing findings that will not replicate</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Linear mixed-effects models account for within-patient correlation through random effects. allowing each patient to have their own baseline and trajectory while estimating population-level treatment effects correctly</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-4 text-sm text-gray-700">Survival curves need to be compared across groups while controlling for confounding factors</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Kaplan-Meier curves show unadjusted survival differences — they cannot control for age, stage, grade, and treatment simultaneously</td>
-                    <td className="px-4 py-4 text-sm text-gray-700">Multivariable Cox proportional hazards regression adjusts for all covariates simultaneously — producing hazard ratios that represent the independent effect of each factor</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Kaplan-Meier curves show unadjusted survival differences. they cannot control for age, stage, grade, and treatment simultaneously</td>
+                    <td className="px-4 py-4 text-sm text-gray-700">Multivariable Cox proportional hazards regression adjusts for all covariates simultaneously. producing hazard ratios that represent the independent effect of each factor</td>
                   </tr>
                 </tbody>
               </table>
@@ -489,7 +489,7 @@ export const OncologySurvivalCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">The methodological standard peer reviewers expect:</h3>
                 <p className="text-gray-700 leading-relaxed">
-                  High-impact oncology journals now expect competing risks analysis whenever non-cancer deaths are a realistic outcome, time-varying analysis when biomarkers are measured longitudinally, and proportional hazards assumption testing for every Cox model. Submitting without these — or using standard Cox regression when Fine-Gray is appropriate — is one of the most common reasons for statistical rejection at the revision stage.
+                  High-impact oncology journals now expect competing risks analysis whenever non-cancer deaths are a realistic outcome, time-varying analysis when biomarkers are measured longitudinally, and proportional hazards assumption testing for every Cox model. Submitting without these. or using standard Cox regression when Fine-Gray is appropriate. is one of the most common reasons for statistical rejection at the revision stage.
                 </p>
               </CardContent>
             </Card>
@@ -500,9 +500,9 @@ export const OncologySurvivalCaseStudy = () => {
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
             <p className="text-sm font-semibold text-cyan-600 mb-2">THE ANALYSIS</p>
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Five Methods — Five Clinical Questions</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">Five Methods. Five Clinical Questions</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              Each method in this framework was chosen to answer a specific clinical question that the other methods cannot. They are applied sequentially — each building on the previous — to produce a complete, multi-layered picture of survival, prognosis, treatment efficacy, and biomarker dynamics.
+              Each method in this framework was chosen to answer a specific clinical question that the other methods cannot. They are applied sequentially. each building on the previous. to produce a complete, multi-layered picture of survival, prognosis, treatment efficacy, and biomarker dynamics.
             </p>
           </CardContent>
         </Card>
@@ -1159,7 +1159,7 @@ export const OncologySurvivalCaseStudy = () => {
 
               {/* Table 6: Comparison */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 6: Cause-Specific Cox vs Fine-Gray — When to Use Each</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 6: Cause-Specific Cox vs Fine-Gray. When to Use Each</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
                     <thead className="bg-gradient-to-r from-teal-600 to-cyan-600 text-white">
@@ -1289,7 +1289,7 @@ export const OncologySurvivalCaseStudy = () => {
 
               {/* Table 7: Counting process example */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 7: Counting Process Format — Example Patient</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 7: Counting Process Format. Example Patient</h3>
                 <div className="bg-gray-50 rounded-lg p-4 border border-gray-200">
                   <p className="text-sm text-gray-700 mb-3">Patient 001 had rising CA 15-3, died at month 38:</p>
                   <table className="w-full text-sm border border-gray-300 rounded-lg overflow-hidden">
@@ -1403,7 +1403,7 @@ export const OncologySurvivalCaseStudy = () => {
               <div className="p-3 bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl">
                 <Activity className="h-6 w-6 text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-gray-900">7. Linear Mixed-Effects Model — Longitudinal CA 15-3</h2>
+              <h2 className="text-2xl font-bold text-gray-900">7. Linear Mixed-Effects Model. Longitudinal CA 15-3</h2>
             </div>
 
             <div className="space-y-6">
@@ -1424,7 +1424,7 @@ export const OncologySurvivalCaseStudy = () => {
 
               {/* Table 8: Model hierarchy */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 8: Model Hierarchy — Sequential Building</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Table 8: Model Hierarchy. Sequential Building</h3>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm border border-gray-200 rounded-lg overflow-hidden">
                     <thead className="bg-gradient-to-r from-pink-600 to-rose-600 text-white">
@@ -1578,7 +1578,7 @@ export const OncologySurvivalCaseStudy = () => {
               <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6 border border-blue-200 mt-6">
                 <h3 className="text-lg font-semibold text-gray-900 mb-3">Methodological Triangulation</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  This case study demonstrates the value of <strong>methodological triangulation</strong> — using multiple complementary 
+                  This case study demonstrates the value of <strong>methodological triangulation</strong>. using multiple complementary 
                   approaches to answer complex clinical questions. No single method provides the complete picture: Kaplan-Meier offers intuitive 
                   survival visualization, Cox models identify independent risk factors, competing risks prevent bias, time-varying analysis captures 
                   dynamic biomarker changes, and LME models confirm differential treatment response. Together, they form a complete analytical skillset 
@@ -1671,7 +1671,7 @@ export const OncologySurvivalCaseStudy = () => {
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Framework Delivers for UAE Hospital Research Teams</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              Statistical methodology is not the goal — publication is. Here is what this analytical framework produces that moves research from data to journal:
+              Statistical methodology is not the goal. publication is. Here is what this analytical framework produces that moves research from data to journal:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1679,7 +1679,7 @@ export const OncologySurvivalCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">A Methods Section That Passes Peer Review</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    Every analysis in this framework is documented with the statistical tests applied, assumptions checked, R packages used, and interpretation language required for a Methods section that meets international journal standards. The proportional hazards assumption is tested. The competing risks rationale is stated. The mixed-effects model hierarchy is documented. These are the details reviewers look for — and the details that separate a revision request from an acceptance.
+                    Every analysis in this framework is documented with the statistical tests applied, assumptions checked, R packages used, and interpretation language required for a Methods section that meets international journal standards. The proportional hazards assumption is tested. The competing risks rationale is stated. The mixed-effects model hierarchy is documented. These are the details reviewers look for. and the details that separate a revision request from an acceptance.
                   </p>
                 </CardContent>
               </Card>
@@ -1688,16 +1688,16 @@ export const OncologySurvivalCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Competing Risks Handled Correctly From the Start</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    The Fine-Gray model for competing risks is not a niche technique — it is now expected in any oncology survival analysis where non-cancer deaths are a realistic outcome. Applying standard Cox regression in this setting produces biased estimates that reviewers at oncology journals will identify. Building competing risks analysis into the framework from the start eliminates one of the most common reasons for statistical rejection.
+                    The Fine-Gray model for competing risks is not a niche technique. it is now expected in any oncology survival analysis where non-cancer deaths are a realistic outcome. Applying standard Cox regression in this setting produces biased estimates that reviewers at oncology journals will identify. Building competing risks analysis into the framework from the start eliminates one of the most common reasons for statistical rejection.
                   </p>
                 </CardContent>
               </Card>
 
               <Card className="border-2 border-purple-200 hover:shadow-lg transition-shadow duration-300">
                 <CardContent className="p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">Biomarker Dynamics Captured — Not Just Baseline Values</h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">Biomarker Dynamics Captured. Not Just Baseline Values</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    CA 15-3 as a time-varying covariate produced an independent mortality hazard ratio of 1.04 per U/mL (95% CI: 1.02–1.06, p&lt;0.001) — a finding invisible to baseline-only models. If your research involves biomarkers measured at multiple timepoints, this is the method that extracts the full predictive value of your longitudinal data rather than reducing it to a single baseline measurement.
+                    CA 15-3 as a time-varying covariate produced an independent mortality hazard ratio of 1.04 per U/mL (95% CI: 1.02–1.06, p&lt;0.001). a finding invisible to baseline-only models. If your research involves biomarkers measured at multiple timepoints, this is the method that extracts the full predictive value of your longitudinal data rather than reducing it to a single baseline measurement.
                   </p>
                 </CardContent>
               </Card>
@@ -1706,7 +1706,7 @@ export const OncologySurvivalCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Treatment Efficacy Confirmed at the Biomarker Level</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    The mixed-effects model confirmed that CA 15-3 declines by approximately 60% over 24 months in combined therapy patients — and rises by approximately 25% in untreated patients. The treatment x time interaction (F=18.4, p&lt;0.001) validates the biomarker as a treatment monitoring tool, not just a prognostic marker. This level of evidence — biomarker trajectory analysis by treatment group — is what elevates a clinical paper from descriptive to mechanistically informative.
+                    The mixed-effects model confirmed that CA 15-3 declines by approximately 60% over 24 months in combined therapy patients. and rises by approximately 25% in untreated patients. The treatment x time interaction (F=18.4, p&lt;0.001) validates the biomarker as a treatment monitoring tool, not just a prognostic marker. This level of evidence. biomarker trajectory analysis by treatment group. is what elevates a clinical paper from descriptive to mechanistically informative.
                   </p>
                 </CardContent>
               </Card>
@@ -1824,7 +1824,7 @@ export const OncologySurvivalCaseStudy = () => {
               Is Your Research Team Ready to Publish?
             </h3>
             <p className="text-gray-700 mb-4 max-w-2xl mx-auto">
-              If your hospital has clinical data and a research question but lacks the statistical capacity to execute at peer review standard — that is exactly the gap we fill. Whether you need a complete analytical framework from scratch, a methodology review before submission, or statistical support at the revision stage — we work with your data and your clinical team to get the research to publication.
+              If your hospital has clinical data and a research question but lacks the statistical capacity to execute at peer review standard. that is exactly the gap we fill. Whether you need a complete analytical framework from scratch, a methodology review before submission, or statistical support at the revision stage. we work with your data and your clinical team to get the research to publication.
             </p>
             <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
               Book a free 30-minute consultation. Bring your research question, your dataset structure, and your target journal. We will tell you exactly what the analysis requires and what the timeline looks like.

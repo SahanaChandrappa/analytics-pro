@@ -60,7 +60,7 @@ export const ClinicPatientRetention = () => {
                 Why Patients Don&apos;t Come Back: A Data-Driven Approach to Clinic Patient Retention
               </h1>
               <p className="text-lg sm:text-xl text-teal-100 mb-6 leading-relaxed max-w-4xl">
-                How a UAE multi-specialty clinic used operational analytics to identify why 57% of new patients weren&apos;t returning — and built a KPI dashboard to track and reverse it.
+                How a UAE multi-specialty clinic used operational analytics to identify why 57% of new patients weren&apos;t returning. and built a KPI dashboard to track and reverse it.
               </p>
             </div>
           </div>
@@ -90,7 +90,7 @@ export const ClinicPatientRetention = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">The Situation</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  A UAE multi-specialty clinic was seeing strong new patient volume but losing 57% of first-time patients — who never returned for a second visit. Nobody knew why.
+                  A UAE multi-specialty clinic was seeing strong new patient volume but losing 57% of first-time patients. who never returned for a second visit. Nobody knew why.
                 </p>
               </CardContent>
             </Card>
@@ -98,7 +98,7 @@ export const ClinicPatientRetention = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">What We Did</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  Analysed 1,200 patient visits across 4 departments over 12 months — mapping no-show rates, wait times, return visit conversion, and satisfaction drivers — then built a KPI dashboard for ongoing monitoring.
+                  Analysed 1,200 patient visits across 4 departments over 12 months. mapping no-show rates, wait times, return visit conversion, and satisfaction drivers. then built a KPI dashboard for ongoing monitoring.
                 </p>
               </CardContent>
             </Card>
@@ -119,18 +119,18 @@ export const ClinicPatientRetention = () => {
             <h2 className="text-3xl font-bold text-gray-900 mb-6">The Situation</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>
-                A UAE multi-specialty clinic operating across four departments — General Practice, Dermatology, Physiotherapy, and Pediatrics — was facing a problem that is common across private healthcare in the UAE but rarely measured with precision: patients were coming once and not returning.
+                A UAE multi-specialty clinic operating across four departments. General Practice, Dermatology, Physiotherapy, and Pediatrics. was facing a problem that is common across private healthcare in the UAE but rarely measured with precision: patients were coming once and not returning.
               </p>
               <p>
-                New patient acquisition was healthy. Monthly visit volume was growing. But the clinic&apos;s revenue per patient was not keeping pace — because the majority of new patients were not converting into repeat patients. The clinic was spending on marketing and referrals to fill appointment books with patients it was then losing after a single visit.
+                New patient acquisition was healthy. Monthly visit volume was growing. But the clinic&apos;s revenue per patient was not keeping pace. because the majority of new patients were not converting into repeat patients. The clinic was spending on marketing and referrals to fill appointment books with patients it was then losing after a single visit.
               </p>
               <p>
-                The management team had three theories about why patients weren&apos;t returning: waiting times were too long, the booking process was difficult, or patients were simply trying different clinics. They had no data to know which theory was correct — or whether all three were true simultaneously.
+                The management team had three theories about why patients weren&apos;t returning: waiting times were too long, the booking process was difficult, or patients were simply trying different clinics. They had no data to know which theory was correct. or whether all three were true simultaneously.
               </p>
               <p className="font-semibold text-gray-900">Two questions drove this engagement:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Which operational and clinical factors are most strongly associated with whether a patient returns after their first visit?</li>
-                <li>Which specific departments, time slots, and patient profiles are driving the no-show and non-return problem — and what does fixing it look like?</li>
+                <li>Which specific departments, time slots, and patient profiles are driving the no-show and non-return problem. and what does fixing it look like?</li>
               </ul>
             </div>
           </CardContent>
@@ -149,10 +149,10 @@ export const ClinicPatientRetention = () => {
               </p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>1,200 patient visits over 12 months across all departments</li>
-                <li>43% first-visit-to-return conversion rate overall — meaning 57% of new patients did not return</li>
-                <li>18.3% no-show rate — approximately 220 appointment slots per month sitting empty after being booked</li>
-                <li>Average OPD wait time 32 minutes — but 28% of patients waiting longer than 45 minutes</li>
-                <li>Overall patient satisfaction score 3.6 out of 5 — with significant variation across departments</li>
+                <li>43% first-visit-to-return conversion rate overall. meaning 57% of new patients did not return</li>
+                <li>18.3% no-show rate. approximately 220 appointment slots per month sitting empty after being booked</li>
+                <li>Average OPD wait time 32 minutes. but 28% of patients waiting longer than 45 minutes</li>
+                <li>Overall patient satisfaction score 3.6 out of 5. with significant variation across departments</li>
               </ul>
             </div>
 
@@ -160,7 +160,7 @@ export const ClinicPatientRetention = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">The retention calculation every clinic owner understands:</h3>
                 <p className="text-gray-700 leading-relaxed">
-                  If 100 new patients visit each month and only 43 return, you are losing 57 potential repeat patients every month. If the average repeat patient visits 3–4 times per year at an average consultation value of AED 250–400, each percentage point improvement in retention rate compounds into meaningful annual revenue. The question is not whether retention matters — it is why it is not being measured.
+                  If 100 new patients visit each month and only 43 return, you are losing 57 potential repeat patients every month. If the average repeat patient visits 3–4 times per year at an average consultation value of AED 250–400, each percentage point improvement in retention rate compounds into meaningful annual revenue. The question is not whether retention matters. it is why it is not being measured.
                 </p>
               </CardContent>
             </Card>
@@ -174,7 +174,7 @@ export const ClinicPatientRetention = () => {
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Where Patient Retention Was Breaking Down</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              The analysis began by mapping retention and no-show rates across every dimension available in the clinic&apos;s data — department, day of week, time slot, patient age group, and wait time category. The goal was to stop treating retention as a clinic-wide problem and identify exactly where it was concentrated.
+              The analysis began by mapping retention and no-show rates across every dimension available in the clinic&apos;s data. department, day of week, time slot, patient age group, and wait time category. The goal was to stop treating retention as a clinic-wide problem and identify exactly where it was concentrated.
             </p>
 
             <h3 className="text-xl font-semibold text-gray-900 mb-4">First-Visit-to-Return Conversion Rate by Department</h3>
@@ -229,7 +229,7 @@ export const ClinicPatientRetention = () => {
               </table>
             </div>
             <p className="text-sm text-gray-600 italic mb-8">
-              Physiotherapy retention rate of 31.3% is dramatically below all other departments — and below the clinic average by 11.7 percentage points. This was the first insight the data produced that management did not already know.
+              Physiotherapy retention rate of 31.3% is dramatically below all other departments. and below the clinic average by 11.7 percentage points. This was the first insight the data produced that management did not already know.
             </p>
 
             <h3 className="text-xl font-semibold text-gray-900 mb-4">No-Show Rate by Department and Time Slot</h3>
@@ -333,7 +333,7 @@ export const ClinicPatientRetention = () => {
               </table>
             </div>
             <p className="text-sm text-gray-600 italic">
-              The relationship between wait time and return rate is striking and consistent: patients waiting under 15 minutes return at 71.4%, while patients waiting over 60 minutes return at only 19.1% — a 52.3 percentage point gap driven entirely by how long they waited on their first visit.
+              The relationship between wait time and return rate is striking and consistent: patients waiting under 15 minutes return at 71.4%, while patients waiting over 60 minutes return at only 19.1%. a 52.3 percentage point gap driven entirely by how long they waited on their first visit.
             </p>
           </CardContent>
         </Card>
@@ -342,7 +342,7 @@ export const ClinicPatientRetention = () => {
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
             <p className="text-sm font-semibold text-teal-600 mb-2">THE ANALYSIS</p>
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">How We Found It — Statistical Methodology</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">How We Found It. Statistical Methodology</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
               Four analytical methods were applied sequentially to move from descriptive patterns to predictive insights to a monitoring system.
             </p>
@@ -359,14 +359,14 @@ export const ClinicPatientRetention = () => {
                   <CheckCircle2 className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-gray-900">Patient Satisfaction Regression:</span>
-                    <span className="text-gray-700"> Ranked driver list — wait time β=0.38 strongest predictor</span>
+                    <span className="text-gray-700"> Ranked driver list. wait time β=0.38 strongest predictor</span>
                   </div>
                 </li>
                 <li className="flex items-start space-x-3">
                   <CheckCircle2 className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-gray-900">Logistic Regression:</span>
-                    <span className="text-gray-700"> Odds ratios for return visit prediction — wait time, department, satisfaction</span>
+                    <span className="text-gray-700"> Odds ratios for return visit prediction. wait time, department, satisfaction</span>
                   </div>
                 </li>
                 <li className="flex items-start space-x-3">
@@ -384,9 +384,9 @@ export const ClinicPatientRetention = () => {
         {/* KPI Dashboard */}
         <Card className="mb-8 border-0 shadow-lg bg-white/80 backdrop-blur">
           <CardContent className="p-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">The Monitoring System — Clinic Performance KPI Dashboard</h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-6">The Monitoring System. Clinic Performance KPI Dashboard</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              Identifying the problem is the first step. The second step is building a system that ensures the clinic can track whether interventions are working — and catch new retention problems before they compound.
+              Identifying the problem is the first step. The second step is building a system that ensures the clinic can track whether interventions are working. and catch new retention problems before they compound.
             </p>
 
             {/* KPI Cards */}
@@ -458,12 +458,12 @@ export const ClinicPatientRetention = () => {
             <h2 className="text-3xl font-bold text-gray-900 mb-6">Key Findings</h2>
             <div className="space-y-4">
               {[
-                'Wait time is the primary retention driver in UAE polyclinic settings — patients who waited >45 minutes on their first visit had 67% lower odds of returning, independent of clinical quality or satisfaction with the doctor',
-                'Physiotherapy retention (31.3%) was dramatically below all other departments and below the clinic average by 11.7 percentage points — a problem entirely invisible at the overall clinic level',
-                'Evening appointment slots had a 23.6% no-show rate vs 11.0% for morning slots — a 12.6 percentage point gap generating approximately 220 empty slots monthly',
-                'Wait time experience was the strongest predictor of patient satisfaction in the polyclinic setting (β=0.38) — ahead of doctor communication (β=0.26) — a pattern distinct from hospital settings where clinical quality dominates',
-                'Same-day bookings showed 42% higher odds of patient return compared to advance bookings — patients who self-initiate appointments have stronger engagement',
-                '28% of patients waited longer than 45 minutes on their first visit — the threshold above which return rate drops below 30%'
+                'Wait time is the primary retention driver in UAE polyclinic settings. patients who waited >45 minutes on their first visit had 67% lower odds of returning, independent of clinical quality or satisfaction with the doctor',
+                'Physiotherapy retention (31.3%) was dramatically below all other departments and below the clinic average by 11.7 percentage points. a problem entirely invisible at the overall clinic level',
+                'Evening appointment slots had a 23.6% no-show rate vs 11.0% for morning slots. a 12.6 percentage point gap generating approximately 220 empty slots monthly',
+                'Wait time experience was the strongest predictor of patient satisfaction in the polyclinic setting (β=0.38). ahead of doctor communication (β=0.26). a pattern distinct from hospital settings where clinical quality dominates',
+                'Same-day bookings showed 42% higher odds of patient return compared to advance bookings. patients who self-initiate appointments have stronger engagement',
+                '28% of patients waited longer than 45 minutes on their first visit. the threshold above which return rate drops below 30%'
               ].map((finding, index) => (
                 <div key={index} className="flex items-start space-x-3">
                   <CheckCircle2 className="w-5 h-5 text-teal-600 flex-shrink-0 mt-0.5" />
@@ -479,7 +479,7 @@ export const ClinicPatientRetention = () => {
           <CardContent className="p-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-6">What This Delivered</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-8">
-              The analysis moved the clinic from managing by intuition to managing by evidence. Every intervention is now tied to a measured baseline and a target — and the dashboard tracks whether the interventions are working.
+              The analysis moved the clinic from managing by intuition to managing by evidence. Every intervention is now tied to a measured baseline and a target. and the dashboard tracks whether the interventions are working.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
@@ -487,7 +487,7 @@ export const ClinicPatientRetention = () => {
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 mb-4">Before</h3>
                   <ul className="space-y-2 text-sm text-gray-700">
-                    <li>• 43% first-visit return rate — no breakdown by department or driver</li>
+                    <li>• 43% first-visit return rate. no breakdown by department or driver</li>
                     <li>• Physiotherapy retention problem invisible</li>
                     <li>• 18.3% no-show rate accepted as normal</li>
                     <li>• Wait time complaints handled case by case</li>
@@ -517,7 +517,7 @@ export const ClinicPatientRetention = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">The Retention Finding That Changed the Conversation</h3>
                   <p className="text-gray-700 text-sm leading-relaxed">
-                    The logistic regression finding — that patients waiting more than 45 minutes have 67% lower odds of returning — shifted the internal quality improvement conversation from &apos;how do we make the clinic look better&apos; to &apos;how do we get patients seen faster.&apos; These are completely different problems with completely different solutions. Data is what made the distinction clear.
+                    The logistic regression finding. that patients waiting more than 45 minutes have 67% lower odds of returning. shifted the internal quality improvement conversation from &apos;how do we make the clinic look better&apos; to &apos;how do we get patients seen faster.&apos; These are completely different problems with completely different solutions. Data is what made the distinction clear.
                   </p>
                 </CardContent>
               </Card>
@@ -526,7 +526,7 @@ export const ClinicPatientRetention = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Physiotherapy Identified as the Priority Department</h3>
                   <p className="text-gray-700 text-sm leading-relaxed">
-                    A 31.3% first-visit return rate in Physiotherapy — against a clinic average of 43% and a Pediatrics rate of 61.8% — would not have been visible without department-level retention analysis. Physiotherapy now has a specific improvement plan, a specific retention target (45% in six months), and a monthly tracking dashboard.
+                    A 31.3% first-visit return rate in Physiotherapy. against a clinic average of 43% and a Pediatrics rate of 61.8%. would not have been visible without department-level retention analysis. Physiotherapy now has a specific improvement plan, a specific retention target (45% in six months), and a monthly tracking dashboard.
                   </p>
                 </CardContent>
               </Card>
@@ -567,10 +567,10 @@ export const ClinicPatientRetention = () => {
               Do You Know Why Your Patients Aren&apos;t Coming Back?
             </h3>
             <p className="text-gray-700 mb-4 max-w-2xl mx-auto">
-              Most clinics track new patient volume. Very few track what happens after the first visit — or know which operational factor is most responsible for patients not returning. If you have appointment data and a retention rate you are not happy with, that is exactly where we start.
+              Most clinics track new patient volume. Very few track what happens after the first visit. or know which operational factor is most responsible for patients not returning. If you have appointment data and a retention rate you are not happy with, that is exactly where we start.
             </p>
             <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
-              Book a free 30-minute consultation. Bring your appointment data, your no-show rate, and your biggest operational frustration. We will show you what the analysis would tell you — and what fixing it would be worth.
+              Book a free 30-minute consultation. Bring your appointment data, your no-show rate, and your biggest operational frustration. We will show you what the analysis would tell you. and what fixing it would be worth.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button onClick={() => navigate('/contact')} size="lg" className="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white px-8">

@@ -331,7 +331,7 @@ export const IVFCancellationRiskCaseStudy = () => {
           <CardContent className="p-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">This Is Part 2 of 2</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              This model was built on the same clinic group featured in Part 1. The dashboard identified where cancellations were happening. This model predicts who will cancel — before the cycle begins.
+              This model was built on the same clinic group featured in Part 1. The dashboard identified where cancellations were happening. This model predicts who will cancel. before the cycle begins.
             </p>
             <button
               onClick={() => navigate('/case-studies/ivf-performance-dashboard')}
@@ -351,7 +351,7 @@ export const IVFCancellationRiskCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">The Situation</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  The dashboard showed where cancellations were happening — but the clinic needed a way to identify which patients were heading toward cancellation before treatment began.
+                  The dashboard showed where cancellations were happening. but the clinic needed a way to identify which patients were heading toward cancellation before treatment began.
                 </p>
               </CardContent>
             </Card>
@@ -359,7 +359,7 @@ export const IVFCancellationRiskCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">What We Built</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  A machine learning cancellation risk model built entirely on variables collected at first consultation — no additional testing required. Three models tested, Random Forest selected.
+                  A machine learning cancellation risk model built entirely on variables collected at first consultation. no additional testing required. Three models tested, Random Forest selected.
                 </p>
               </CardContent>
             </Card>
@@ -367,7 +367,7 @@ export const IVFCancellationRiskCaseStudy = () => {
               <CardContent className="p-6">
                 <h3 className="text-lg font-bold text-gray-900 mb-3">Model Performance</h3>
                 <p className="text-gray-700 text-sm leading-relaxed">
-                  AUC 0.729 internal, 0.711 external validation. Sensitivity 82.1% — meaning the model detected 82% of at-risk cycles before treatment began. AMH emerged as the single strongest predictor.
+                  AUC 0.729 internal, 0.711 external validation. Sensitivity 82.1%. meaning the model detected 82% of at-risk cycles before treatment began. AMH emerged as the single strongest predictor.
                 </p>
               </CardContent>
             </Card>
@@ -1059,7 +1059,7 @@ export const IVFCancellationRiskCaseStudy = () => {
           <CardContent className="p-6">
             <h3 className="text-lg font-bold text-gray-900 mb-3">The Most Important Variable: AMH</h3>
             <p className="text-gray-700 leading-relaxed">
-              AMH (Anti-Müllerian Hormone) was the single strongest predictor of cancellation risk across all three models. Removing AMH from the model caused the largest performance drop of any variable — an AUC decrease of 0.095 (from 0.729 to 0.634). This confirms AMH is not an optional data point at first consultation. It is the foundation of individual risk assessment. Clinics not routinely collecting AMH before stimulation are making protocol decisions with their most important predictive variable missing.
+              AMH (Anti-Müllerian Hormone) was the single strongest predictor of cancellation risk across all three models. Removing AMH from the model caused the largest performance drop of any variable. an AUC decrease of 0.095 (from 0.729 to 0.634). This confirms AMH is not an optional data point at first consultation. It is the foundation of individual risk assessment. Clinics not routinely collecting AMH before stimulation are making protocol decisions with their most important predictive variable missing.
             </p>
           </CardContent>
         </Card>
@@ -1232,7 +1232,7 @@ export const IVFCancellationRiskCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">82% Detection Rate Before Treatment</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    The model detected 82.1% of patients who would go on to cancel — before their cycle even began. This shifts the clinical team from reactive (responding after cancellation) to proactive (adjusting protocols before stimulation).
+                    The model detected 82.1% of patients who would go on to cancel. before their cycle even began. This shifts the clinical team from reactive (responding after cancellation) to proactive (adjusting protocols before stimulation).
                   </p>
                 </CardContent>
               </Card>
@@ -1241,7 +1241,7 @@ export const IVFCancellationRiskCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Patient-Level Risk Explanations</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    SHAP values transform a black-box prediction into a transparent clinical tool. When a patient is flagged as high-risk, the model shows exactly why — AMH contributed this much, age contributed this much, AFC contributed this much. This enables evidence-based patient conversations.
+                    SHAP values transform a black-box prediction into a transparent clinical tool. When a patient is flagged as high-risk, the model shows exactly why. AMH contributed this much, age contributed this much, AFC contributed this much. This enables evidence-based patient conversations.
                   </p>
                 </CardContent>
               </Card>
@@ -1250,7 +1250,7 @@ export const IVFCancellationRiskCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">AMH Confirmed as Critical Variable</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    Feature ablation analysis confirmed AMH is irreplaceable — removing it caused the largest performance drop (AUC 0.729 → 0.634). Clinics not routinely collecting AMH at first consultation are making protocol decisions without their most important predictive variable.
+                    Feature ablation analysis confirmed AMH is irreplaceable. removing it caused the largest performance drop (AUC 0.729 → 0.634). Clinics not routinely collecting AMH at first consultation are making protocol decisions without their most important predictive variable.
                   </p>
                 </CardContent>
               </Card>
@@ -1259,7 +1259,7 @@ export const IVFCancellationRiskCaseStudy = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-3">Externally Validated on Independent Cohort</h3>
                   <p className="text-gray-700 leading-relaxed text-sm">
-                    The model maintained AUC 0.711 on 200 patients not seen during training — demonstrating real-world generalizability. Models that perform well only on training data fail in clinical practice. External validation proves this model works on new patients.
+                    The model maintained AUC 0.711 on 200 patients not seen during training. demonstrating real-world generalizability. Models that perform well only on training data fail in clinical practice. External validation proves this model works on new patients.
                   </p>
                 </CardContent>
               </Card>
@@ -1379,7 +1379,7 @@ export const IVFCancellationRiskCaseStudy = () => {
               Does Your Clinic Know Where Its Cycles Are Being Lost?
             </h3>
             <p className="text-gray-700 mb-4 max-w-2xl mx-auto">
-              If you have cycle-level data and a cancellation rate that is not broken down by stage, patient profile, or protocol — you have the same blind spot this clinic had.
+              If you have cycle-level data and a cancellation rate that is not broken down by stage, patient profile, or protocol. you have the same blind spot this clinic had.
             </p>
             <p className="text-gray-700 mb-6 max-w-2xl mx-auto">
               We start with a free 30-minute consultation: we look at what data you have, identify where the gaps are, and show you what is possible with what already exists.

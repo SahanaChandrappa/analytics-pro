@@ -10,23 +10,23 @@ export const Services = () => {
       title: "Reproductive & IVF Analytics",
       icon: Heart,
       emoji: "🧬",
-      tagline: "For IVF clinics and fertility centres that want to know exactly what's driving — and limiting — their outcomes.",
+      tagline: "For IVF clinics and fertility centres that want to know exactly what's driving. and limiting. their outcomes.",
       whatWeDeliver: [
         "Cycle-level outcome analysis: clinical pregnancy rate, live birth rate, cancellation rate by protocol and patient profile",
         "Patient journey analytics: where and why patients drop out between cycles, and what it costs",
         "Consultation-to-treatment conversion tracking",
         "KPI dashboards for clinic and embryology lab performance",
         "Predictive modelling for individualised treatment success probability",
-        "Annual success rate reports — patient-facing and regulatory-ready for DHA, DOH, and MOH",
+        "Annual success rate reports. patient-facing and regulatory-ready for DHA, DOH, and MOH",
         "International benchmarking against ESHRE and ISAR standards"
       ],
-      impact: "A clinic running 200 cycles per year with a 10% cancellation rate is losing approximately 20 cycles annually. Understanding the root cause — and addressing it — directly recovers revenue and improves outcomes. That's what this service is built to do."
+      impact: "A clinic running 200 cycles per year with a 10% cancellation rate is losing approximately 20 cycles annually. Understanding the root cause. and addressing it. directly recovers revenue and improves outcomes. That's what this service is built to do."
     },
     {
       title: "Clinical & Healthcare Analytics",
       icon: Building2,
       emoji: "🏥",
-      tagline: "For hospitals, specialty clinics, and polyclinics that want visibility into performance — not just data.",
+      tagline: "For hospitals, specialty clinics, and polyclinics that want visibility into performance. not just data.",
       whatWeDeliver: [
         "Clinical data audit and quality assessment",
         "Patient outcome analysis and benchmarking by department or condition",
@@ -43,7 +43,7 @@ export const Services = () => {
       title: "Outcome Optimization",
       icon: TrendingUp,
       emoji: "📈",
-      tagline: "When you know something isn't working but can't pinpoint why — this is where we start.",
+      tagline: "When you know something isn't working but can't pinpoint why. this is where we start.",
       whatWeDeliver: [
         "Drop-out and patient retention rate analysis",
         "Cycle and procedure cancellation root cause analysis",
@@ -52,7 +52,7 @@ export const Services = () => {
         "Quality improvement strategy with measurable, time-bound targets",
         "Identification of high-impact, low-effort improvement opportunities"
       ],
-      impact: "The clinics that improve fastest aren't the ones with the best instincts — they're the ones that know exactly which variables to change and can measure the result. Outcome Optimization gives you that precision."
+      impact: "The clinics that improve fastest aren't the ones with the best instincts. they're the ones that know exactly which variables to change and can measure the result. Outcome Optimization gives you that precision."
     },
     {
       title: "Performance Monitoring & Dashboards",
@@ -60,14 +60,14 @@ export const Services = () => {
       emoji: "📊",
       tagline: "Real-time visibility into the numbers that matter, so decisions don't wait for end-of-month reports.",
       whatWeDeliver: [
-        "KPI dashboard design and development — clinic, lab, or department level",
+        "KPI dashboard design and development. clinic, lab, or department level",
         "Trend and time-series analysis to catch issues before they compound",
         "Continuous monitoring systems for clinical and operational metrics",
         "Conversion rate tracking: enquiry → consultation → treatment → repeat",
-        "Revenue impact reporting — connecting operational metrics to financial outcomes",
+        "Revenue impact reporting. connecting operational metrics to financial outcomes",
         "Actionable reporting formats designed for clinical and management audiences"
       ],
-      impact: "The gap between a metric and a decision is context. Our dashboards don't just show numbers — they show what the numbers mean and what to do about them."
+      impact: "The gap between a metric and a decision is context. Our dashboards don't just show numbers. they show what the numbers mean and what to do about them."
     },
     {
       title: "Predictive Modelling & Advanced Analytics",
@@ -82,13 +82,13 @@ export const Services = () => {
         "High-risk patient identification to enable early intervention",
         "Model validation and interpretation for clinical use"
       ],
-      impact: "Knowing that a patient has a lower probability of success before the cycle starts changes the clinical conversation — and improves outcomes. Predictive analytics puts that information in the right hands at the right time."
+      impact: "Knowing that a patient has a lower probability of success before the cycle starts changes the clinical conversation. and improves outcomes. Predictive analytics puts that information in the right hands at the right time."
     },
     {
       title: "Research & Academic Support",
       icon: GraduationCap,
       emoji: "📚",
-      tagline: "For clinicians, postgraduate students, and institutions that need statistically sound research — not just analysis.",
+      tagline: "For clinicians, postgraduate students, and institutions that need statistically sound research. not just analysis.",
       whatWeDeliver: [
         "Study design and sample size calculation",
         "Data analysis using R, SPSS, STATA, and Python",
@@ -98,7 +98,7 @@ export const Services = () => {
         "Survey design and questionnaire data analysis",
         "Investor-ready data narratives for healthcare startups"
       ],
-      impact: "Peer reviewers reject papers for statistical reasons more often than for clinical ones. We close that gap — so your research reaches the audience it deserves."
+      impact: "Peer reviewers reject papers for statistical reasons more often than for clinical ones. We close that gap. so your research reaches the audience it deserves."
     }
   ];
 
@@ -175,7 +175,7 @@ export const Services = () => {
     },
     {
       title: "Cycle Recovery",
-      description: "A 5% reduction in cycle cancellation rate in a 200-cycle clinic recovers 10 cycles — and their associated revenue — per year."
+      description: "A 5% reduction in cycle cancellation rate in a 200-cycle clinic recovers 10 cycles. and their associated revenue. per year."
     },
     {
       title: "Conversion Uplift",
@@ -204,7 +204,7 @@ export const Services = () => {
               At StatZen Analytics, we turn your clinical and operational data into decisions that protect revenue, improve outcomes, and build the patient trust that drives growth.
             </p>
             <p className="text-base text-gray-600 max-w-4xl mx-auto">
-              We work with fertility clinics, hospitals, specialty clinics, polyclinics, and research teams across the UAE — aligned with DHA, DOH, MOH, JCI, and international healthcare frameworks.
+              We work with fertility clinics, hospitals, specialty clinics, polyclinics, and research teams across the UAE. aligned with DHA, DOH, MOH, JCI, and international healthcare frameworks.
             </p>
           </div>
         </div>
@@ -358,7 +358,7 @@ export const Services = () => {
 
           <div className="text-center">
             <p className="text-sm text-gray-600 italic max-w-3xl mx-auto">
-              These are illustrative figures based on typical UAE clinic sizes. Your actual numbers depend on your current baseline — which is exactly what we help you establish in your first consultation.
+              These are illustrative figures based on typical UAE clinic sizes. Your actual numbers depend on your current baseline. which is exactly what we help you establish in your first consultation.
             </p>
           </div>
         </div>
@@ -383,7 +383,7 @@ export const Services = () => {
               {
                 step: '02',
                 title: 'Analysis Planning',
-                description: 'We design the right statistical approach for your question — no generic templates.'
+                description: 'We design the right statistical approach for your question. no generic templates.'
               },
               {
                 step: '03',
@@ -425,7 +425,7 @@ export const Services = () => {
             Ready to See What Your Data Is Telling You?
           </h2>
           <p className="text-lg text-blue-50 mb-4">
-            Whether you run an IVF clinic, a polyclinic, a hospital department, or a research programme — if you collect clinical data, there are insights in it that your team isn&apos;t yet acting on.
+            Whether you run an IVF clinic, a polyclinic, a hospital department, or a research programme. if you collect clinical data, there are insights in it that your team isn&apos;t yet acting on.
           </p>
           <p className="text-lg text-blue-50 mb-8">
             Book a free 30-minute consultation. We&apos;ll look at your specific context, identify where the gaps are, and tell you exactly what we&apos;d do about them.
