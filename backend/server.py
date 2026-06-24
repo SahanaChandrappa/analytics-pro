@@ -24,7 +24,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # Import route modules
-from routes import contact, case_studies, auth
+from routes import contact, case_studies, auth, blog
 
 
 ROOT_DIR = Path(__file__).parent
@@ -65,6 +65,7 @@ api_router = APIRouter(prefix="/api")
 # Initialize database connections in route modules
 contact.init_db(client)
 case_studies.init_db(client)
+blog.init_db(client)
 
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
@@ -110,6 +111,7 @@ async def get_status_checks():
 api_router.include_router(auth.router)
 api_router.include_router(contact.router)
 api_router.include_router(case_studies.router)
+api_router.include_router(blog.router)
 
 # Include the router in the main app
 app.include_router(api_router)

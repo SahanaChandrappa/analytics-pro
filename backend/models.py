@@ -62,3 +62,26 @@ class StatusCheck(BaseModel):
 
 class StatusCheckCreate(BaseModel):
     client_name: str
+
+
+class BlogPost(BaseModel):
+    """Model for blog posts"""
+    model_config = ConfigDict(extra="ignore")
+    
+    id: int
+    slug: str
+    title: str
+    category: str
+    author: str
+    author_bio: str
+    date: str
+    read_time: str
+    tags: list[str]
+    seo_description: str
+    excerpt: str
+    content: str
+    cta_heading: str
+    cta_body: str
+    cta_button: str
+    cta_link: str
+    related_posts: list[dict]
