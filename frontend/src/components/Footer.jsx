@@ -66,11 +66,31 @@ export const Footer = () => {
           <div>
             <h3 className="text-white font-semibold mb-4">Our Services</h3>
             <ul className="space-y-2">
-              <li className="text-sm">Clinical Data Audit</li>
-              <li className="text-sm">Outcome Optimisation</li>
-              <li className="text-sm">Performance Monitoring</li>
-              <li className="text-sm">Predictive Modelling</li>
-              <li className="text-sm">Publications Support</li>
+              <li>
+                <Link to="/services#ivf-fertility" className="text-sm hover:text-blue-400 transition-colors">
+                  IVF & Fertility Analytics
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#healthcare-performance" className="text-sm hover:text-blue-400 transition-colors">
+                  Healthcare Performance Analytics
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#quality-compliance" className="text-sm hover:text-blue-400 transition-colors">
+                  Clinical Quality & Compliance Analytics
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#predictive-analytics" className="text-sm hover:text-blue-400 transition-colors">
+                  Predictive Analytics & Decision Intelligence
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#research-biostatistics" className="text-sm hover:text-blue-400 transition-colors">
+                  Research & Biostatistics
+                </Link>
+              </li>
             </ul>
           </div>
 

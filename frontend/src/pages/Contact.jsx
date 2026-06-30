@@ -268,7 +268,7 @@ export const Contact = () => {
               Not Sure Where to Start?
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              That's fine — most conversations begin with "I have this data and I don't know what to do with it." If you have clinical data, appointment records, survey results, or a research dataset, book a free 30-minute call. We'll look at what you have, identify what questions it can answer, and tell you honestly what the analysis would involve and whether it's the right fit.
+              That's fine. Most conversations begin with "I have this data and I don't know what to do with it." If you have clinical data, appointment records, survey results, or a research dataset, book a free 30-minute call. We'll look at what you have, identify what questions it can answer, and tell you honestly what the analysis would involve and whether it's the right fit.
             </p>
           </div>
         </div>

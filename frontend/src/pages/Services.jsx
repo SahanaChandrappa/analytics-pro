@@ -7,98 +7,128 @@ import { Link } from 'react-router-dom';
 export const Services = () => {
   const coreServices = [
     {
-      title: "Reproductive & IVF Analytics",
+      title: "IVF & Fertility Analytics",
       icon: Heart,
-      emoji: "🧬",
-      tagline: "For IVF clinics and fertility centres that want to know exactly what's driving. and limiting. their outcomes.",
+      number: "01",
+      tagline: "Improve IVF Success. Reduce Dropouts. Maximize Clinic Performance.",
+      description: "Designed exclusively for fertility clinics and IVF centres, this solution helps you understand exactly what's driving clinical outcomes, patient retention, and operational performance.",
       whatWeDeliver: [
-        "Cycle-level outcome analysis: clinical pregnancy rate, live birth rate, cancellation rate by protocol and patient profile",
-        "Patient journey analytics: where and why patients drop out between cycles, and what it costs",
-        "Consultation-to-treatment conversion tracking",
-        "KPI dashboards for clinic and embryology lab performance",
-        "Predictive modelling for individualised treatment success probability",
-        "Annual success rate reports. patient-facing and regulatory-ready for DHA, DOH, and MOH",
-        "International benchmarking against ESHRE and ISAR standards"
+        "IVF Success Rate Analysis",
+        "Patient Journey & Dropout Analytics",
+        "Consultation-to-Treatment Conversion Analysis",
+        "Cycle Cancellation Root Cause Analysis",
+        "Embryology Laboratory Performance Analytics",
+        "Annual Success Rate Reporting",
+        "ESHRE & ISAR Benchmarking",
+        "DHA / DOH / MOH Reporting Support",
+        "Predictive Treatment Outcome Models"
       ],
-      impact: "A clinic running 200 cycles per year with a 10% cancellation rate is losing approximately 20 cycles annually. Understanding the root cause. and addressing it. directly recovers revenue and improves outcomes. That's what this service is built to do."
+      idealFor: "IVF Clinics, Fertility Centres, Embryology Laboratories",
+      outcomes: [
+        "Increase patient retention",
+        "Improve pregnancy and live birth outcomes",
+        "Reduce cycle cancellations",
+        "Improve operational efficiency",
+        "Generate board-ready performance reports"
+      ]
     },
     {
-      title: "Clinical & Healthcare Analytics",
-      icon: Building2,
-      emoji: "🏥",
-      tagline: "For hospitals, specialty clinics, and polyclinics that want visibility into performance. not just data.",
-      whatWeDeliver: [
-        "Clinical data audit and quality assessment",
-        "Patient outcome analysis and benchmarking by department or condition",
-        "OPD wait time and patient flow analysis",
-        "KPI dashboards for departments and senior management",
-        "Survey and patient satisfaction data analysis",
-        "Survival analysis using Kaplan-Meier and Cox regression models",
-        "Readmission rate and length-of-stay analysis",
-        "DHA, DOH, MOH, and JCI compliance support"
-      ],
-      impact: "Most clinics know they have performance gaps. Fewer know exactly where revenue is leaking, which departments are underperforming, or what's dragging patient satisfaction scores down. We find it, quantify it, and give your team something to act on."
-    },
-    {
-      title: "Outcome Optimization",
-      icon: TrendingUp,
-      emoji: "📈",
-      tagline: "When you know something isn't working but can't pinpoint why. this is where we start.",
-      whatWeDeliver: [
-        "Drop-out and patient retention rate analysis",
-        "Cycle and procedure cancellation root cause analysis",
-        "Treatment effectiveness evaluation by patient segment, protocol, or provider",
-        "Performance benchmarking against internal targets and international standards",
-        "Quality improvement strategy with measurable, time-bound targets",
-        "Identification of high-impact, low-effort improvement opportunities"
-      ],
-      impact: "The clinics that improve fastest aren't the ones with the best instincts. they're the ones that know exactly which variables to change and can measure the result. Outcome Optimization gives you that precision."
-    },
-    {
-      title: "Performance Monitoring & Dashboards",
+      title: "Healthcare Performance Analytics",
       icon: Activity,
-      emoji: "📊",
-      tagline: "Real-time visibility into the numbers that matter, so decisions don't wait for end-of-month reports.",
+      number: "02",
+      tagline: "Transform Clinical Data into Operational Excellence.",
+      description: "Gain complete visibility into your hospital or clinic's performance through executive dashboards and advanced healthcare analytics.",
       whatWeDeliver: [
-        "KPI dashboard design and development. clinic, lab, or department level",
-        "Trend and time-series analysis to catch issues before they compound",
-        "Continuous monitoring systems for clinical and operational metrics",
-        "Conversion rate tracking: enquiry → consultation → treatment → repeat",
-        "Revenue impact reporting. connecting operational metrics to financial outcomes",
-        "Actionable reporting formats designed for clinical and management audiences"
+        "Executive KPI Dashboards",
+        "Department Performance Analytics",
+        "OPD & Patient Flow Analysis",
+        "Patient Satisfaction Analytics",
+        "Waiting Time Analysis",
+        "Readmission & Length of Stay Analysis",
+        "Revenue Performance Analytics",
+        "Service Line Performance Reviews"
       ],
-      impact: "The gap between a metric and a decision is context. Our dashboards don't just show numbers. they show what the numbers mean and what to do about them."
+      idealFor: "Hospitals, Specialty Clinics, Polyclinics, Healthcare Groups",
+      outcomes: [
+        "Better operational decisions",
+        "Improved patient experience",
+        "Higher efficiency",
+        "Increased revenue visibility",
+        "Executive-level reporting"
+      ]
     },
     {
-      title: "Predictive Modelling & Advanced Analytics",
+      title: "Clinical Quality & Compliance Analytics",
+      icon: CheckCircle2,
+      number: "03",
+      tagline: "Simplify Accreditation Through Better Data.",
+      description: "Healthcare regulations require more than documentation, they require measurable performance. We help organizations monitor quality indicators and stay prepared for accreditation.",
+      whatWeDeliver: [
+        "DHA Analytics Support",
+        "DOH & MOH Reporting",
+        "JCI Performance Indicators",
+        "Clinical Audit Analytics",
+        "Quality Indicator Dashboards",
+        "Accreditation Readiness Analytics",
+        "Outcome Benchmarking",
+        "Continuous Quality Improvement Reporting"
+      ],
+      idealFor: "Hospitals, IVF Clinics, Healthcare Networks, Quality Departments",
+      outcomes: [
+        "Simplify compliance",
+        "Improve quality indicators",
+        "Reduce reporting effort",
+        "Support accreditation readiness"
+      ]
+    },
+    {
+      title: "Predictive Analytics & Decision Intelligence",
       icon: Brain,
-      emoji: "🧠",
-      tagline: "For clinics and research teams ready to move from reactive to proactive decision-making.",
+      number: "04",
+      tagline: "Move From Reactive Decisions to Predictive Healthcare.",
+      description: "Leverage advanced statistical modelling and machine learning to anticipate risks, forecast demand, and optimize healthcare delivery.",
       whatWeDeliver: [
-        "Predictive model development for treatment success probability",
-        "Patient risk stratification by clinical profile",
-        "Machine learning applications for pattern detection in clinical data",
-        "Data-driven forecasting for operational and clinical planning",
-        "High-risk patient identification to enable early intervention",
-        "Model validation and interpretation for clinical use"
+        "Predictive Treatment Success Models",
+        "Patient Risk Stratification",
+        "Clinical Forecasting",
+        "Operational Forecasting",
+        "Capacity Planning",
+        "Machine Learning Applications",
+        "Resource Optimization",
+        "Decision Support Models"
       ],
-      impact: "Knowing that a patient has a lower probability of success before the cycle starts changes the clinical conversation. and improves outcomes. Predictive analytics puts that information in the right hands at the right time."
+      idealFor: "IVF Clinics, Hospitals, Healthcare Startups, Research Teams",
+      outcomes: [
+        "Earlier interventions",
+        "Better resource planning",
+        "Smarter clinical decisions",
+        "Improved financial forecasting"
+      ]
     },
     {
-      title: "Research & Academic Support",
+      title: "Research & Biostatistics",
       icon: GraduationCap,
-      emoji: "📚",
-      tagline: "For clinicians, postgraduate students, and institutions that need statistically sound research. not just analysis.",
+      number: "05",
+      tagline: "Statistical Expertise for High-Quality Clinical Research.",
+      description: "From study design to publication, we provide end-to-end biostatistical support for researchers and healthcare organizations.",
       whatWeDeliver: [
-        "Study design and sample size calculation",
-        "Data analysis using R, SPSS, STATA, and Python",
-        "Systematic review and meta-analysis (PRISMA framework)",
-        "Manuscript statistical review for journal submission",
-        "Results interpretation in clear, non-technical language",
-        "Survey design and questionnaire data analysis",
-        "Investor-ready data narratives for healthcare startups"
+        "Study Design",
+        "Sample Size Calculation",
+        "Statistical Analysis (R, SPSS, STATA & Python)",
+        "Meta-analysis",
+        "Survival Analysis",
+        "Clinical Trial Statistics",
+        "Manuscript Statistical Review",
+        "Publication Support",
+        "Survey Design & Analysis"
       ],
-      impact: "Peer reviewers reject papers for statistical reasons more often than for clinical ones. We close that gap. so your research reaches the audience it deserves."
+      idealFor: "Researchers, Universities, Healthcare Organizations, Pharmaceutical & Biotechnology Companies",
+      outcomes: [
+        "Stronger research methodology",
+        "Faster publications",
+        "Publication-ready statistical analysis",
+        "Improved research quality"
+      ]
     }
   ];
 
@@ -289,48 +319,68 @@ export const Services = () => {
           </div>
 
           <div className="space-y-12">
-            {coreServices.map((service, index) => (
-              <Card key={index} className="border-gray-200 bg-white hover:shadow-xl transition-shadow duration-300">
-                <CardContent className="p-8">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    {/* Left Side - Icon & Title */}
-                    <div className="lg:col-span-4">
-                      <div className="flex items-center space-x-3 mb-4">
-                        <div className="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center text-2xl">
-                          {service.emoji}
+            {coreServices.map((service, index) => {
+              const IconComponent = service.icon;
+              return (
+                <Card key={index} className="border-gray-200 bg-white hover:shadow-xl transition-shadow duration-300">
+                  <CardContent className="p-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                      {/* Left Side - Icon, Number & Title */}
+                      <div className="lg:col-span-4">
+                        <div className="flex items-start space-x-4 mb-4">
+                          <div className="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <IconComponent className="w-8 h-8 text-blue-600" />
+                          </div>
+                          <div>
+                            <div className="text-3xl font-bold text-blue-600 mb-1">{service.number}</div>
+                            <h3 className="text-2xl font-bold text-gray-900 leading-tight">
+                              {service.title}
+                            </h3>
+                          </div>
                         </div>
-                        <h3 className="text-2xl font-bold text-gray-900">
-                          {service.title}
-                        </h3>
-                      </div>
-                      <p className="text-gray-700 italic mt-4">{service.tagline}</p>
-                    </div>
-
-                    {/* Right Side - Details */}
-                    <div className="lg:col-span-8 space-y-6">
-                      {/* What We Deliver */}
-                      <div className="bg-blue-50 p-5 rounded-lg">
-                        <h4 className="font-semibold text-gray-900 mb-3">What we deliver:</h4>
-                        <ul className="space-y-2">
-                          {service.whatWeDeliver.map((item, idx) => (
-                            <li key={idx} className="flex items-start space-x-2">
-                              <CheckCircle2 className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                              <span className="text-gray-700 text-sm">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <p className="text-gray-700 italic mb-4">{service.tagline}</p>
+                        <p className="text-gray-600 text-sm leading-relaxed">{service.description}</p>
                       </div>
 
-                      {/* Impact */}
-                      <div className="border-l-4 border-teal-500 pl-4 py-2 bg-gray-50 rounded-r-lg">
-                        <h4 className="font-semibold text-gray-900 mb-2">The impact:</h4>
-                        <p className="text-gray-700 text-sm">{service.impact}</p>
+                      {/* Right Side - Details */}
+                      <div className="lg:col-span-8 space-y-6">
+                        {/* We Help You */}
+                        <div className="bg-blue-50 p-5 rounded-lg">
+                          <h4 className="font-semibold text-gray-900 mb-3">We Help You:</h4>
+                          <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            {service.whatWeDeliver.map((item, idx) => (
+                              <li key={idx} className="flex items-start space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-blue-600 flex-shrink-0 mt-1" />
+                                <span className="text-gray-700 text-sm">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Ideal For */}
+                        <div className="bg-gray-50 p-4 rounded-lg">
+                          <h4 className="font-semibold text-gray-900 mb-2">Ideal For:</h4>
+                          <p className="text-gray-700 text-sm">{service.idealFor}</p>
+                        </div>
+
+                        {/* Business Outcomes */}
+                        <div className="border-l-4 border-teal-500 pl-4 py-2 bg-teal-50 rounded-r-lg">
+                          <h4 className="font-semibold text-gray-900 mb-3">Business Outcomes:</h4>
+                          <ul className="space-y-2">
+                            {service.outcomes.map((outcome, idx) => (
+                              <li key={idx} className="flex items-start space-x-2">
+                                <CheckCircle2 className="w-4 h-4 text-teal-600 flex-shrink-0 mt-0.5" />
+                                <span className="text-gray-700 text-sm">{outcome}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
