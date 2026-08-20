@@ -19,8 +19,13 @@ async def seed_production_database(mongo_url: str, db_name: str):
     print(f"🔗 Connecting to production database: {db_name}")
     print(f"   MongoDB URL: {mongo_url[:30]}...")
     
-    # Connect to MongoDB
-    client = AsyncIOMotorClient(mongo_url)
+    # Connect to MongoDB with extended timeout
+    client = AsyncIOMotorClient(
+        mongo_url,
+        serverSelectionTimeoutMS=30000,
+        connectTimeoutMS=30000,
+        socketTimeoutMS=30000
+    )
     db = client[db_name]
     
     try:
