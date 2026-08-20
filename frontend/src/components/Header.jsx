@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isServicesOpen, setIsServicesOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -16,16 +17,24 @@ export const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const serviceLinks = [
+    { path: '/services/ivf-fertility-analytics', label: 'IVF & Fertility Analytics' },
+    { path: '/services/healthcare-performance-analytics', label: 'Healthcare Performance Analytics' },
+    { path: '/services/clinical-quality-compliance-analytics', label: 'Clinical Quality & Compliance Analytics' },
+    { path: '/services/predictive-analytics-decision-intelligence', label: 'Predictive Analytics & Decision Intelligence' },
+    { path: '/services/research-biostatistics', label: 'Research & Biostatistics' }
+  ];
+
   const navLinks = [
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
-    { path: '/services', label: 'Services' },
+    { path: '/services', label: 'Services', hasDropdown: true },
     { path: '/case-studies', label: 'Case Studies' },
     { path: '/blog', label: 'Blog' },
     { path: '/contact', label: 'Contact' }
   ];
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => location.pathname === path || (path === '/services' && location.pathname.startsWith('/services/'));
 
   return (
     <header
@@ -49,20 +58,60 @@ export const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`text-sm font-medium transition-colors duration-300 relative ${
-                  isActive(link.path)
-                    ? 'text-blue-600'
-                    : 'text-gray-600 hover:text-blue-600'
-                }`}
-              >
-                {link.label}
-                {isActive(link.path) && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-600" />
-                )}
-              </Link>
+              link.hasDropdown ? (
+                <div key={link.path} className="relative group">
+                  <Link
+                    to={link.path}
+                    className={`text-sm font-medium transition-colors duration-300 relative flex items-center space-x-1 ${
+                      isActive(link.path)
+                        ? 'text-blue-600'
+                        : 'text-gray-600 hover:text-blue-600'
+                    }`}
+                    onMouseEnter={() => setIsServicesOpen(true)}
+                    onMouseLeave={() => setIsServicesOpen(false)}
+                  >
+                    <span>{link.label}</span>
+                    <ChevronDown className="w-4 h-4" />
+                    {isActive(link.path) && (
+                      <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-600" />
+                    )}
+                  </Link>
+                  
+                  {/* Dropdown */}
+                  <div 
+                    className={`absolute top-full left-0 mt-2 w-80 bg-white shadow-lg rounded-lg py-2 transition-all duration-200 ${
+                      isServicesOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
+                    }`}
+                    onMouseEnter={() => setIsServicesOpen(true)}
+                    onMouseLeave={() => setIsServicesOpen(false)}
+                  >
+                    {serviceLinks.map((serviceLink) => (
+                      <Link
+                        key={serviceLink.path}
+                        to={serviceLink.path}
+                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                      >
+                        {serviceLink.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`text-sm font-medium transition-colors duration-300 relative ${
+                    isActive(link.path)
+                      ? 'text-blue-600'
+                      : 'text-gray-600 hover:text-blue-600'
+                  }`}
+                >
+                  {link.label}
+                  {isActive(link.path) && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-600" />
+                  )}
+                </Link>
+              )
             ))}
           </nav>
 
