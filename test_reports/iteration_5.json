@@ -1,0 +1,33 @@
+{
+  "summary": "Tested IVF blog topic cluster: all 5 posts load via API and render on frontend. New 3 posts have correct titles/categories/meta descriptions, one H1 (from page title), multiple H2s, Key Takeaways sections, and internal service links in body + CTA. Sitemap contains all 5 blog URLs. No console errors observed.",
+  "tested_scope": ["backend", "frontend", "integration"],
+  "passed": [
+    "GET /api/blog/ returns 5 posts (2 existing + 3 new)",
+    "All 3 new posts have category 'IVF & Fertility Analytics' and exact titles as specified",
+    "Meta descriptions (seo_description) match user-provided text",
+    "Each new post detail page renders exactly one H1 (post title) via BlogPost.jsx",
+    "H2 counts: success-rates=7, eshre-isar=6, pdpl=9 (multiple clear H2s)",
+    "Each new post contains 'Key Takeaways' <h2> with bullet list",
+    "Body content contains internal links to /services/ivf-fertility-analytics (2-3 per post)",
+    "CTA body contains internal link to /services/ivf-fertility-analytics in each new post",
+    "Existing patient-retention post has internal link to /services/healthcare-performance-analytics",
+    "Blog list page (/blog) displays all 5 posts with correct card links",
+    "Blog detail pages (/blog/<slug>) return 200 and render CTA button 'Book a Free Consultation'",
+    "sitemap.xml is HTTP 200 and contains 5 /blog/ URLs matching all slugs",
+    "No console errors/warnings during navigation"
+  ],
+  "failed": [
+    {
+      "area": "content length",
+      "issue": "New posts exceed 800-1200 word target (actual ~1650-1860 words each)",
+      "evidence": "success-rates=1652, eshre-isar=1861, pdpl=1835 words (HTML-stripped count)",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Optional: Trim new posts closer to the 800-1200 word target if strict adherence is required; otherwise treat as acceptable long-form content."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}

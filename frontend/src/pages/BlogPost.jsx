@@ -64,7 +64,7 @@ export const BlogPost = () => {
     <div className="min-h-screen bg-white">
       <Helmet>
         <title>{`${post.title} - StatZen Analytics Blog`}</title>
-        <meta name="description" content={post.seoDescription} />
+        <meta name="description" content={post.seo_description} />
         <link rel="canonical" href={`https://statzenanalytics.com/blog/${post.slug}`} />
       </Helmet>
 
@@ -95,7 +95,7 @@ export const BlogPost = () => {
             </div>
             <div className="flex items-center space-x-2">
               <Clock className="w-5 h-5" />
-              <span>{post.readTime}</span>
+              <span>{post.read_time}</span>
             </div>
           </div>
 
@@ -140,14 +140,12 @@ export const BlogPost = () => {
           {/* CTA Box */}
           <div className="mt-16 bg-gradient-to-r from-blue-50 to-teal-50 border-l-4 border-blue-600 p-8 rounded-lg">
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              {post.ctaHeading}
+              {post.cta_heading}
             </h3>
-            <p className="text-gray-700 mb-6 leading-relaxed">
-              {post.ctaBody}
-            </p>
-            <Link to={post.ctaLink}>
+            <p className="text-gray-700 mb-6 leading-relaxed" dangerouslySetInnerHTML={{ __html: post.cta_body }} />
+            <Link to={post.cta_link}>
               <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300 flex items-center space-x-2">
-                <span>{post.ctaButton}</span>
+                <span>{post.cta_button}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
@@ -160,17 +158,17 @@ export const BlogPost = () => {
                 About {post.author}
               </h3>
               <p className="text-gray-700 leading-relaxed">
-                {post.authorBio}
+                {post.author_bio}
               </p>
             </div>
           </div>
 
           {/* Related Posts */}
-          {post.relatedPosts && post.relatedPosts.length > 0 && (
+          {post.related_posts && post.related_posts.length > 0 && (
             <div className="mt-16">
               <h3 className="text-2xl font-bold text-gray-900 mb-8">Related Reading</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {post.relatedPosts.map((relatedPost, index) => (
+                {post.related_posts.map((relatedPost, index) => (
                   <Link
                     key={index}
                     to={relatedPost.link}

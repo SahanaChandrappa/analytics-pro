@@ -123,30 +123,37 @@
   
   <!-- Individual Blog Posts -->
   <url>
-    <loc>https://statzenanalytics.com/blog/understanding-ivf-success-rates</loc>
-    <lastmod>2024-12-15</lastmod>
+    <loc>https://statzenanalytics.com/blog/ivf-cancellation-rate-lagging-indicator</loc>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
-    <loc>https://statzenanalytics.com/blog/predictive-analytics-fertility-treatment</loc>
-    <lastmod>2024-12-08</lastmod>
+    <loc>https://statzenanalytics.com/blog/patient-retention-uae-clinic</loc>
+    <lastmod>2026-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
-    <loc>https://statzenanalytics.com/blog/data-quality-clinical-research</loc>
-    <lastmod>2024-12-01</lastmod>
+    <loc>https://statzenanalytics.com/blog/ivf-success-rates-calculation-benchmarking</loc>
+    <lastmod>2026-07-08</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
   </url>
   
   <url>
-    <loc>https://statzenanalytics.com/blog/survival-analysis-oncology-research</loc>
-    <lastmod>2024-11-24</lastmod>
+    <loc>https://statzenanalytics.com/blog/eshre-isar-benchmarking-uae-fertility-clinics</loc>
+    <lastmod>2026-07-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.7</priority>
+  </url>
+  
+  <url>
+    <loc>https://statzenanalytics.com/blog/uae-pdpl-data-sharing-fertility-clinics</loc>
+    <lastmod>2026-07-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

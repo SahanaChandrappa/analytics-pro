@@ -109,7 +109,7 @@ export const Blog = () => {
                     </div>
                     <div className="flex items-center space-x-1">
                       <Clock className="w-4 h-4" />
-                      <span>{post.readTime}</span>
+                      <span>{post.read_time}</span>
                     </div>
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-3 leading-snug">
