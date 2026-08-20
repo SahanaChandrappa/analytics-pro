@@ -1,0 +1,43 @@
+{
+  "summary": "Frontend testing of Services restructuring. All 5 new service pages route correctly with unique Helmet-injected <title>, <meta description>, canonical URL, and Service JSON-LD schema. Sitemap includes all 5 new URLs. However, 3 of the 7 required tasks are NOT complete: Services.jsx has NOT been restructured to short summary cards (still renders the full detailed Core Services section), Header.jsx has NO Services dropdown (only a single /services nav link, no sub-service links on hover), and punctuation in Services.jsx (What This Is Worth + others) is NOT fixed - 5 bad mid-sentence periods still present.",
+  "tested_scope": ["frontend"],
+  "passed": [
+    "/services overview route loads (H1='Our Services', title correct)",
+    "/services/ivf-fertility-analytics route loads with unique Helmet title, meta description, and Service ld+json schema",
+    "/services/healthcare-performance-analytics route loads with unique SEO tags + schema",
+    "/services/clinical-quality-compliance-analytics route loads with unique SEO tags + schema",
+    "/services/predictive-analytics-decision-intelligence route loads with unique SEO tags + schema",
+    "/services/research-biostatistics route loads with unique SEO tags + schema",
+    "sitemap.xml contains all 5 new /services/* URLs",
+    "Each service page has Related Services array with 4 links + back link to /services (verified in source)"
+  ],
+  "failed": [
+    {
+      "area": "Header navigation",
+      "issue": "Services nav item is a plain single link; there is NO dropdown menu exposing the 5 sub-service pages. Hovering /services in the nav reveals 0 sub-service links.",
+      "evidence": "Header.jsx navLinks array only contains a flat {path:'/services', label:'Services'} entry with no children/dropdown rendering. Playwright: 'After hover, sub-service dropdown links visible: 0'.",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Services.jsx restructuring",
+      "issue": "Services overview page has NOT been restructured. It still renders the full detailed Core Services section (icon + tagline + description + We Help You list + Ideal For + Business Outcomes cards) instead of short summary cards linking to the 5 detail pages.",
+      "evidence": "Services.jsx lines 312-386 still render the original detailed coreServices cards with whatWeDeliver, idealFor, outcomes arrays. No <Link to='/services/...'> anchors on those cards.",
+      "priority": "HIGH"
+    },
+    {
+      "area": "Services.jsx punctuation",
+      "issue": "Mid-sentence periods NOT fixed. 5 bad phrases still on the live page.",
+      "evidence": "Playwright inner_text hits: '10 cycles. and their associated revenue. per year' (line 208), 'baseline. which is exactly what we help' (line 411), 'no generic templates.' (line 436, mid-sentence in Analysis Planning), 'research programme. if you collect' (line 478), 'across the UAE. aligned with' (line 237).",
+      "priority": "MEDIUM"
+    }
+  ],
+  "action_items": [
+    "Restructure Services.jsx Core Services section: replace the detailed per-service card block (lines ~312-386) with short summary cards (title + tagline + 1-2 line description + 'Learn more ->' Link to the corresponding /services/<slug> page).",
+    "Add Services dropdown to Header.jsx: convert the Services nav item into a hover/click dropdown that lists the 5 sub-service links (IVF & Fertility Analytics, Healthcare Performance Analytics, Clinical Quality & Compliance Analytics, Predictive Analytics & Decision Intelligence, Research & Biostatistics). Also update mobile menu to include the sub-links.",
+    "Fix punctuation in Services.jsx: change mid-sentence periods to commas or em-dashes in the 5 phrases above (lines 208, 237, 411, 436, 478).",
+    "After fixes, retest the Services page rendering and Header dropdown interaction."
+  ],
+  "success_rate": {"backend": "N/A (not in scope)", "frontend": "60% (7 of 7 features requested; routes+SEO+sitemap+related-services pass, 3 tasks incomplete)"},
+  "retest_needed": true,
+  "full_testing_deferred": true
+}

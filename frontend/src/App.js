@@ -6,6 +6,11 @@ import { Footer } from "./components/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import IVFFertilityAnalytics from "./pages/services/IVFFertilityAnalytics";
+import HealthcarePerformanceAnalytics from "./pages/services/HealthcarePerformanceAnalytics";
+import ClinicalQualityComplianceAnalytics from "./pages/services/ClinicalQualityComplianceAnalytics";
+import PredictiveAnalyticsDecisionIntelligence from "./pages/services/PredictiveAnalyticsDecisionIntelligence";
+import ResearchBiostatistics from "./pages/services/ResearchBiostatistics";
 import CaseStudies from "./pages/CaseStudies";
 import CaseStudyDetail from "./pages/CaseStudyDetail";
 import IVFDashboardCaseStudy from "./pages/IVFDashboardCaseStudy";
@@ -31,6 +36,11 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<Services />} />
+              <Route path="/services/ivf-fertility-analytics" element={<IVFFertilityAnalytics />} />
+              <Route path="/services/healthcare-performance-analytics" element={<HealthcarePerformanceAnalytics />} />
+              <Route path="/services/clinical-quality-compliance-analytics" element={<ClinicalQualityComplianceAnalytics />} />
+              <Route path="/services/predictive-analytics-decision-intelligence" element={<PredictiveAnalyticsDecisionIntelligence />} />
+              <Route path="/services/research-biostatistics" element={<ResearchBiostatistics />} />
               <Route path="/case-studies" element={<CaseStudies />} />
               <Route path="/case-studies/ivf-performance-dashboard" element={<IVFDashboardCaseStudy />} />
               <Route path="/case-studies/patient-satisfaction-analysis" element={<PatientSatisfactionCaseStudy />} />
