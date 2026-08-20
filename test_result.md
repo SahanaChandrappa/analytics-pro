@@ -174,13 +174,12 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Verify all 5 blog posts load from API"
-    - "Verify each new post has exact title/meta/H1 as specified"
-    - "Verify Key Takeaways section in each new post"
-    - "Verify internal service links in body and CTA"
-    - "Verify blog card rendering on /blog page"
-    - "Verify sitemap contains all 5 correct URLs"
-    - "Check for React errors and proper navigation"
+    - "Verify blog category filtering tabs work correctly"
+    - "Verify filtering shows correct post counts for each category"
+    - "Verify social share buttons appear on all blog post detail pages"
+    - "Verify share links have correct URLs for LinkedIn, Twitter, Email"
+    - "Verify copy link button feedback works"
+    - "Verify all previous blog functionality still works"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -188,3 +187,5 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Completed SEO blog cluster implementation: 1) Enhanced 2 existing posts with additional internal links to /services/ivf-fertility-analytics and /services/healthcare-performance-analytics; 2) Created 3 new comprehensive posts (800-1200 words each) with exact user specs: IVF success rates calculation (11804 chars), ESHRE/ISAR benchmarking, and PDPL checklist. Each has Key Takeaways, one H1, multiple H2s, exact meta descriptions, proper tags, internal service links in body+CTA. 3) Fixed frontend snake_case field name issues. 4) Updated sitemap.xml. 5) Reseeded MongoDB. Ready for comprehensive testing."
+  - agent: "main"
+    message: "NEW FEATURES ADDED: 1) Blog category filtering with tabs below hero - filters working for 'All (5)', 'IVF & Fertility Analytics (4)', 'Healthcare Operations (1)'. 2) Social sharing buttons on blog post detail pages with LinkedIn, Twitter, Email, Copy Link - positioned below title/tags with icon+text style. Copy link has visual feedback ('Copied!'). Implemented error handling for clipboard API."

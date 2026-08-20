@@ -8,6 +8,8 @@ import { fetchBlogPosts } from '../services/api';
 
 export const Blog = () => {
   const [blogPosts, setBlogPosts] = useState([]);
+  const [filteredPosts, setFilteredPosts] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -16,6 +18,7 @@ export const Blog = () => {
       try {
         const posts = await fetchBlogPosts();
         setBlogPosts(posts);
+        setFilteredPosts(posts);
       } catch (err) {
         setError('Failed to load blog posts');
         console.error(err);
@@ -26,6 +29,16 @@ export const Blog = () => {
 
     loadBlogPosts();
   }, []);
+
+  useEffect(() => {
+    if (selectedCategory === 'All') {
+      setFilteredPosts(blogPosts);
+    } else {
+      setFilteredPosts(blogPosts.filter(post => post.category === selectedCategory));
+    }
+  }, [selectedCategory, blogPosts]);
+
+  const categories = ['All', 'IVF & Fertility Analytics', 'Healthcare Operations'];
 
   const formatDate = (dateString) => {
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -65,15 +78,42 @@ export const Blog = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
+      <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto">
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
               Blog & Insights
             </h1>
-            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
               Expert perspectives on statistical analysis, healthcare research, and data-driven clinical insights
             </p>
+
+            {/* Category Filter Tabs */}
+            <div className="flex flex-wrap justify-center gap-3 mt-8">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-6 py-2.5 rounded-full font-semibold transition-all duration-300 ${
+                    selectedCategory === category
+                      ? 'bg-blue-600 text-white shadow-md'
+                      : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+                  }`}
+                >
+                  {category}
+                  {category !== 'All' && (
+                    <span className="ml-2 text-sm opacity-75">
+                      ({blogPosts.filter(p => p.category === category).length})
+                    </span>
+                  )}
+                  {category === 'All' && (
+                    <span className="ml-2 text-sm opacity-75">
+                      ({blogPosts.length})
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -81,8 +121,13 @@ export const Blog = () => {
       {/* Blog Posts Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-6xl mx-auto">
+          {filteredPosts.length === 0 && !loading && (
+            <div className="text-center py-12">
+              <p className="text-gray-600 text-lg">No posts found in this category.</p>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {blogPosts.map((post) => (
+            {filteredPosts.map((post) => (
               <Card
                 key={post.id}
                 className="overflow-hidden hover:shadow-xl transition-shadow duration-300 border-gray-200 group flex flex-col"
